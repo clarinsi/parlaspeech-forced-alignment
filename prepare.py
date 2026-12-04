@@ -122,17 +122,23 @@ def main():
     lex = {}                                   # key -> set of unit strings
     lex[FP_TOKEN] = {FP_UNIT}
     need = collections.Counter(); need_ex = {}
-    st = collections.Counter(); keys = set()
+    st = collections.Counter(); keys = {}      # cleaned key -> raw id
     ftok = open(f"{a.out}/meta/tokens.jsonl", "w", encoding="utf-8")
     ftrain = open(f"{a.out}/meta/train.list", "w")
     fexcl = open(f"{a.out}/meta/exclude.tsv", "w")
+    ferr = open(f"{a.out}/meta/errors.jsonl", "w", encoding="utf-8")
 
     for line in open(a.jsonl, encoding="utf-8"):
         e = json.loads(line)
         key, spk = key_of(e), speaker_of(e)
         if key in keys:
-            sys.exit(f"duplicate key {key}")
-        keys.add(key)
+            reason = "duplicate_id" if keys[key] == e["id"] else "key_collision"
+            ferr.write(json.dumps({"reason": reason, "cleaned_key": key,
+                                   "id": e["id"], "prior_id": keys[key]},
+                                  ensure_ascii=False) + "\n")
+            st["err_" + reason] += 1
+            continue
+        keys[key] = e["id"]
         ann = [(m.start(), m.end()) for m in ANN_RE.finditer(e["text"])]
         toks = tokens_of(e, lang, ann)
         if not a.no_fp:
