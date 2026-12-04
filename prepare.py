@@ -114,7 +114,11 @@ def main():
     ap.add_argument("--fp-min-dur", type=float, default=0.080)
     ap.add_argument("--min-len", type=float, default=1.0)
     ap.add_argument("--max-len", type=float, default=30.0)
+    ap.add_argument("--limit", type=int, default=0,
+                    help="process at most N JSONL entries (0 = no limit)")
     a = ap.parse_args()
+    if a.variants and not os.path.isfile(a.variants):
+        sys.exit(f"--variants file not found: {a.variants}")
     lang = a.lang.lower()
     os.makedirs(f"{a.out}/meta", exist_ok=True)
     os.makedirs(f"{a.out}/dict", exist_ok=True)
@@ -128,7 +132,9 @@ def main():
     fexcl = open(f"{a.out}/meta/exclude.tsv", "w")
     ferr = open(f"{a.out}/meta/errors.jsonl", "w", encoding="utf-8")
 
-    for line in open(a.jsonl, encoding="utf-8"):
+    for i, line in enumerate(open(a.jsonl, encoding="utf-8")):
+        if a.limit and i >= a.limit:
+            break
         e = json.loads(line)
         key, spk = key_of(e), speaker_of(e)
         if key in keys:
