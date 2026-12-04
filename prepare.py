@@ -111,7 +111,7 @@ def main():
     ap.add_argument("--variants", help="TSV: key<TAB>spoken form (one line per variant)")
     ap.add_argument("--shard-by-year", action="store_true")
     ap.add_argument("--no-fp", action="store_true", help="do not insert filled pauses")
-    ap.add_argument("--fp-min-dur", type=float, default=0.15)
+    ap.add_argument("--fp-min-dur", type=float, default=0.080)
     ap.add_argument("--min-len", type=float, default=1.0)
     ap.add_argument("--max-len", type=float, default=30.0)
     a = ap.parse_args()

@@ -5,4 +5,5 @@ channels:
 dependencies:
   - python=3.11
   - montreal-forced-aligner>=3.0,<4
+  - num2words>=0.5.13
   - pip
