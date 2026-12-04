@@ -116,6 +116,8 @@ def main():
     ap.add_argument("--max-len", type=float, default=30.0)
     ap.add_argument("--limit", type=int, default=0,
                     help="process at most N JSONL entries (0 = no limit)")
+    ap.add_argument("--audio-ext", default="",
+                    help="override the audio extension from the JSONL (e.g. .wav)")
     a = ap.parse_args()
     if a.variants and not os.path.isfile(a.variants):
         sys.exit(f"--variants file not found: {a.variants}")
@@ -172,8 +174,11 @@ def main():
         if not lab:
             reasons.append("empty")
         shard = (e.get("speaker_info") or {}).get("Date", "0000")[:4] if a.shard_by_year else ""
-        src = os.path.abspath(os.path.join(a.audio_root, e["audio"]))
-        ext = os.path.splitext(e["audio"])[1] or ".flac"
+        rel_audio = e["audio"]
+        if a.audio_ext:
+            rel_audio = os.path.splitext(rel_audio)[0] + a.audio_ext
+        src = os.path.abspath(os.path.join(a.audio_root, rel_audio))
+        ext = os.path.splitext(rel_audio)[1] or ".flac"
         dirs = [os.path.join(a.out, "corpus_all", shard, spk)]
         if not reasons:
             dirs.append(os.path.join(a.out, "corpus_train", spk))
