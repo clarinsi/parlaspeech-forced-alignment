@@ -179,13 +179,21 @@ def main():
             rel_audio = os.path.splitext(rel_audio)[0] + a.audio_ext
         src = os.path.abspath(os.path.join(a.audio_root, rel_audio))
         ext = os.path.splitext(rel_audio)[1] or ".flac"
+        audio_missing = not os.path.exists(src)
+        if audio_missing:
+            reasons.append("missing_audio")
+            ferr.write(json.dumps({"reason": "missing_audio", "cleaned_key": key,
+                                   "id": e["id"], "src": src},
+                                  ensure_ascii=False) + "\n")
+            st["err_missing_audio"] += 1
+            print(f"warn: missing audio {src} ({key})", file=sys.stderr)
         dirs = [os.path.join(a.out, "corpus_all", shard, spk)]
         if not reasons:
             dirs.append(os.path.join(a.out, "corpus_train", spk))
             ftrain.write(key + "\n"); st["seg_train"] += 1
         else:
             fexcl.write(f"{key}\t{','.join(reasons)}\n"); st["seg_excluded"] += 1
-        if lab:
+        if lab and not audio_missing:
             for d in dirs:
                 link(src, os.path.join(d, key + ext))
                 write_lab(os.path.join(d, key + ".lab"), lab)

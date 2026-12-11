@@ -185,6 +185,7 @@ Each shard is independent; if one crashes, rerun just that year.
 ```bash
 for S in "$WORK"/corpus_all/*/; do
     Y=$(basename "$S")
+    [[ "$Y" =~ ^[0-9]{4}$ ]] || continue
     mfa align "$S" "$WORK/dict/${LANG_CODE}.dict" \
         "$WORK/models/${LANG_CODE}_r1.zip" \
         "$WORK/aligned_r1_all/$Y" \
