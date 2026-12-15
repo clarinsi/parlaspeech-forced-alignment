@@ -1,0 +1,5536 @@
+num_10	deset
+num_3	tri
+num_2	dva
+num_2	dvije
+num_2	dvoje
+num_5	pet
+num_4	četiri
+num_20	dvadeset
+num_30	trideset
+num_6	šest
+num_50	pedeset
+num_15	petnaest
+num_100	sto
+num_2017_o	dvije tisuće sedamnaesta
+num_2017_o	dvije tisuće sedamnaeste
+num_2017_o	dvije tisuće sedamnaesti
+num_2017_o	dvije tisuće sedamnaesto
+num_2017_o	dvije tisuće sedamnaestog
+num_2017_o	dvije tisuće sedamnaestoj
+num_2017_o	dvije tisuće sedamnaestom
+num_2015_o	dvije tisuće petnaesta
+num_2015_o	dvije tisuće petnaeste
+num_2015_o	dvije tisuće petnaesti
+num_2015_o	dvije tisuće petnaesto
+num_2015_o	dvije tisuće petnaestog
+num_2015_o	dvije tisuće petnaestoj
+num_2015_o	dvije tisuće petnaestom
+num_2016_o	dvije tisuće šesnaesta
+num_2016_o	dvije tisuće šesnaeste
+num_2016_o	dvije tisuće šesnaesti
+num_2016_o	dvije tisuće šesnaesto
+num_2016_o	dvije tisuće šesnaestog
+num_2016_o	dvije tisuće šesnaestoj
+num_2016_o	dvije tisuće šesnaestom
+num_2018_o	dvije tisuće osamnaesta
+num_2018_o	dvije tisuće osamnaeste
+num_2018_o	dvije tisuće osamnaesti
+num_2018_o	dvije tisuće osamnaesto
+num_2018_o	dvije tisuće osamnaestog
+num_2018_o	dvije tisuće osamnaestoj
+num_2018_o	dvije tisuće osamnaestom
+num_7	sedam
+num_2020_o	dvije tisuće dvadeseta
+num_2020_o	dvije tisuće dvadesete
+num_2020_o	dvije tisuće dvadeseti
+num_2020_o	dvije tisuće dvadeseto
+num_2020_o	dvije tisuće dvadesetog
+num_2020_o	dvije tisuće dvadesetoj
+num_2020_o	dvije tisuće dvadesetom
+num_1_o	prva
+num_1_o	prve
+num_1_o	prvi
+num_1_o	prvo
+num_1_o	prvog
+num_1_o	prvoj
+num_1_o	prvom
+num_2019_o	dvije tisuće devetnaesta
+num_2019_o	dvije tisuće devetnaeste
+num_2019_o	dvije tisuće devetnaesti
+num_2019_o	dvije tisuće devetnaesto
+num_2019_o	dvije tisuće devetnaestog
+num_2019_o	dvije tisuće devetnaestoj
+num_2019_o	dvije tisuće devetnaestom
+num_8	osam
+num_2014_o	dvije tisuće četrnaesta
+num_2014_o	dvije tisuće četrnaeste
+num_2014_o	dvije tisuće četrnaesti
+num_2014_o	dvije tisuće četrnaesto
+num_2014_o	dvije tisuće četrnaestog
+num_2014_o	dvije tisuće četrnaestoj
+num_2014_o	dvije tisuće četrnaestom
+num_40	četrdeset
+num_25	dvadeset pet
+num_12	dvanaest
+num_000	nula
+num_200	dvjesto
+num_60	šezdeset
+num_1	jedan
+num_1	jedna
+num_1	jedni
+num_1	jedno
+num_9	devet
+num_2013_o	dvije tisuće trinaesta
+num_2013_o	dvije tisuće trinaeste
+num_2013_o	dvije tisuće trinaesti
+num_2013_o	dvije tisuće trinaesto
+num_2013_o	dvije tisuće trinaestog
+num_2013_o	dvije tisuće trinaestoj
+num_2013_o	dvije tisuće trinaestom
+num_2_o	druga
+num_2_o	druge
+num_2_o	drugi
+num_2_o	drugo
+num_2_o	drugog
+num_2_o	drugoj
+num_2_o	drugom
+num_3_o	treća
+num_3_o	treće
+num_3_o	trećeg
+num_3_o	trećem
+num_3_o	treći
+num_3_o	trećoj
+num_500	petsto
+num_300	tristo
+num_70	sedamdeset
+num_4_o	četvrta
+num_4_o	četvrte
+num_4_o	četvrti
+num_4_o	četvrto
+num_4_o	četvrtog
+num_4_o	četvrtoj
+num_4_o	četvrtom
+num_2021_o	dvije tisuće dvadeset prva
+num_2021_o	dvije tisuće dvadeset prve
+num_2021_o	dvije tisuće dvadeset prvi
+num_2021_o	dvije tisuće dvadeset prvo
+num_2021_o	dvije tisuće dvadeset prvog
+num_2021_o	dvije tisuće dvadeset prvoj
+num_2021_o	dvije tisuće dvadeset prvom
+num_80	osamdeset
+num_13	trinaest
+num_11	jedanaest
+num_5_o	peta
+num_5_o	pete
+num_5_o	peti
+num_5_o	peto
+num_5_o	petog
+num_5_o	petoj
+num_5_o	petom
+num_90	devedeset
+num_18	osamnaest
+num_14	četrnaest
+num_400	četristo
+num_17	sedamnaest
+num_16	šesnaest
+num_6_o	šesta
+num_6_o	šeste
+num_6_o	šesti
+num_6_o	šesto
+num_6_o	šestog
+num_6_o	šestoj
+num_6_o	šestom
+num_2011_o	dvije tisuće jedanaesta
+num_2011_o	dvije tisuće jedanaeste
+num_2011_o	dvije tisuće jedanaesti
+num_2011_o	dvije tisuće jedanaesto
+num_2011_o	dvije tisuće jedanaestog
+num_2011_o	dvije tisuće jedanaestoj
+num_2011_o	dvije tisuće jedanaestom
+num_7_o	sedma
+num_7_o	sedme
+num_7_o	sedmi
+num_7_o	sedmo
+num_7_o	sedmog
+num_7_o	sedmoj
+num_7_o	sedmom
+num_2012_o	dvije tisuće dvanaesta
+num_2012_o	dvije tisuće dvanaeste
+num_2012_o	dvije tisuće dvanaesti
+num_2012_o	dvije tisuće dvanaesto
+num_2012_o	dvije tisuće dvanaestog
+num_2012_o	dvije tisuće dvanaestoj
+num_2012_o	dvije tisuće dvanaestom
+num_21_o	dvadeset prva
+num_21_o	dvadeset prve
+num_21_o	dvadeset prvi
+num_21_o	dvadeset prvo
+num_21_o	dvadeset prvog
+num_21_o	dvadeset prvoj
+num_21_o	dvadeset prvom
+num_24	dvadeset četiri
+num_10_o	deseta
+num_10_o	desete
+num_10_o	deseti
+num_10_o	deseto
+num_10_o	desetog
+num_10_o	desetoj
+num_10_o	desetom
+num_150	sto pedeset
+num_8_o	osma
+num_8_o	osme
+num_8_o	osmi
+num_8_o	osmo
+num_8_o	osmog
+num_8_o	osmoj
+num_8_o	osmom
+num_27	dvadeset sedam
+num_2008_o	dvije tisuće osma
+num_2008_o	dvije tisuće osme
+num_2008_o	dvije tisuće osmi
+num_2008_o	dvije tisuće osmo
+num_2008_o	dvije tisuće osmog
+num_2008_o	dvije tisuće osmoj
+num_2008_o	dvije tisuće osmom
+num_600	šesto
+num_700	sedamsto
+num_800	osamsto
+num_30_o	trideseta
+num_30_o	tridesete
+num_30_o	trideseti
+num_30_o	trideseto
+num_30_o	tridesetog
+num_30_o	tridesetoj
+num_30_o	tridesetom
+num_35	trideset pet
+num_1000	jedna tisuća
+num_9_o	deveta
+num_9_o	devete
+num_9_o	deveti
+num_9_o	deveto
+num_9_o	devetog
+num_9_o	devetoj
+num_9_o	devetom
+num_2022_o	dvije tisuće dvadeset druga
+num_2022_o	dvije tisuće dvadeset druge
+num_2022_o	dvije tisuće dvadeset drugi
+num_2022_o	dvije tisuće dvadeset drugo
+num_2022_o	dvije tisuće dvadeset drugog
+num_2022_o	dvije tisuće dvadeset drugoj
+num_2022_o	dvije tisuće dvadeset drugom
+num_22	dvadeset dva
+num_22	dvadeset dvije
+num_22	dvadeset dvoje
+num_15_o	petnaesta
+num_15_o	petnaeste
+num_15_o	petnaesti
+num_15_o	petnaesto
+num_15_o	petnaestog
+num_15_o	petnaestoj
+num_15_o	petnaestom
+num_2009_o	dvije tisuće deveta
+num_2009_o	dvije tisuće devete
+num_2009_o	dvije tisuće deveti
+num_2009_o	dvije tisuće deveto
+num_2009_o	dvije tisuće devetog
+num_2009_o	dvije tisuće devetoj
+num_2009_o	dvije tisuće devetom
+num_17_o	sedamnaesta
+num_17_o	sedamnaeste
+num_17_o	sedamnaesti
+num_17_o	sedamnaesto
+num_17_o	sedamnaestog
+num_17_o	sedamnaestoj
+num_17_o	sedamnaestom
+num_11_o	jedanaesta
+num_11_o	jedanaeste
+num_11_o	jedanaesti
+num_11_o	jedanaesto
+num_11_o	jedanaestog
+num_11_o	jedanaestoj
+num_11_o	jedanaestom
+num_12_o	dvanaesta
+num_12_o	dvanaeste
+num_12_o	dvanaesti
+num_12_o	dvanaesto
+num_12_o	dvanaestog
+num_12_o	dvanaestoj
+num_12_o	dvanaestom
+num_19	devetnaest
+num_45	četrdeset pet
+num_2010_o	dvije tisuće deseta
+num_2010_o	dvije tisuće desete
+num_2010_o	dvije tisuće deseti
+num_2010_o	dvije tisuće deseto
+num_2010_o	dvije tisuće desetog
+num_2010_o	dvije tisuće desetoj
+num_2010_o	dvije tisuće desetom
+num_20_o	dvadeseta
+num_20_o	dvadesete
+num_20_o	dvadeseti
+num_20_o	dvadeseto
+num_20_o	dvadesetog
+num_20_o	dvadesetoj
+num_20_o	dvadesetom
+num_31_o	trideset prva
+num_31_o	trideset prve
+num_31_o	trideset prvi
+num_31_o	trideset prvo
+num_31_o	trideset prvog
+num_31_o	trideset prvoj
+num_31_o	trideset prvom
+num_21	dvadeset jedan
+num_21	dvadeset jedna
+num_21	dvadeset jedni
+num_21	dvadeset jedno
+num_65	šezdeset pet
+num_22_o	dvadeset druga
+num_22_o	dvadeset druge
+num_22_o	dvadeset drugi
+num_22_o	dvadeset drugo
+num_22_o	dvadeset drugog
+num_22_o	dvadeset drugoj
+num_22_o	dvadeset drugom
+num_23	dvadeset tri
+num_2030_o	dvije tisuće trideseta
+num_2030_o	dvije tisuće tridesete
+num_2030_o	dvije tisuće trideseti
+num_2030_o	dvije tisuće trideseto
+num_2030_o	dvije tisuće tridesetog
+num_2030_o	dvije tisuće tridesetoj
+num_2030_o	dvije tisuće tridesetom
+num_16_o	šesnaesta
+num_16_o	šesnaeste
+num_16_o	šesnaesti
+num_16_o	šesnaesto
+num_16_o	šesnaestog
+num_16_o	šesnaestoj
+num_16_o	šesnaestom
+num_18_o	osamnaesta
+num_18_o	osamnaeste
+num_18_o	osamnaesti
+num_18_o	osamnaesto
+num_18_o	osamnaestog
+num_18_o	osamnaestoj
+num_18_o	osamnaestom
+num_28	dvadeset osam
+num_19_o	devetnaesta
+num_19_o	devetnaeste
+num_19_o	devetnaesti
+num_19_o	devetnaesto
+num_19_o	devetnaestog
+num_19_o	devetnaestoj
+num_19_o	devetnaestom
+num_14_o	četrnaesta
+num_14_o	četrnaeste
+num_14_o	četrnaesti
+num_14_o	četrnaesto
+num_14_o	četrnaestog
+num_14_o	četrnaestoj
+num_14_o	četrnaestom
+num_250	dvjesto pedeset
+num_23_o	dvadeset treća
+num_23_o	dvadeset treće
+num_23_o	dvadeset trećeg
+num_23_o	dvadeset trećem
+num_23_o	dvadeset treći
+num_23_o	dvadeset trećoj
+num_91_o	devedeset prva
+num_91_o	devedeset prve
+num_91_o	devedeset prvi
+num_91_o	devedeset prvo
+num_91_o	devedeset prvog
+num_91_o	devedeset prvoj
+num_91_o	devedeset prvom
+num_75	sedamdeset pet
+num_2007_o	dvije tisuće sedma
+num_2007_o	dvije tisuće sedme
+num_2007_o	dvije tisuće sedmi
+num_2007_o	dvije tisuće sedmo
+num_2007_o	dvije tisuće sedmog
+num_2007_o	dvije tisuće sedmoj
+num_2007_o	dvije tisuće sedmom
+num_2020_g_o	dvije tisuće dvadeseta godine
+num_2020_g_o	dvije tisuće dvadesete godine
+num_2020_g_o	dvije tisuće dvadesetoj godine
+num_26	dvadeset šest
+num_55	pedeset pet
+num_2019_g_o	dvije tisuće devetnaesta godine
+num_2019_g_o	dvije tisuće devetnaeste godine
+num_2019_g_o	dvije tisuće devetnaestoj godine
+num_120	sto dvadeset
+num_13_o	trinaesta
+num_13_o	trinaeste
+num_13_o	trinaesti
+num_13_o	trinaesto
+num_13_o	trinaestog
+num_13_o	trinaestoj
+num_13_o	trinaestom
+num_25_o	dvadeset peta
+num_25_o	dvadeset pete
+num_25_o	dvadeset peti
+num_25_o	dvadeset peto
+num_25_o	dvadeset petog
+num_25_o	dvadeset petoj
+num_25_o	dvadeset petom
+num_24_o	dvadeset četvrta
+num_24_o	dvadeset četvrte
+num_24_o	dvadeset četvrti
+num_24_o	dvadeset četvrto
+num_24_o	dvadeset četvrtog
+num_24_o	dvadeset četvrtoj
+num_24_o	dvadeset četvrtom
+num_67	šezdeset sedam
+num_2023_o	dvije tisuće dvadeset treća
+num_2023_o	dvije tisuće dvadeset treće
+num_2023_o	dvije tisuće dvadeset trećeg
+num_2023_o	dvije tisuće dvadeset trećem
+num_2023_o	dvije tisuće dvadeset treći
+num_2023_o	dvije tisuće dvadeset trećoj
+num_33	trideset tri
+num_2000	dvije tisuće
+num_2003_o	dvije tisuće treća
+num_2003_o	dvije tisuće treće
+num_2003_o	dvije tisuće trećeg
+num_2003_o	dvije tisuće trećem
+num_2003_o	dvije tisuće treći
+num_2003_o	dvije tisuće trećoj
+num_85	osamdeset pet
+num_2002_o	dvije tisuće druga
+num_2002_o	dvije tisuće druge
+num_2002_o	dvije tisuće drugi
+num_2002_o	dvije tisuće drugo
+num_2002_o	dvije tisuće drugog
+num_2002_o	dvije tisuće drugoj
+num_2002_o	dvije tisuće drugom
+num_32	trideset dva
+num_32	trideset dvije
+num_32	trideset dvoje
+num_42	četrdeset dva
+num_42	četrdeset dvije
+num_42	četrdeset dvoje
+num_36	trideset šest
+num_95	devedeset pet
+num_2004_o	dvije tisuće četvrta
+num_2004_o	dvije tisuće četvrte
+num_2004_o	dvije tisuće četvrti
+num_2004_o	dvije tisuće četvrto
+num_2004_o	dvije tisuće četvrtog
+num_2004_o	dvije tisuće četvrtoj
+num_2004_o	dvije tisuće četvrtom
+num_76	sedamdeset šest
+num_2018_g_o	dvije tisuće osamnaesta godine
+num_2018_g_o	dvije tisuće osamnaeste godine
+num_2018_g_o	dvije tisuće osamnaestoj godine
+num_37	trideset sedam
+num_900	devetsto
+num_2005_o	dvije tisuće peta
+num_2005_o	dvije tisuće pete
+num_2005_o	dvije tisuće peti
+num_2005_o	dvije tisuće peto
+num_2005_o	dvije tisuće petog
+num_2005_o	dvije tisuće petoj
+num_2005_o	dvije tisuće petom
+num_350	tristo pedeset
+num_2006_o	dvije tisuće šesta
+num_2006_o	dvije tisuće šeste
+num_2006_o	dvije tisuće šesti
+num_2006_o	dvije tisuće šesto
+num_2006_o	dvije tisuće šestog
+num_2006_o	dvije tisuće šestoj
+num_2006_o	dvije tisuće šestom
+num_3000	tri tisuće
+num_29	dvadeset devet
+num_29_o	dvadeset deveta
+num_29_o	dvadeset devete
+num_29_o	dvadeset deveti
+num_29_o	dvadeset deveto
+num_29_o	dvadeset devetog
+num_29_o	dvadeset devetoj
+num_29_o	dvadeset devetom
+num_180	sto osamdeset
+num_2021_g_o	dvije tisuće dvadeset prva godine
+num_2021_g_o	dvije tisuće dvadeset prve godine
+num_2021_g_o	dvije tisuće dvadeset prvoj godine
+num_38	trideset osam
+num_28_o	dvadeset osma
+num_28_o	dvadeset osme
+num_28_o	dvadeset osmi
+num_28_o	dvadeset osmo
+num_28_o	dvadeset osmog
+num_28_o	dvadeset osmoj
+num_28_o	dvadeset osmom
+num_45_o	četrdeset peta
+num_45_o	četrdeset pete
+num_45_o	četrdeset peti
+num_45_o	četrdeset peto
+num_45_o	četrdeset petog
+num_45_o	četrdeset petoj
+num_45_o	četrdeset petom
+num_27_o	dvadeset sedma
+num_27_o	dvadeset sedme
+num_27_o	dvadeset sedmi
+num_27_o	dvadeset sedmo
+num_27_o	dvadeset sedmog
+num_27_o	dvadeset sedmoj
+num_27_o	dvadeset sedmom
+num_26_o	dvadeset šesta
+num_26_o	dvadeset šeste
+num_26_o	dvadeset šesti
+num_26_o	dvadeset šesto
+num_26_o	dvadeset šestog
+num_26_o	dvadeset šestoj
+num_26_o	dvadeset šestom
+num_48	četrdeset osam
+num_85_o	osamdeset peta
+num_85_o	osamdeset pete
+num_85_o	osamdeset peti
+num_85_o	osamdeset peto
+num_85_o	osamdeset petog
+num_85_o	osamdeset petoj
+num_85_o	osamdeset petom
+num_99	devedeset devet
+num_31	trideset jedan
+num_31	trideset jedna
+num_31	trideset jedni
+num_31	trideset jedno
+num_51	pedeset jedan
+num_51	pedeset jedna
+num_51	pedeset jedni
+num_51	pedeset jedno
+num_54	pedeset četiri
+num_34	trideset četiri
+num_2001_o	dvije tisuće prva
+num_2001_o	dvije tisuće prve
+num_2001_o	dvije tisuće prvi
+num_2001_o	dvije tisuće prvo
+num_2001_o	dvije tisuće prvog
+num_2001_o	dvije tisuće prvoj
+num_2001_o	dvije tisuće prvom
+num_0	nula
+num_160	sto šezdeset
+num_43	četrdeset tri
+num_130	sto trideset
+num_5000	pet tisuća
+num_41	četrdeset jedan
+num_41	četrdeset jedna
+num_41	četrdeset jedni
+num_41	četrdeset jedno
+num_44	četrdeset četiri
+num_47	četrdeset sedam
+num_39	trideset devet
+num_750	sedamsto pedeset
+num_1500	jedna tisuća petsto
+num_90_o	devedeseta
+num_90_o	devedesete
+num_90_o	devedeseti
+num_90_o	devedeseto
+num_90_o	devedesetog
+num_90_o	devedesetoj
+num_90_o	devedesetom
+num_56	pedeset šest
+num_2017_g_o	dvije tisuće sedamnaesta godine
+num_2017_g_o	dvije tisuće sedamnaeste godine
+num_2017_g_o	dvije tisuće sedamnaestoj godine
+num_1990_o	tisuću devetsto devedeseta
+num_1990_o	tisuću devetsto devedesete
+num_1990_o	tisuću devetsto devedeseti
+num_1990_o	tisuću devetsto devedeseto
+num_1990_o	tisuću devetsto devedesetog
+num_1990_o	tisuću devetsto devedesetoj
+num_1990_o	tisuću devetsto devedesetom
+num_140	sto četrdeset
+num_77	sedamdeset sedam
+num_52	pedeset dva
+num_52	pedeset dvije
+num_52	pedeset dvoje
+num_95_o	devedeset peta
+num_95_o	devedeset pete
+num_95_o	devedeset peti
+num_95_o	devedeset peto
+num_95_o	devedeset petog
+num_95_o	devedeset petoj
+num_95_o	devedeset petom
+num_66	šezdeset šest
+num_2050_o	dvije tisuće pedeseta
+num_2050_o	dvije tisuće pedesete
+num_2050_o	dvije tisuće pedeseti
+num_2050_o	dvije tisuće pedeseto
+num_2050_o	dvije tisuće pedesetog
+num_2050_o	dvije tisuće pedesetoj
+num_2050_o	dvije tisuće pedesetom
+num_46	četrdeset šest
+num_49	četrdeset devet
+num_96	devedeset šest
+num_1991_o	tisuću devetsto devedeset prva
+num_1991_o	tisuću devetsto devedeset prve
+num_1991_o	tisuću devetsto devedeset prvi
+num_1991_o	tisuću devetsto devedeset prvo
+num_1991_o	tisuću devetsto devedeset prvog
+num_1991_o	tisuću devetsto devedeset prvoj
+num_1991_o	tisuću devetsto devedeset prvom
+num_93_o	devedeset treća
+num_93_o	devedeset treće
+num_93_o	devedeset trećeg
+num_93_o	devedeset trećem
+num_93_o	devedeset treći
+num_93_o	devedeset trećoj
+num_170	sto sedamdeset
+num_72	sedamdeset dva
+num_72	sedamdeset dvije
+num_72	sedamdeset dvoje
+num_53	pedeset tri
+num_110	sto deset
+num_4000	četiri tisuće
+num_96_o	devedeset šesta
+num_96_o	devedeset šeste
+num_96_o	devedeset šesti
+num_96_o	devedeset šesto
+num_96_o	devedeset šestog
+num_96_o	devedeset šestoj
+num_96_o	devedeset šestom
+num_71	sedamdeset jedan
+num_71	sedamdeset jedna
+num_71	sedamdeset jedni
+num_71	sedamdeset jedno
+num_97	devedeset sedam
+num_92_o	devedeset druga
+num_92_o	devedeset druge
+num_92_o	devedeset drugi
+num_92_o	devedeset drugo
+num_92_o	devedeset drugog
+num_92_o	devedeset drugoj
+num_92_o	devedeset drugom
+num_36_o	trideset šesta
+num_36_o	trideset šeste
+num_36_o	trideset šesti
+num_36_o	trideset šesto
+num_36_o	trideset šestog
+num_36_o	trideset šestoj
+num_36_o	trideset šestom
+num_63	šezdeset tri
+num_78	sedamdeset osam
+num_64	šezdeset četiri
+num_62	šezdeset dva
+num_62	šezdeset dvije
+num_62	šezdeset dvoje
+num_68	šezdeset osam
+num_35_o	trideset peta
+num_35_o	trideset pete
+num_35_o	trideset peti
+num_35_o	trideset peto
+num_35_o	trideset petog
+num_35_o	trideset petoj
+num_35_o	trideset petom
+num_57	pedeset sedam
+num_58	pedeset osam
+num_38_o	trideset osma
+num_38_o	trideset osme
+num_38_o	trideset osmi
+num_38_o	trideset osmo
+num_38_o	trideset osmog
+num_38_o	trideset osmoj
+num_38_o	trideset osmom
+num_450	četristo pedeset
+num_61	šezdeset jedan
+num_61	šezdeset jedna
+num_61	šezdeset jedni
+num_61	šezdeset jedno
+num_98	devedeset osam
+num_2022_g_o	dvije tisuće dvadeset druga godine
+num_2022_g_o	dvije tisuće dvadeset druge godine
+num_2022_g_o	dvije tisuće dvadeset drugoj godine
+num_93	devedeset tri
+num_92	devedeset dva
+num_92	devedeset dvije
+num_92	devedeset dvoje
+num_2024_o	dvije tisuće dvadeset četvrta
+num_2024_o	dvije tisuće dvadeset četvrte
+num_2024_o	dvije tisuće dvadeset četvrti
+num_2024_o	dvije tisuće dvadeset četvrto
+num_2024_o	dvije tisuće dvadeset četvrtog
+num_2024_o	dvije tisuće dvadeset četvrtoj
+num_2024_o	dvije tisuće dvadeset četvrtom
+num_74	sedamdeset četiri
+num_73	sedamdeset tri
+num_86	osamdeset šest
+num_40_o	četrdeseta
+num_40_o	četrdesete
+num_40_o	četrdeseti
+num_40_o	četrdeseto
+num_40_o	četrdesetog
+num_40_o	četrdesetoj
+num_40_o	četrdesetom
+num_270	dvjesto sedamdeset
+num_238	dvjesto trideset osam
+num_33_o	trideset treća
+num_33_o	trideset treće
+num_33_o	trideset trećeg
+num_33_o	trideset trećem
+num_33_o	trideset treći
+num_33_o	trideset trećoj
+num_98_o	devedeset osma
+num_98_o	devedeset osme
+num_98_o	devedeset osmi
+num_98_o	devedeset osmo
+num_98_o	devedeset osmog
+num_98_o	devedeset osmoj
+num_98_o	devedeset osmom
+num_84	osamdeset četiri
+num_41_o	četrdeset prva
+num_41_o	četrdeset prve
+num_41_o	četrdeset prvi
+num_41_o	četrdeset prvo
+num_41_o	četrdeset prvog
+num_41_o	četrdeset prvoj
+num_41_o	četrdeset prvom
+num_97_o	devedeset sedma
+num_97_o	devedeset sedme
+num_97_o	devedeset sedmi
+num_97_o	devedeset sedmo
+num_97_o	devedeset sedmog
+num_97_o	devedeset sedmoj
+num_97_o	devedeset sedmom
+num_2016_g_o	dvije tisuće šesnaesta godine
+num_2016_g_o	dvije tisuće šesnaeste godine
+num_2016_g_o	dvije tisuće šesnaestoj godine
+num_99_o	devedeset deveta
+num_99_o	devedeset devete
+num_99_o	devedeset deveti
+num_99_o	devedeset deveto
+num_99_o	devedeset devetog
+num_99_o	devedeset devetoj
+num_99_o	devedeset devetom
+num_37_o	trideset sedma
+num_37_o	trideset sedme
+num_37_o	trideset sedmi
+num_37_o	trideset sedmo
+num_37_o	trideset sedmog
+num_37_o	trideset sedmoj
+num_37_o	trideset sedmom
+num_6000	šest tisuća
+num_220	dvjesto dvadeset
+num_125	sto dvadeset pet
+num_2025_o	dvije tisuće dvadeset peta
+num_2025_o	dvije tisuće dvadeset pete
+num_2025_o	dvije tisuće dvadeset peti
+num_2025_o	dvije tisuće dvadeset peto
+num_2025_o	dvije tisuće dvadeset petog
+num_2025_o	dvije tisuće dvadeset petoj
+num_2025_o	dvije tisuće dvadeset petom
+num_59	pedeset devet
+num_330	tristo trideset
+num_47_o	četrdeset sedma
+num_47_o	četrdeset sedme
+num_47_o	četrdeset sedmi
+num_47_o	četrdeset sedmo
+num_47_o	četrdeset sedmog
+num_47_o	četrdeset sedmoj
+num_47_o	četrdeset sedmom
+num_50_o	pedeseta
+num_50_o	pedesete
+num_50_o	pedeseti
+num_50_o	pedeseto
+num_50_o	pedesetog
+num_50_o	pedesetoj
+num_50_o	pedesetom
+num_230	dvjesto trideset
+num_94_o	devedeset četvrta
+num_94_o	devedeset četvrte
+num_94_o	devedeset četvrti
+num_94_o	devedeset četvrto
+num_94_o	devedeset četvrtog
+num_94_o	devedeset četvrtoj
+num_94_o	devedeset četvrtom
+num_151	sto pedeset jedan
+num_151	sto pedeset jedna
+num_151	sto pedeset jedni
+num_151	sto pedeset jedno
+num_60_o	šezdeseta
+num_60_o	šezdesete
+num_60_o	šezdeseti
+num_60_o	šezdeseto
+num_60_o	šezdesetog
+num_60_o	šezdesetoj
+num_60_o	šezdesetom
+num_2030_g_o	dvije tisuće trideseta godine
+num_2030_g_o	dvije tisuće tridesete godine
+num_2030_g_o	dvije tisuće tridesetoj godine
+num_32_o	trideset druga
+num_32_o	trideset druge
+num_32_o	trideset drugi
+num_32_o	trideset drugo
+num_32_o	trideset drugog
+num_32_o	trideset drugoj
+num_32_o	trideset drugom
+num_240	dvjesto četrdeset
+num_280	dvjesto osamdeset
+num_88	osamdeset osam
+num_1200	jedna tisuća dvjesto
+num_82	osamdeset dva
+num_82	osamdeset dvije
+num_82	osamdeset dvoje
+num_2500	dve tisuće petsto
+num_1999_o	tisuću devetsto devedeset deveta
+num_1999_o	tisuću devetsto devedeset devete
+num_1999_o	tisuću devetsto devedeset deveti
+num_1999_o	tisuću devetsto devedeset deveto
+num_1999_o	tisuću devetsto devedeset devetog
+num_1999_o	tisuću devetsto devedeset devetoj
+num_1999_o	tisuću devetsto devedeset devetom
+num_68_o	šezdeset osma
+num_68_o	šezdeset osme
+num_68_o	šezdeset osmi
+num_68_o	šezdeset osmo
+num_68_o	šezdeset osmog
+num_68_o	šezdeset osmoj
+num_68_o	šezdeset osmom
+num_365	tristo šezdeset pet
+num_91	devedeset jedan
+num_91	devedeset jedna
+num_91	devedeset jedni
+num_91	devedeset jedno
+num_83	osamdeset tri
+num_94	devedeset četiri
+num_34_o	trideset četvrta
+num_34_o	trideset četvrte
+num_34_o	trideset četvrti
+num_34_o	trideset četvrto
+num_34_o	trideset četvrtog
+num_34_o	trideset četvrtoj
+num_34_o	trideset četvrtom
+num_2015_g_o	dvije tisuće petnaesta godine
+num_2015_g_o	dvije tisuće petnaeste godine
+num_2015_g_o	dvije tisuće petnaestoj godine
+num_43_o	četrdeset treća
+num_43_o	četrdeset treće
+num_43_o	četrdeset trećeg
+num_43_o	četrdeset trećem
+num_43_o	četrdeset treći
+num_43_o	četrdeset trećoj
+num_39_o	trideset deveta
+num_39_o	trideset devete
+num_39_o	trideset deveti
+num_39_o	trideset deveto
+num_39_o	trideset devetog
+num_39_o	trideset devetoj
+num_39_o	trideset devetom
+num_62_o	šezdeset druga
+num_62_o	šezdeset druge
+num_62_o	šezdeset drugi
+num_62_o	šezdeset drugo
+num_62_o	šezdeset drugog
+num_62_o	šezdeset drugoj
+num_62_o	šezdeset drugom
+num_67_o	šezdeset sedma
+num_67_o	šezdeset sedme
+num_67_o	šezdeset sedmi
+num_67_o	šezdeset sedmo
+num_67_o	šezdeset sedmog
+num_67_o	šezdeset sedmoj
+num_67_o	šezdeset sedmom
+num_87	osamdeset sedam
+num_2013_g_o	dvije tisuće trinaesta godine
+num_2013_g_o	dvije tisuće trinaeste godine
+num_2013_g_o	dvije tisuće trinaestoj godine
+num_2027_o	dvije tisuće dvadeset sedma
+num_2027_o	dvije tisuće dvadeset sedme
+num_2027_o	dvije tisuće dvadeset sedmi
+num_2027_o	dvije tisuće dvadeset sedmo
+num_2027_o	dvije tisuće dvadeset sedmog
+num_2027_o	dvije tisuće dvadeset sedmoj
+num_2027_o	dvije tisuće dvadeset sedmom
+num_44_o	četrdeset četvrta
+num_44_o	četrdeset četvrte
+num_44_o	četrdeset četvrti
+num_44_o	četrdeset četvrto
+num_44_o	četrdeset četvrtog
+num_44_o	četrdeset četvrtoj
+num_44_o	četrdeset četvrtom
+num_360	tristo šezdeset
+num_65_o	šezdeset peta
+num_65_o	šezdeset pete
+num_65_o	šezdeset peti
+num_65_o	šezdeset peto
+num_65_o	šezdeset petog
+num_65_o	šezdeset petoj
+num_65_o	šezdeset petom
+num_46_o	četrdeset šesta
+num_46_o	četrdeset šeste
+num_46_o	četrdeset šesti
+num_46_o	četrdeset šesto
+num_46_o	četrdeset šestog
+num_46_o	četrdeset šestoj
+num_46_o	četrdeset šestom
+num_320	tristo dvadeset
+num_101	sto jedan
+num_101	sto jedna
+num_101	sto jedni
+num_101	sto jedno
+num_66_o	šezdeset šesta
+num_66_o	šezdeset šeste
+num_66_o	šezdeset šesti
+num_66_o	šezdeset šesto
+num_66_o	šezdeset šestog
+num_66_o	šezdeset šestoj
+num_66_o	šezdeset šestom
+num_56_o	pedeset šesta
+num_56_o	pedeset šeste
+num_56_o	pedeset šesti
+num_56_o	pedeset šesto
+num_56_o	pedeset šestog
+num_56_o	pedeset šestoj
+num_56_o	pedeset šestom
+num_550	petsto pedeset
+num_190	sto devedeset
+num_112	sto dva
+num_112	sto dvanaest
+num_112	sto dvije
+num_112	sto dvoje
+num_2014_g_o	dvije tisuće četrnaesta godine
+num_2014_g_o	dvije tisuće četrnaeste godine
+num_2014_g_o	dvije tisuće četrnaestoj godine
+num_81	osamdeset jedan
+num_81	osamdeset jedna
+num_81	osamdeset jedni
+num_81	osamdeset jedno
+num_556	petsto pedeset šest
+num_79	sedamdeset devet
+num_1997_o	tisuću devetsto devedeset sedma
+num_1997_o	tisuću devetsto devedeset sedme
+num_1997_o	tisuću devetsto devedeset sedmi
+num_1997_o	tisuću devetsto devedeset sedmo
+num_1997_o	tisuću devetsto devedeset sedmog
+num_1997_o	tisuću devetsto devedeset sedmoj
+num_1997_o	tisuću devetsto devedeset sedmom
+num_42_o	četrdeset druga
+num_42_o	četrdeset druge
+num_42_o	četrdeset drugi
+num_42_o	četrdeset drugo
+num_42_o	četrdeset drugog
+num_42_o	četrdeset drugoj
+num_42_o	četrdeset drugom
+num_2008_g_o	dvije tisuće osma godine
+num_2008_g_o	dvije tisuće osme godine
+num_2008_g_o	dvije tisuće osmoj godine
+num_650	šesto pedeset
+num_1800	jedna tisuća osamsto
+num_51_o	pedeset prva
+num_51_o	pedeset prve
+num_51_o	pedeset prvi
+num_51_o	pedeset prvo
+num_51_o	pedeset prvog
+num_51_o	pedeset prvoj
+num_51_o	pedeset prvom
+num_115	sto petnaest
+num_2026_o	dvije tisuće dvadeset šesta
+num_2026_o	dvije tisuće dvadeset šeste
+num_2026_o	dvije tisuće dvadeset šesti
+num_2026_o	dvije tisuće dvadeset šesto
+num_2026_o	dvije tisuće dvadeset šestog
+num_2026_o	dvije tisuće dvadeset šestoj
+num_2026_o	dvije tisuće dvadeset šestom
+num_69	šezdeset devet
+num_1996_o	tisuću devetsto devedeset šesta
+num_1996_o	tisuću devetsto devedeset šeste
+num_1996_o	tisuću devetsto devedeset šesti
+num_1996_o	tisuću devetsto devedeset šesto
+num_1996_o	tisuću devetsto devedeset šestog
+num_1996_o	tisuću devetsto devedeset šestoj
+num_1996_o	tisuću devetsto devedeset šestom
+num_370	tristo sedamdeset
+num_76_o	sedamdeset šesta
+num_76_o	sedamdeset šeste
+num_76_o	sedamdeset šesti
+num_76_o	sedamdeset šesto
+num_76_o	sedamdeset šestog
+num_76_o	sedamdeset šestoj
+num_76_o	sedamdeset šestom
+num_88_o	osamdeset osma
+num_88_o	osamdeset osme
+num_88_o	osamdeset osmi
+num_88_o	osamdeset osmo
+num_88_o	osamdeset osmog
+num_88_o	osamdeset osmoj
+num_88_o	osamdeset osmom
+num_105	sto pet
+num_48_o	četrdeset osma
+num_48_o	četrdeset osme
+num_48_o	četrdeset osmi
+num_48_o	četrdeset osmo
+num_48_o	četrdeset osmog
+num_48_o	četrdeset osmoj
+num_48_o	četrdeset osmom
+num_89	osamdeset devet
+num_7000	sedam tisuća
+num_55_o	pedeset peta
+num_55_o	pedeset pete
+num_55_o	pedeset peti
+num_55_o	pedeset peto
+num_55_o	pedeset petog
+num_55_o	pedeset petoj
+num_55_o	pedeset petom
+num_61_o	šezdeset prva
+num_61_o	šezdeset prve
+num_61_o	šezdeset prvi
+num_61_o	šezdeset prvo
+num_61_o	šezdeset prvog
+num_61_o	šezdeset prvoj
+num_61_o	šezdeset prvom
+num_260	dvjesto šezdeset
+num_52_o	pedeset druga
+num_52_o	pedeset druge
+num_52_o	pedeset drugi
+num_52_o	pedeset drugo
+num_52_o	pedeset drugog
+num_52_o	pedeset drugoj
+num_52_o	pedeset drugom
+num_380	tristo osamdeset
+num_1998_o	tisuću devetsto devedeset osma
+num_1998_o	tisuću devetsto devedeset osme
+num_1998_o	tisuću devetsto devedeset osmi
+num_1998_o	tisuću devetsto devedeset osmo
+num_1998_o	tisuću devetsto devedeset osmog
+num_1998_o	tisuću devetsto devedeset osmoj
+num_1998_o	tisuću devetsto devedeset osmom
+num_108	sto osam
+num_3800	tri tisuće osamsto
+num_850	osamsto pedeset
+num_102	sto dva
+num_102	sto dvije
+num_102	sto dvoje
+num_1300	jedna tisuća tristo
+num_106	sto šest
+num_210	dvjesto deset
+num_63_o	šezdeset treća
+num_63_o	šezdeset treće
+num_63_o	šezdeset trećeg
+num_63_o	šezdeset trećem
+num_63_o	šezdeset treći
+num_63_o	šezdeset trećoj
+num_71_o	sedamdeset prva
+num_71_o	sedamdeset prve
+num_71_o	sedamdeset prvi
+num_71_o	sedamdeset prvo
+num_71_o	sedamdeset prvog
+num_71_o	sedamdeset prvoj
+num_71_o	sedamdeset prvom
+num_127	sto dvadeset sedam
+num_57_o	pedeset sedma
+num_57_o	pedeset sedme
+num_57_o	pedeset sedmi
+num_57_o	pedeset sedmo
+num_57_o	pedeset sedmog
+num_57_o	pedeset sedmoj
+num_57_o	pedeset sedmom
+num_54_o	pedeset četvrta
+num_54_o	pedeset četvrte
+num_54_o	pedeset četvrti
+num_54_o	pedeset četvrto
+num_54_o	pedeset četvrtog
+num_54_o	pedeset četvrtoj
+num_54_o	pedeset četvrtom
+num_49_o	četrdeset deveta
+num_49_o	četrdeset devete
+num_49_o	četrdeset deveti
+num_49_o	četrdeset deveto
+num_49_o	četrdeset devetog
+num_49_o	četrdeset devetoj
+num_49_o	četrdeset devetom
+num_135	sto trideset pet
+num_117	sto sedamnaest
+num_126	sto dvadeset šest
+num_81_o	osamdeset prva
+num_81_o	osamdeset prve
+num_81_o	osamdeset prvi
+num_81_o	osamdeset prvo
+num_81_o	osamdeset prvog
+num_81_o	osamdeset prvoj
+num_81_o	osamdeset prvom
+num_8000	osam tisuća
+num_58_o	pedeset osma
+num_58_o	pedeset osme
+num_58_o	pedeset osmi
+num_58_o	pedeset osmo
+num_58_o	pedeset osmog
+num_58_o	pedeset osmoj
+num_58_o	pedeset osmom
+num_2011_g_o	dvije tisuće jedanaesta godine
+num_2011_g_o	dvije tisuće jedanaeste godine
+num_2011_g_o	dvije tisuće jedanaestoj godine
+num_70_o	sedamdeseta
+num_70_o	sedamdesete
+num_70_o	sedamdeseti
+num_70_o	sedamdeseto
+num_70_o	sedamdesetog
+num_70_o	sedamdesetoj
+num_70_o	sedamdesetom
+num_72_o	sedamdeset druga
+num_72_o	sedamdeset druge
+num_72_o	sedamdeset drugi
+num_72_o	sedamdeset drugo
+num_72_o	sedamdeset drugog
+num_72_o	sedamdeset drugoj
+num_72_o	sedamdeset drugom
+num_107	sto sedam
+num_89_o	osamdeset deveta
+num_89_o	osamdeset devete
+num_89_o	osamdeset deveti
+num_89_o	osamdeset deveto
+num_89_o	osamdeset devetog
+num_89_o	osamdeset devetoj
+num_89_o	osamdeset devetom
+num_74_o	sedamdeset četvrta
+num_74_o	sedamdeset četvrte
+num_74_o	sedamdeset četvrti
+num_74_o	sedamdeset četvrto
+num_74_o	sedamdeset četvrtog
+num_74_o	sedamdeset četvrtoj
+num_74_o	sedamdeset četvrtom
+num_114	sto četrnaest
+num_555	petsto pedeset pet
+num_116	sto šesnaest
+num_122	sto dvadeset dva
+num_122	sto dvadeset dvije
+num_122	sto dvadeset dvoje
+num_144	sto četrdeset četiri
+num_104	sto četiri
+num_1992_o	tisuću devetsto devedeset druga
+num_1992_o	tisuću devetsto devedeset druge
+num_1992_o	tisuću devetsto devedeset drugi
+num_1992_o	tisuću devetsto devedeset drugo
+num_1992_o	tisuću devetsto devedeset drugog
+num_1992_o	tisuću devetsto devedeset drugoj
+num_1992_o	tisuću devetsto devedeset drugom
+num_59_o	pedeset deveta
+num_59_o	pedeset devete
+num_59_o	pedeset deveti
+num_59_o	pedeset deveto
+num_59_o	pedeset devetog
+num_59_o	pedeset devetoj
+num_59_o	pedeset devetom
+num_80_o	osamdeseta
+num_80_o	osamdesete
+num_80_o	osamdeseti
+num_80_o	osamdeseto
+num_80_o	osamdesetog
+num_80_o	osamdesetoj
+num_80_o	osamdesetom
+num_111	sto jedan
+num_111	sto jedanaest
+num_111	sto jedna
+num_111	sto jedni
+num_111	sto jedno
+num_1700	jedna tisuća sedamsto
+num_123	sto dvadeset tri
+num_141	sto četrdeset jedan
+num_141	sto četrdeset jedna
+num_141	sto četrdeset jedni
+num_141	sto četrdeset jedno
+num_145	sto četrdeset pet
+num_118	sto osamnaest
+num_1993_o	tisuću devetsto devedeset treća
+num_1993_o	tisuću devetsto devedeset treće
+num_1993_o	tisuću devetsto devedeset trećeg
+num_1993_o	tisuću devetsto devedeset trećem
+num_1993_o	tisuću devetsto devedeset treći
+num_1993_o	tisuću devetsto devedeset trećoj
+num_128	sto dvadeset osam
+num_69_o	šezdeset deveta
+num_69_o	šezdeset devete
+num_69_o	šezdeset deveti
+num_69_o	šezdeset deveto
+num_69_o	šezdeset devetog
+num_69_o	šezdeset devetoj
+num_69_o	šezdeset devetom
+num_2040_o	dvije tisuće četrdeseta
+num_2040_o	dvije tisuće četrdesete
+num_2040_o	dvije tisuće četrdeseti
+num_2040_o	dvije tisuće četrdeseto
+num_2040_o	dvije tisuće četrdesetog
+num_2040_o	dvije tisuće četrdesetoj
+num_2040_o	dvije tisuće četrdesetom
+num_147	sto četrdeset sedam
+num_1995_o	tisuću devetsto devedeset peta
+num_1995_o	tisuću devetsto devedeset pete
+num_1995_o	tisuću devetsto devedeset peti
+num_1995_o	tisuću devetsto devedeset peto
+num_1995_o	tisuću devetsto devedeset petog
+num_1995_o	tisuću devetsto devedeset petoj
+num_1995_o	tisuću devetsto devedeset petom
+num_1600	jedna tisuća šesto
+num_73_o	sedamdeset treća
+num_73_o	sedamdeset treće
+num_73_o	sedamdeset trećeg
+num_73_o	sedamdeset trećem
+num_73_o	sedamdeset treći
+num_73_o	sedamdeset trećoj
+num_1100	jedna tisuća sto
+num_64_o	šezdeset četvrta
+num_64_o	šezdeset četvrte
+num_64_o	šezdeset četvrti
+num_64_o	šezdeset četvrto
+num_64_o	šezdeset četvrtog
+num_64_o	šezdeset četvrtoj
+num_64_o	šezdeset četvrtom
+num_86_o	osamdeset šesta
+num_86_o	osamdeset šeste
+num_86_o	osamdeset šesti
+num_86_o	osamdeset šesto
+num_86_o	osamdeset šestog
+num_86_o	osamdeset šestoj
+num_86_o	osamdeset šestom
+num_9000	devet tisuća
+num_82_o	osamdeset druga
+num_82_o	osamdeset druge
+num_82_o	osamdeset drugi
+num_82_o	osamdeset drugo
+num_82_o	osamdeset drugog
+num_82_o	osamdeset drugoj
+num_82_o	osamdeset drugom
+num_103	sto tri
+num_1400	jedna tisuća četristo
+num_2023_g_o	dvije tisuće dvadeset treća godine
+num_2023_g_o	dvije tisuće dvadeset treće godine
+num_2023_g_o	dvije tisuće dvadeset trećoj godine
+num_53_o	pedeset treća
+num_53_o	pedeset treće
+num_53_o	pedeset trećeg
+num_53_o	pedeset trećem
+num_53_o	pedeset treći
+num_53_o	pedeset trećoj
+num_950	devetsto pedeset
+num_87_o	osamdeset sedma
+num_87_o	osamdeset sedme
+num_87_o	osamdeset sedmi
+num_87_o	osamdeset sedmo
+num_87_o	osamdeset sedmog
+num_87_o	osamdeset sedmoj
+num_87_o	osamdeset sedmom
+num_2009_g_o	dvije tisuće deveta godine
+num_2009_g_o	dvije tisuće devete godine
+num_2009_g_o	dvije tisuće devetoj godine
+num_83_o	osamdeset treća
+num_83_o	osamdeset treće
+num_83_o	osamdeset trećeg
+num_83_o	osamdeset trećem
+num_83_o	osamdeset treći
+num_83_o	osamdeset trećoj
+num_165	sto šezdeset pet
+num_510	petsto deset
+num_78_o	sedamdeset osma
+num_78_o	sedamdeset osme
+num_78_o	sedamdeset osmi
+num_78_o	sedamdeset osmo
+num_78_o	sedamdeset osmog
+num_78_o	sedamdeset osmoj
+num_78_o	sedamdeset osmom
+num_155	sto pedeset pet
+num_113	sto trinaest
+num_480	četristo osamdeset
+num_133	sto trideset tri
+num_2600	dve tisuće šesto
+num_156	sto pedeset šest
+num_175	sto sedamdeset pet
+num_124	sto dvadeset četiri
+num_290	dvjesto devedeset
+num_2012_g_o	dvije tisuće dvanaesta godine
+num_2012_g_o	dvije tisuće dvanaeste godine
+num_2012_g_o	dvije tisuće dvanaestoj godine
+num_2007_g_o	dvije tisuće sedma godine
+num_2007_g_o	dvije tisuće sedme godine
+num_2007_g_o	dvije tisuće sedmoj godine
+num_1994_o	tisuću devetsto devedeset četvrta
+num_1994_o	tisuću devetsto devedeset četvrte
+num_1994_o	tisuću devetsto devedeset četvrti
+num_1994_o	tisuću devetsto devedeset četvrto
+num_1994_o	tisuću devetsto devedeset četvrtog
+num_1994_o	tisuću devetsto devedeset četvrtoj
+num_1994_o	tisuću devetsto devedeset četvrtom
+num_75_o	sedamdeset peta
+num_75_o	sedamdeset pete
+num_75_o	sedamdeset peti
+num_75_o	sedamdeset peto
+num_75_o	sedamdeset petog
+num_75_o	sedamdeset petoj
+num_75_o	sedamdeset petom
+num_129	sto dvadeset devet
+num_2700	dve tisuće sedamsto
+num_3500	tri tisuće petsto
+num_158	sto pedeset osam
+num_121	sto dvadeset jedan
+num_121	sto dvadeset jedna
+num_121	sto dvadeset jedni
+num_121	sto dvadeset jedno
+num_185	sto osamdeset pet
+num_119	sto devetnaest
+num_2300	dve tisuće tristo
+num_340	tristo četrdeset
+num_109	sto devet
+num_1945_o	tisuću devetsto četrdeset peta
+num_1945_o	tisuću devetsto četrdeset pete
+num_1945_o	tisuću devetsto četrdeset peti
+num_1945_o	tisuću devetsto četrdeset peto
+num_1945_o	tisuću devetsto četrdeset petog
+num_1945_o	tisuću devetsto četrdeset petoj
+num_1945_o	tisuću devetsto četrdeset petom
+num_640	šesto četrdeset
+num_79_o	sedamdeset deveta
+num_79_o	sedamdeset devete
+num_79_o	sedamdeset deveti
+num_79_o	sedamdeset deveto
+num_79_o	sedamdeset devetog
+num_79_o	sedamdeset devetoj
+num_79_o	sedamdeset devetom
+num_576	petsto sedamdeset šest
+num_183	sto osamdeset tri
+num_2800	dve tisuće osamsto
+num_310	tristo deset
+num_143	sto četrdeset tri
+num_132	sto trideset dva
+num_132	sto trideset dvije
+num_132	sto trideset dvoje
+num_880	osamsto osamdeset
+num_2003_g_o	dvije tisuće treća godine
+num_2003_g_o	dvije tisuće treće godine
+num_2003_g_o	dvije tisuće trećoj godine
+num_131	sto trideset jedan
+num_131	sto trideset jedna
+num_131	sto trideset jedni
+num_131	sto trideset jedno
+num_174	sto sedamdeset četiri
+num_152	sto pedeset dva
+num_152	sto pedeset dvije
+num_152	sto pedeset dvoje
+num_148	sto četrdeset osam
+num_255	dvjesto pedeset pet
+num_304	tristo četiri
+num_440	četristo četrdeset
+num_136	sto trideset šest
+num_313	tristo trinaest
+num_77_o	sedamdeset sedma
+num_77_o	sedamdeset sedme
+num_77_o	sedamdeset sedmi
+num_77_o	sedamdeset sedmo
+num_77_o	sedamdeset sedmog
+num_77_o	sedamdeset sedmoj
+num_77_o	sedamdeset sedmom
+num_840	osamsto četrdeset
+num_173	sto sedamdeset tri
+num_84_o	osamdeset četvrta
+num_84_o	osamdeset četvrte
+num_84_o	osamdeset četvrti
+num_84_o	osamdeset četvrto
+num_84_o	osamdeset četvrtog
+num_84_o	osamdeset četvrtoj
+num_84_o	osamdeset četvrtom
+num_620	šesto dvadeset
+num_171	sto sedamdeset jedan
+num_171	sto sedamdeset jedna
+num_171	sto sedamdeset jedni
+num_171	sto sedamdeset jedno
+num_2010_g_o	dvije tisuće deseta godine
+num_2010_g_o	dvije tisuće desete godine
+num_2010_g_o	dvije tisuće desetoj godine
+num_142	sto četrdeset dva
+num_142	sto četrdeset dvije
+num_142	sto četrdeset dvoje
+num_284	dvjesto osamdeset četiri
+num_428	četristo dvadeset osam
+num_2200	dve tisuće dvjesto
+num_325	tristo dvadeset pet
+num_172	sto sedamdeset dva
+num_172	sto sedamdeset dvije
+num_172	sto sedamdeset dvoje
+num_2002_g_o	dvije tisuće druga godine
+num_2002_g_o	dvije tisuće druge godine
+num_2002_g_o	dvije tisuće drugoj godine
+num_2400	dve tisuće četristo
+num_138	sto trideset osam
+num_236	dvjesto trideset šest
+num_137	sto trideset sedam
+num_430	četristo trideset
+num_530	petsto trideset
+num_2006_g_o	dvije tisuće šesta godine
+num_2006_g_o	dvije tisuće šeste godine
+num_2006_g_o	dvije tisuće šestoj godine
+num_01_o	prva
+num_01_o	prve
+num_01_o	prvi
+num_01_o	prvo
+num_01_o	prvog
+num_01_o	prvoj
+num_01_o	prvom
+num_505	petsto pet
+num_225	dvjesto dvadeset pet
+num_580	petsto osamdeset
+num_375	tristo sedamdeset pet
+num_2033_o	dvije tisuće trideset treća
+num_2033_o	dvije tisuće trideset treće
+num_2033_o	dvije tisuće trideset trećeg
+num_2033_o	dvije tisuće trideset trećem
+num_2033_o	dvije tisuće trideset treći
+num_2033_o	dvije tisuće trideset trećoj
+num_168	sto šezdeset osam
+num_420	četristo dvadeset
+num_390	tristo devedeset
+num_1988_o	tisuću devetsto osamdeset osma
+num_1988_o	tisuću devetsto osamdeset osme
+num_1988_o	tisuću devetsto osamdeset osmi
+num_1988_o	tisuću devetsto osamdeset osmo
+num_1988_o	tisuću devetsto osamdeset osmog
+num_1988_o	tisuću devetsto osamdeset osmoj
+num_1988_o	tisuću devetsto osamdeset osmom
+num_215	dvjesto petnaest
+num_232	dvjesto trideset dva
+num_232	dvjesto trideset dvije
+num_232	dvjesto trideset dvoje
+num_161	sto šezdeset jedan
+num_161	sto šezdeset jedna
+num_161	sto šezdeset jedni
+num_161	sto šezdeset jedno
+num_690	šesto devedeset
+num_167	sto šezdeset sedam
+num_475	četristo sedamdeset pet
+num_203	dvjesto tri
+num_890	osamsto devedeset
+num_460	četristo šezdeset
+num_920	devetsto dvadeset
+num_4500	četiri tisuće petsto
+num_205	dvjesto pet
+num_570	petsto sedamdeset
+num_780	sedamsto osamdeset
+num_193	sto devedeset tri
+num_223	dvjesto dvadeset tri
+num_153	sto pedeset tri
+num_560	petsto šezdeset
+num_2038_o	dvije tisuće trideset osma
+num_2038_o	dvije tisuće trideset osme
+num_2038_o	dvije tisuće trideset osmi
+num_2038_o	dvije tisuće trideset osmo
+num_2038_o	dvije tisuće trideset osmog
+num_2038_o	dvije tisuće trideset osmoj
+num_2038_o	dvije tisuće trideset osmom
+num_540	petsto četrdeset
+num_159	sto pedeset devet
+num_720	sedamsto dvadeset
+num_680	šesto osamdeset
+num_670	šesto sedamdeset
+num_760	sedamsto šezdeset
+num_741	sedamsto četrdeset jedan
+num_741	sedamsto četrdeset jedna
+num_741	sedamsto četrdeset jedni
+num_741	sedamsto četrdeset jedno
+num_2004_g_o	dvije tisuće četvrta godine
+num_2004_g_o	dvije tisuće četvrte godine
+num_2004_g_o	dvije tisuće četvrtoj godine
+num_182	sto osamdeset dva
+num_182	sto osamdeset dvije
+num_182	sto osamdeset dvoje
+num_660	šesto šezdeset
+num_2001_g_o	dvije tisuće prva godine
+num_2001_g_o	dvije tisuće prve godine
+num_2001_g_o	dvije tisuće prvoj godine
+num_206	dvjesto šest
+num_710	sedamsto deset
+num_305	tristo pet
+num_2050_g_o	dvije tisuće pedeseta godine
+num_2050_g_o	dvije tisuće pedesete godine
+num_2050_g_o	dvije tisuće pedesetoj godine
+num_520	petsto dvadeset
+num_6500	šest tisuća petsto
+num_164	sto šezdeset četiri
+num_470	četristo sedamdeset
+num_999	devetsto devedeset devet
+num_214	dvjesto četrnaest
+num_336	tristo trideset šest
+num_162	sto šezdeset dva
+num_162	sto šezdeset dvije
+num_162	sto šezdeset dvoje
+num_630	šesto trideset
+num_2005_g_o	dvije tisuće peta godine
+num_2005_g_o	dvije tisuće pete godine
+num_2005_g_o	dvije tisuće petoj godine
+num_281	dvjesto osamdeset jedan
+num_281	dvjesto osamdeset jedna
+num_281	dvjesto osamdeset jedni
+num_281	dvjesto osamdeset jedno
+num_187	sto osamdeset sedam
+num_870	osamsto sedamdeset
+num_139	sto trideset devet
+num_264	dvjesto šezdeset četiri
+num_184	sto osamdeset četiri
+num_2070_o	dvije tisuće sedamdeseta
+num_2070_o	dvije tisuće sedamdesete
+num_2070_o	dvije tisuće sedamdeseti
+num_2070_o	dvije tisuće sedamdeseto
+num_2070_o	dvije tisuće sedamdesetog
+num_2070_o	dvije tisuće sedamdesetoj
+num_2070_o	dvije tisuće sedamdesetom
+num_195	sto devedeset pet
+num_245	dvjesto četrdeset pet
+num_333	tristo trideset tri
+num_274	dvjesto sedamdeset četiri
+num_276	dvjesto sedamdeset šest
+num_417	četristo sedamnaest
+num_228	dvjesto dvadeset osam
+num_163	sto šezdeset tri
+num_157	sto pedeset sedam
+num_271	dvjesto sedamdeset jedan
+num_271	dvjesto sedamdeset jedna
+num_271	dvjesto sedamdeset jedni
+num_271	dvjesto sedamdeset jedno
+num_265	dvjesto šezdeset pet
+num_1999_g_o	tisuću devetsto devedeset deveta godine
+num_1999_g_o	tisuću devetsto devedeset devete godine
+num_1999_g_o	tisuću devetsto devedeset devetoj godine
+num_218	dvjesto osamnaest
+num_625	šesto dvadeset pet
+num_166	sto šezdeset šest
+num_314	tristo četrnaest
+num_233	dvjesto trideset tri
+num_207	dvjesto sedam
+num_298	dvjesto devedeset osam
+num_146	sto četrdeset šest
+num_178	sto sedamdeset osam
+num_3400	tri tisuće četristo
+num_229	dvjesto dvadeset devet
+num_5500	pet tisuća petsto
+num_1900	tisuću devetsto
+num_149	sto četrdeset devet
+num_2020	dvije tisuće dvadeset
+num_237	dvjesto trideset sedam
+num_194	sto devedeset četiri
+num_275	dvjesto sedamdeset pet
+num_860	osamsto šezdeset
+num_2031_o	dvije tisuće trideset prva
+num_2031_o	dvije tisuće trideset prve
+num_2031_o	dvije tisuće trideset prvi
+num_2031_o	dvije tisuće trideset prvo
+num_2031_o	dvije tisuće trideset prvog
+num_2031_o	dvije tisuće trideset prvoj
+num_2031_o	dvije tisuće trideset prvom
+num_246	dvjesto četrdeset šest
+num_248	dvjesto četrdeset osam
+num_1989_o	tisuću devetsto osamdeset deveta
+num_1989_o	tisuću devetsto osamdeset devete
+num_1989_o	tisuću devetsto osamdeset deveti
+num_1989_o	tisuću devetsto osamdeset deveto
+num_1989_o	tisuću devetsto osamdeset devetog
+num_1989_o	tisuću devetsto osamdeset devetoj
+num_1989_o	tisuću devetsto osamdeset devetom
+num_7500	sedam tisuća petsto
+num_3200	tri tisuće dvjesto
+num_1250	jedna tisuća dvjesto pedeset
+num_235	dvjesto trideset pet
+num_1962_o	tisuću devetsto šezdeset druga
+num_1962_o	tisuću devetsto šezdeset druge
+num_1962_o	tisuću devetsto šezdeset drugi
+num_1962_o	tisuću devetsto šezdeset drugo
+num_1962_o	tisuću devetsto šezdeset drugog
+num_1962_o	tisuću devetsto šezdeset drugoj
+num_1962_o	tisuću devetsto šezdeset drugom
+num_219	dvjesto devetnaest
+num_241	dvjesto četrdeset jedan
+num_241	dvjesto četrdeset jedna
+num_241	dvjesto četrdeset jedni
+num_241	dvjesto četrdeset jedno
+num_683	šesto osamdeset tri
+num_227	dvjesto dvadeset sedam
+num_317	tristo sedamnaest
+num_3600	tri tisuće šesto
+num_504	petsto četiri
+num_316	tristo šesnaest
+num_244	dvjesto četrdeset četiri
+num_285	dvjesto osamdeset pet
+num_186	sto osamdeset šest
+num_2024_g_o	dvije tisuće dvadeset četvrta godine
+num_2024_g_o	dvije tisuće dvadeset četvrte godine
+num_2024_g_o	dvije tisuće dvadeset četvrtoj godine
+num_169	sto šezdeset devet
+num_176	sto sedamdeset šest
+num_208	dvjesto osam
+num_585	petsto osamdeset pet
+num_354	tristo pedeset četiri
+num_414	četristo četrnaest
+num_2328	dve tisuće tristo dvadeset osam
+num_287	dvjesto osamdeset sedam
+num_266	dvjesto šezdeset šest
+num_192	sto devedeset dva
+num_192	sto devedeset dvije
+num_192	sto devedeset dvoje
+num_402	četristo dva
+num_402	četristo dvije
+num_402	četristo dvoje
+num_410	četristo deset
+num_258	dvjesto pedeset osam
+num_224	dvjesto dvadeset četiri
+num_575	petsto sedamdeset pet
+num_226	dvjesto dvadeset šest
+num_217	dvjesto sedamnaest
+num_321	tristo dvadeset jedan
+num_321	tristo dvadeset jedna
+num_321	tristo dvadeset jedni
+num_321	tristo dvadeset jedno
+num_730	sedamsto trideset
+num_254	dvjesto pedeset četiri
+num_312	tristo dva
+num_312	tristo dvanaest
+num_312	tristo dvije
+num_312	tristo dvoje
+num_249	dvjesto četrdeset devet
+num_960	devetsto šezdeset
+num_216	dvjesto šesnaest
+num_279	dvjesto sedamdeset devet
+num_212	dvjesto dva
+num_212	dvjesto dvanaest
+num_212	dvjesto dvije
+num_212	dvjesto dvoje
+num_830	osamsto trideset
+num_154	sto pedeset četiri
+num_4600	četiri tisuće šesto
+num_283	dvjesto osamdeset tri
+num_273	dvjesto sedamdeset tri
+num_181	sto osamdeset jedan
+num_181	sto osamdeset jedna
+num_181	sto osamdeset jedni
+num_181	sto osamdeset jedno
+num_252	dvjesto pedeset dva
+num_252	dvjesto pedeset dvije
+num_252	dvjesto pedeset dvoje
+num_511	petsto jedan
+num_511	petsto jedanaest
+num_511	petsto jedna
+num_511	petsto jedni
+num_511	petsto jedno
+num_272	dvjesto sedamdeset dva
+num_272	dvjesto sedamdeset dvije
+num_272	dvjesto sedamdeset dvoje
+num_239	dvjesto trideset devet
+num_490	četristo devedeset
+num_590	petsto devedeset
+num_209	dvjesto devet
+num_1980_o	tisuću devetsto osamdeseta
+num_1980_o	tisuću devetsto osamdesete
+num_1980_o	tisuću devetsto osamdeseti
+num_1980_o	tisuću devetsto osamdeseto
+num_1980_o	tisuću devetsto osamdesetog
+num_1980_o	tisuću devetsto osamdesetoj
+num_1980_o	tisuću devetsto osamdesetom
+num_277	dvjesto sedamdeset sedam
+num_234	dvjesto trideset četiri
+num_790	sedamsto devedeset
+num_267	dvjesto šezdeset sedam
+num_196	sto devedeset šest
+num_251	dvjesto pedeset jedan
+num_251	dvjesto pedeset jedna
+num_251	dvjesto pedeset jedni
+num_251	dvjesto pedeset jedno
+num_904	devetsto četiri
+num_373	tristo sedamdeset tri
+num_404	četristo četiri
+num_367	tristo šezdeset sedam
+num_211	dvjesto jedan
+num_211	dvjesto jedanaest
+num_211	dvjesto jedna
+num_211	dvjesto jedni
+num_211	dvjesto jedno
+num_362	tristo šezdeset dva
+num_362	tristo šezdeset dvije
+num_362	tristo šezdeset dvoje
+num_1941_o	tisuću devetsto četrdeset prva
+num_1941_o	tisuću devetsto četrdeset prve
+num_1941_o	tisuću devetsto četrdeset prvi
+num_1941_o	tisuću devetsto četrdeset prvo
+num_1941_o	tisuću devetsto četrdeset prvog
+num_1941_o	tisuću devetsto četrdeset prvoj
+num_1941_o	tisuću devetsto četrdeset prvom
+num_412	četristo dva
+num_412	četristo dvanaest
+num_412	četristo dvije
+num_412	četristo dvoje
+num_507	petsto sedam
+num_1974_o	tisuću devetsto sedamdeset četvrta
+num_1974_o	tisuću devetsto sedamdeset četvrte
+num_1974_o	tisuću devetsto sedamdeset četvrti
+num_1974_o	tisuću devetsto sedamdeset četvrto
+num_1974_o	tisuću devetsto sedamdeset četvrtog
+num_1974_o	tisuću devetsto sedamdeset četvrtoj
+num_1974_o	tisuću devetsto sedamdeset četvrtom
+num_435	četristo trideset pet
+num_177	sto sedamdeset sedam
+num_315	tristo petnaest
+num_134	sto trideset četiri
+num_293	dvjesto devedeset tri
+num_382	tristo osamdeset dva
+num_382	tristo osamdeset dvije
+num_382	tristo osamdeset dvoje
+num_374	tristo sedamdeset četiri
+num_930	devetsto trideset
+num_179	sto sedamdeset devet
+num_188	sto osamdeset osam
+num_3700	tri tisuće sedamsto
+num_403	četristo tri
+num_820	osamsto dvadeset
+num_326	tristo dvadeset šest
+num_197	sto devedeset sedam
+num_289	dvjesto osamdeset devet
+num_2018	dvije tisuće osamnaest
+num_303	tristo tri
+num_1985_o	tisuću devetsto osamdeset peta
+num_1985_o	tisuću devetsto osamdeset pete
+num_1985_o	tisuću devetsto osamdeset peti
+num_1985_o	tisuću devetsto osamdeset peto
+num_1985_o	tisuću devetsto osamdeset petog
+num_1985_o	tisuću devetsto osamdeset petoj
+num_1985_o	tisuću devetsto osamdeset petom
+num_204	dvjesto četiri
+num_338	tristo trideset osam
+num_463	četristo šezdeset tri
+num_2025_g_o	dvije tisuće dvadeset peta godine
+num_2025_g_o	dvije tisuće dvadeset pete godine
+num_2025_g_o	dvije tisuće dvadeset petoj godine
+num_2016	dvije tisuće šesnaest
+num_427	četristo dvadeset sedam
+num_243	dvjesto četrdeset tri
+num_213	dvjesto trinaest
+num_1968_o	tisuću devetsto šezdeset osma
+num_1968_o	tisuću devetsto šezdeset osme
+num_1968_o	tisuću devetsto šezdeset osmi
+num_1968_o	tisuću devetsto šezdeset osmo
+num_1968_o	tisuću devetsto šezdeset osmog
+num_1968_o	tisuću devetsto šezdeset osmoj
+num_1968_o	tisuću devetsto šezdeset osmom
+num_286	dvjesto osamdeset šest
+num_2026_g_o	dvije tisuće dvadeset šesta godine
+num_2026_g_o	dvije tisuće dvadeset šeste godine
+num_2026_g_o	dvije tisuće dvadeset šestoj godine
+num_363	tristo šezdeset tri
+num_725	sedamsto dvadeset pet
+num_2100	dve tisuće sto
+num_387	tristo osamdeset sedam
+num_242	dvjesto četrdeset dva
+num_242	dvjesto četrdeset dvije
+num_242	dvjesto četrdeset dvoje
+num_295	dvjesto devedeset pet
+num_263	dvjesto šezdeset tri
+num_523	petsto dvadeset tri
+num_836	osamsto trideset šest
+num_384	tristo osamdeset četiri
+num_754	sedamsto pedeset četiri
+num_1977_o	tisuću devetsto sedamdeset sedma
+num_1977_o	tisuću devetsto sedamdeset sedme
+num_1977_o	tisuću devetsto sedamdeset sedmi
+num_1977_o	tisuću devetsto sedamdeset sedmo
+num_1977_o	tisuću devetsto sedamdeset sedmog
+num_1977_o	tisuću devetsto sedamdeset sedmoj
+num_1977_o	tisuću devetsto sedamdeset sedmom
+num_1979_o	tisuću devetsto sedamdeset deveta
+num_1979_o	tisuću devetsto sedamdeset devete
+num_1979_o	tisuću devetsto sedamdeset deveti
+num_1979_o	tisuću devetsto sedamdeset deveto
+num_1979_o	tisuću devetsto sedamdeset devetog
+num_1979_o	tisuću devetsto sedamdeset devetoj
+num_1979_o	tisuću devetsto sedamdeset devetom
+num_3900	tri tisuće devetsto
+num_445	četristo četrdeset pet
+num_377	tristo sedamdeset sedam
+num_262	dvjesto šezdeset dva
+num_262	dvjesto šezdeset dvije
+num_262	dvjesto šezdeset dvoje
+num_03_o	treća
+num_03_o	treće
+num_03_o	trećeg
+num_03_o	trećem
+num_03_o	treći
+num_03_o	trećoj
+num_329	tristo dvadeset devet
+num_288	dvjesto osamdeset osam
+num_744	sedamsto četrdeset četiri
+num_256	dvjesto pedeset šest
+num_364	tristo šezdeset četiri
+num_655	šesto pedeset pet
+num_306	tristo šest
+num_199	sto devedeset devet
+num_311	tristo jedan
+num_311	tristo jedanaest
+num_311	tristo jedna
+num_311	tristo jedni
+num_311	tristo jedno
+num_3300	tri tisuće tristo
+num_474	četristo sedamdeset četiri
+num_405	četristo pet
+num_442	četristo četrdeset dva
+num_442	četristo četrdeset dvije
+num_442	četristo četrdeset dvoje
+num_5200	pet tisuća dvjesto
+num_222	dvjesto dvadeset dva
+num_222	dvjesto dvadeset dvije
+num_222	dvjesto dvadeset dvoje
+num_429	četristo dvadeset devet
+num_301	tristo jedan
+num_301	tristo jedna
+num_301	tristo jedni
+num_301	tristo jedno
+num_361	tristo šezdeset jedan
+num_361	tristo šezdeset jedna
+num_361	tristo šezdeset jedni
+num_361	tristo šezdeset jedno
+num_1982_o	tisuću devetsto osamdeset druga
+num_1982_o	tisuću devetsto osamdeset druge
+num_1982_o	tisuću devetsto osamdeset drugi
+num_1982_o	tisuću devetsto osamdeset drugo
+num_1982_o	tisuću devetsto osamdeset drugog
+num_1982_o	tisuću devetsto osamdeset drugoj
+num_1982_o	tisuću devetsto osamdeset drugom
+num_6200	šest tisuća dvjesto
+num_292	dvjesto devedeset dva
+num_292	dvjesto devedeset dvije
+num_292	dvjesto devedeset dvoje
+num_2060_o	dvije tisuće šezdeseta
+num_2060_o	dvije tisuće šezdesete
+num_2060_o	dvije tisuće šezdeseti
+num_2060_o	dvije tisuće šezdeseto
+num_2060_o	dvije tisuće šezdesetog
+num_2060_o	dvije tisuće šezdesetoj
+num_2060_o	dvije tisuće šezdesetom
+num_1971_o	tisuću devetsto sedamdeset prva
+num_1971_o	tisuću devetsto sedamdeset prve
+num_1971_o	tisuću devetsto sedamdeset prvi
+num_1971_o	tisuću devetsto sedamdeset prvo
+num_1971_o	tisuću devetsto sedamdeset prvog
+num_1971_o	tisuću devetsto sedamdeset prvoj
+num_1971_o	tisuću devetsto sedamdeset prvom
+num_464	četristo šezdeset četiri
+num_323	tristo dvadeset tri
+num_592	petsto devedeset dva
+num_592	petsto devedeset dvije
+num_592	petsto devedeset dvoje
+num_3750	tri tisuće sedamsto pedeset
+num_2010	dvije tisuće deset
+num_369	tristo šezdeset devet
+num_294	dvjesto devedeset četiri
+num_346	tristo četrdeset šest
+num_595	petsto devedeset pet
+num_189	sto osamdeset devet
+num_198	sto devedeset osam
+num_299	dvjesto devedeset devet
+num_436	četristo trideset šest
+num_406	četristo šest
+num_308	tristo osam
+num_2019	dvije tisuće devetnaest
+num_3100	tri tisuće sto
+num_1961_o	tisuću devetsto šezdeset prva
+num_1961_o	tisuću devetsto šezdeset prve
+num_1961_o	tisuću devetsto šezdeset prvi
+num_1961_o	tisuću devetsto šezdeset prvo
+num_1961_o	tisuću devetsto šezdeset prvog
+num_1961_o	tisuću devetsto šezdeset prvoj
+num_1961_o	tisuću devetsto šezdeset prvom
+num_395	tristo devedeset pet
+num_431	četristo trideset jedan
+num_431	četristo trideset jedna
+num_431	četristo trideset jedni
+num_431	četristo trideset jedno
+num_358	tristo pedeset osam
+num_515	petsto petnaest
+num_344	tristo četrdeset četiri
+num_385	tristo osamdeset pet
+num_618	šesto osamnaest
+num_1986_o	tisuću devetsto osamdeset šesta
+num_1986_o	tisuću devetsto osamdeset šeste
+num_1986_o	tisuću devetsto osamdeset šesti
+num_1986_o	tisuću devetsto osamdeset šesto
+num_1986_o	tisuću devetsto osamdeset šestog
+num_1986_o	tisuću devetsto osamdeset šestoj
+num_1986_o	tisuću devetsto osamdeset šestom
+num_806	osamsto šest
+num_201	dvjesto jedan
+num_201	dvjesto jedna
+num_201	dvjesto jedni
+num_201	dvjesto jedno
+num_1978_o	tisuću devetsto sedamdeset osma
+num_1978_o	tisuću devetsto sedamdeset osme
+num_1978_o	tisuću devetsto sedamdeset osmi
+num_1978_o	tisuću devetsto sedamdeset osmo
+num_1978_o	tisuću devetsto sedamdeset osmog
+num_1978_o	tisuću devetsto sedamdeset osmoj
+num_1978_o	tisuću devetsto sedamdeset osmom
+num_297	dvjesto devedeset sedam
+num_606	šesto šest
+num_675	šesto sedamdeset pet
+num_448	četristo četrdeset osam
+num_770	sedamsto sedamdeset
+num_4200	četiri tisuće dvjesto
+num_419	četristo devetnaest
+num_542	petsto četrdeset dva
+num_542	petsto četrdeset dvije
+num_542	petsto četrdeset dvoje
+num_537	petsto trideset sedam
+num_08_o	osma
+num_08_o	osme
+num_08_o	osmi
+num_08_o	osmo
+num_08_o	osmog
+num_08_o	osmoj
+num_08_o	osmom
+num_665	šesto šezdeset pet
+num_2900	dve tisuće devetsto
+num_1516	jedna tisuća petsto šesnaest
+num_432	četristo trideset dva
+num_432	četristo trideset dvije
+num_432	četristo trideset dvoje
+num_757	sedamsto pedeset sedam
+num_805	osamsto pet
+num_319	tristo devetnaest
+num_386	tristo osamdeset šest
+num_1991_g_o	tisuću devetsto devedeset prva godine
+num_1991_g_o	tisuću devetsto devedeset prve godine
+num_1991_g_o	tisuću devetsto devedeset prvoj godine
+num_577	petsto sedamdeset sedam
+num_970	devetsto sedamdeset
+num_528	petsto dvadeset osam
+num_335	tristo trideset pet
+num_716	sedamsto šesnaest
+num_740	sedamsto četrdeset
+num_2028_o	dvije tisuće dvadeset osma
+num_2028_o	dvije tisuće dvadeset osme
+num_2028_o	dvije tisuće dvadeset osmi
+num_2028_o	dvije tisuće dvadeset osmo
+num_2028_o	dvije tisuće dvadeset osmog
+num_2028_o	dvije tisuće dvadeset osmoj
+num_2028_o	dvije tisuće dvadeset osmom
+num_722	sedamsto dvadeset dva
+num_722	sedamsto dvadeset dvije
+num_722	sedamsto dvadeset dvoje
+num_202	dvjesto dva
+num_202	dvjesto dvije
+num_202	dvjesto dvoje
+num_345	tristo četrdeset pet
+num_328	tristo dvadeset osam
+num_516	petsto šesnaest
+num_913	devetsto trinaest
+num_447	četristo četrdeset sedam
+num_1993_g_o	tisuću devetsto devedeset treća godine
+num_1993_g_o	tisuću devetsto devedeset treće godine
+num_1993_g_o	tisuću devetsto devedeset trećoj godine
+num_2015	dvije tisuće petnaest
+num_564	petsto šezdeset četiri
+num_269	dvjesto šezdeset devet
+num_465	četristo šezdeset pet
+num_653	šesto pedeset tri
+num_691	šesto devedeset jedan
+num_691	šesto devedeset jedna
+num_691	šesto devedeset jedni
+num_691	šesto devedeset jedno
+num_4700	četiri tisuće sedamsto
+num_915	devetsto petnaest
+num_1244	jedna tisuća dvjesto četrdeset četiri
+num_327	tristo dvadeset sedam
+num_424	četristo dvadeset četiri
+num_278	dvjesto sedamdeset osam
+num_3991	tri tisuće devetsto devedeset jedan
+num_3991	tri tisuće devetsto devedeset jedna
+num_3991	tri tisuće devetsto devedeset jedni
+num_3991	tri tisuće devetsto devedeset jedno
+num_366	tristo šezdeset šest
+num_1944_o	tisuću devetsto četrdeset četvrta
+num_1944_o	tisuću devetsto četrdeset četvrte
+num_1944_o	tisuću devetsto četrdeset četvrti
+num_1944_o	tisuću devetsto četrdeset četvrto
+num_1944_o	tisuću devetsto četrdeset četvrtog
+num_1944_o	tisuću devetsto četrdeset četvrtoj
+num_1944_o	tisuću devetsto četrdeset četvrtom
+num_529	petsto dvadeset devet
+num_439	četristo trideset devet
+num_426	četristo dvadeset šest
+num_502	petsto dva
+num_502	petsto dvije
+num_502	petsto dvoje
+num_422	četristo dvadeset dva
+num_422	četristo dvadeset dvije
+num_422	četristo dvadeset dvoje
+num_253	dvjesto pedeset tri
+num_607	šesto sedam
+num_980	devetsto osamdeset
+num_706	sedamsto šest
+num_1918_o	tisuću devetsto osamnaesta
+num_1918_o	tisuću devetsto osamnaeste
+num_1918_o	tisuću devetsto osamnaesti
+num_1918_o	tisuću devetsto osamnaesto
+num_1918_o	tisuću devetsto osamnaestog
+num_1918_o	tisuću devetsto osamnaestoj
+num_1918_o	tisuću devetsto osamnaestom
+num_331	tristo trideset jedan
+num_331	tristo trideset jedna
+num_331	tristo trideset jedni
+num_331	tristo trideset jedno
+num_878	osamsto sedamdeset osam
+num_221	dvjesto dvadeset jedan
+num_221	dvjesto dvadeset jedna
+num_221	dvjesto dvadeset jedni
+num_221	dvjesto dvadeset jedno
+num_1960_o	tisuću devetsto šezdeseta
+num_1960_o	tisuću devetsto šezdesete
+num_1960_o	tisuću devetsto šezdeseti
+num_1960_o	tisuću devetsto šezdeseto
+num_1960_o	tisuću devetsto šezdesetog
+num_1960_o	tisuću devetsto šezdesetoj
+num_1960_o	tisuću devetsto šezdesetom
+num_587	petsto osamdeset sedam
+num_488	četristo osamdeset osam
+num_771	sedamsto sedamdeset jedan
+num_771	sedamsto sedamdeset jedna
+num_771	sedamsto sedamdeset jedni
+num_771	sedamsto sedamdeset jedno
+num_532	petsto trideset dva
+num_532	petsto trideset dvije
+num_532	petsto trideset dvoje
+num_451	četristo pedeset jedan
+num_451	četristo pedeset jedna
+num_451	četristo pedeset jedni
+num_451	četristo pedeset jedno
+num_647	šesto četrdeset sedam
+num_307	tristo sedam
+num_318	tristo osamnaest
+num_467	četristo šezdeset sedam
+num_444	četristo četrdeset četiri
+num_355	tristo pedeset pet
+num_332	tristo trideset dva
+num_332	tristo trideset dvije
+num_332	tristo trideset dvoje
+num_07_o	sedma
+num_07_o	sedme
+num_07_o	sedmi
+num_07_o	sedmo
+num_07_o	sedmog
+num_07_o	sedmoj
+num_07_o	sedmom
+num_498	četristo devedeset osam
+num_359	tristo pedeset devet
+num_751	sedamsto pedeset jedan
+num_751	sedamsto pedeset jedna
+num_751	sedamsto pedeset jedni
+num_751	sedamsto pedeset jedno
+num_352	tristo pedeset dva
+num_352	tristo pedeset dvije
+num_352	tristo pedeset dvoje
+num_1948_o	tisuću devetsto četrdeset osma
+num_1948_o	tisuću devetsto četrdeset osme
+num_1948_o	tisuću devetsto četrdeset osmi
+num_1948_o	tisuću devetsto četrdeset osmo
+num_1948_o	tisuću devetsto četrdeset osmog
+num_1948_o	tisuću devetsto četrdeset osmoj
+num_1948_o	tisuću devetsto četrdeset osmom
+num_2017	dvije tisuće sedamnaest
+num_8500	osam tisuća petsto
+num_682	šesto osamdeset dva
+num_682	šesto osamdeset dvije
+num_682	šesto osamdeset dvoje
+num_381	tristo osamdeset jedan
+num_381	tristo osamdeset jedna
+num_381	tristo osamdeset jedni
+num_381	tristo osamdeset jedno
+num_578	petsto sedamdeset osam
+num_543	petsto četrdeset tri
+num_09_o	deveta
+num_09_o	devete
+num_09_o	deveti
+num_09_o	deveto
+num_09_o	devetog
+num_09_o	devetoj
+num_09_o	devetom
+num_302	tristo dva
+num_302	tristo dvije
+num_302	tristo dvoje
+num_506	petsto šest
+num_231	dvjesto trideset jedan
+num_231	dvjesto trideset jedna
+num_231	dvjesto trideset jedni
+num_231	dvjesto trideset jedno
+num_357	tristo pedeset sedam
+num_2032_o	dvije tisuće trideset druga
+num_2032_o	dvije tisuće trideset druge
+num_2032_o	dvije tisuće trideset drugi
+num_2032_o	dvije tisuće trideset drugo
+num_2032_o	dvije tisuće trideset drugog
+num_2032_o	dvije tisuće trideset drugoj
+num_2032_o	dvije tisuće trideset drugom
+num_473	četristo sedamdeset tri
+num_1992_g_o	tisuću devetsto devedeset druga godine
+num_1992_g_o	tisuću devetsto devedeset druge godine
+num_1992_g_o	tisuću devetsto devedeset drugoj godine
+num_291	dvjesto devedeset jedan
+num_291	dvjesto devedeset jedna
+num_291	dvjesto devedeset jedni
+num_291	dvjesto devedeset jedno
+num_758	sedamsto pedeset osam
+num_888	osamsto osamdeset osam
+num_2013	dvije tisuće trinaest
+num_703	sedamsto tri
+num_05_o	peta
+num_05_o	pete
+num_05_o	peti
+num_05_o	peto
+num_05_o	petog
+num_05_o	petoj
+num_05_o	petom
+num_425	četristo dvadeset pet
+num_455	četristo pedeset pet
+num_545	petsto četrdeset pet
+num_343	tristo četrdeset tri
+num_309	tristo devet
+num_191	sto devedeset jedan
+num_191	sto devedeset jedna
+num_191	sto devedeset jedni
+num_191	sto devedeset jedno
+num_1990_g_o	tisuću devetsto devedeseta godine
+num_1990_g_o	tisuću devetsto devedesete godine
+num_1990_g_o	tisuću devetsto devedesetoj godine
+num_423	četristo dvadeset tri
+num_2320	dve tisuće tristo dvadeset
+num_748	sedamsto četrdeset osam
+num_06_o	šesta
+num_06_o	šeste
+num_06_o	šesti
+num_06_o	šesto
+num_06_o	šestog
+num_06_o	šestoj
+num_06_o	šestom
+num_5600	pet tisuća šesto
+num_624	šesto dvadeset četiri
+num_826	osamsto dvadeset šest
+num_1997_g_o	tisuću devetsto devedeset sedma godine
+num_1997_g_o	tisuću devetsto devedeset sedme godine
+num_1997_g_o	tisuću devetsto devedeset sedmoj godine
+num_1984_o	tisuću devetsto osamdeset četvrta
+num_1984_o	tisuću devetsto osamdeset četvrte
+num_1984_o	tisuću devetsto osamdeset četvrti
+num_1984_o	tisuću devetsto osamdeset četvrto
+num_1984_o	tisuću devetsto osamdeset četvrtog
+num_1984_o	tisuću devetsto osamdeset četvrtoj
+num_1984_o	tisuću devetsto osamdeset četvrtom
+num_643	šesto četrdeset tri
+num_438	četristo trideset osam
+num_641	šesto četrdeset jedan
+num_641	šesto četrdeset jedna
+num_641	šesto četrdeset jedni
+num_641	šesto četrdeset jedno
+num_886	osamsto osamdeset šest
+num_347	tristo četrdeset sedam
+num_772	sedamsto sedamdeset dva
+num_772	sedamsto sedamdeset dvije
+num_772	sedamsto sedamdeset dvoje
+num_342	tristo četrdeset dva
+num_342	tristo četrdeset dvije
+num_342	tristo četrdeset dvoje
+num_02_o	druga
+num_02_o	druge
+num_02_o	drugi
+num_02_o	drugo
+num_02_o	drugog
+num_02_o	drugoj
+num_02_o	drugom
+num_5300	pet tisuća tristo
+num_484	četristo osamdeset četiri
+num_1970_o	tisuću devetsto sedamdeseta
+num_1970_o	tisuću devetsto sedamdesete
+num_1970_o	tisuću devetsto sedamdeseti
+num_1970_o	tisuću devetsto sedamdeseto
+num_1970_o	tisuću devetsto sedamdesetog
+num_1970_o	tisuću devetsto sedamdesetoj
+num_1970_o	tisuću devetsto sedamdesetom
+num_437	četristo trideset sedam
+num_875	osamsto sedamdeset pet
+num_397	tristo devedeset sedam
+num_597	petsto devedeset sedam
+num_353	tristo pedeset tri
+num_522	petsto dvadeset dva
+num_522	petsto dvadeset dvije
+num_522	petsto dvadeset dvoje
+num_454	četristo pedeset četiri
+num_944	devetsto četrdeset četiri
+num_997	devetsto devedeset sedam
+num_349	tristo četrdeset devet
+num_774	sedamsto sedamdeset četiri
+num_927	devetsto dvadeset sedam
+num_1987_o	tisuću devetsto osamdeset sedma
+num_1987_o	tisuću devetsto osamdeset sedme
+num_1987_o	tisuću devetsto osamdeset sedmi
+num_1987_o	tisuću devetsto osamdeset sedmo
+num_1987_o	tisuću devetsto osamdeset sedmog
+num_1987_o	tisuću devetsto osamdeset sedmoj
+num_1987_o	tisuću devetsto osamdeset sedmom
+num_610	šesto deset
+num_479	četristo sedamdeset devet
+num_702	sedamsto dva
+num_702	sedamsto dvije
+num_702	sedamsto dvoje
+num_086	osamdeset šest
+num_449	četristo četrdeset devet
+num_469	četristo šezdeset devet
+num_582	petsto osamdeset dva
+num_582	petsto osamdeset dvije
+num_582	petsto osamdeset dvoje
+num_478	četristo sedamdeset osam
+num_421	četristo dvadeset jedan
+num_421	četristo dvadeset jedna
+num_421	četristo dvadeset jedni
+num_421	četristo dvadeset jedno
+num_1929_o	tisuću devetsto dvadeset deveta
+num_1929_o	tisuću devetsto dvadeset devete
+num_1929_o	tisuću devetsto dvadeset deveti
+num_1929_o	tisuću devetsto dvadeset deveto
+num_1929_o	tisuću devetsto dvadeset devetog
+num_1929_o	tisuću devetsto dvadeset devetoj
+num_1929_o	tisuću devetsto dvadeset devetom
+num_2027_g_o	dvije tisuće dvadeset sedma godine
+num_2027_g_o	dvije tisuće dvadeset sedme godine
+num_2027_g_o	dvije tisuće dvadeset sedmoj godine
+num_411	četristo jedan
+num_411	četristo jedanaest
+num_411	četristo jedna
+num_411	četristo jedni
+num_411	četristo jedno
+num_573	petsto sedamdeset tri
+num_835	osamsto trideset pet
+num_535	petsto trideset pet
+num_972	devetsto sedamdeset dva
+num_972	devetsto sedamdeset dvije
+num_972	devetsto sedamdeset dvoje
+num_717	sedamsto sedamnaest
+num_524	petsto dvadeset četiri
+num_1830	jedna tisuća osamsto trideset
+num_389	tristo osamdeset devet
+num_259	dvjesto pedeset devet
+num_471	četristo sedamdeset jedan
+num_471	četristo sedamdeset jedna
+num_471	četristo sedamdeset jedni
+num_471	četristo sedamdeset jedno
+num_466	četristo šezdeset šest
+num_348	tristo četrdeset osam
+num_247	dvjesto četrdeset sedam
+num_407	četristo sedam
+num_1001	jedna tisuća jedan
+num_1001	jedna tisuća jedna
+num_1001	jedna tisuća jedni
+num_1001	jedna tisuća jedno
+num_566	petsto šezdeset šest
+num_711	sedamsto jedan
+num_711	sedamsto jedanaest
+num_711	sedamsto jedna
+num_711	sedamsto jedni
+num_711	sedamsto jedno
+num_477	četristo sedamdeset sedam
+num_623	šesto dvadeset tri
+num_517	petsto sedamnaest
+num_534	petsto trideset četiri
+num_1936	tisuću devetsto trideset šest
+num_1750	jedna tisuća sedamsto pedeset
+num_1903	tisuću devetsto tri
+num_807	osamsto sedam
+num_485	četristo osamdeset pet
+num_491	četristo devedeset jedan
+num_491	četristo devedeset jedna
+num_491	četristo devedeset jedni
+num_491	četristo devedeset jedno
+num_396	tristo devedeset šest
+num_372	tristo sedamdeset dva
+num_372	tristo sedamdeset dvije
+num_372	tristo sedamdeset dvoje
+num_462	četristo šezdeset dva
+num_462	četristo šezdeset dvije
+num_462	četristo šezdeset dvoje
+num_651	šesto pedeset jedan
+num_651	šesto pedeset jedna
+num_651	šesto pedeset jedni
+num_651	šesto pedeset jedno
+num_940	devetsto četrdeset
+num_497	četristo devedeset sedam
+num_694	šesto devedeset četiri
+num_810	osamsto deset
+num_959	devetsto pedeset devet
+num_378	tristo sedamdeset osam
+num_612	šesto dva
+num_612	šesto dvanaest
+num_612	šesto dvije
+num_612	šesto dvoje
+num_409	četristo devet
+num_635	šesto trideset pet
+num_282	dvjesto osamdeset dva
+num_282	dvjesto osamdeset dvije
+num_282	dvjesto osamdeset dvoje
+num_884	osamsto osamdeset četiri
+num_608	šesto osam
+num_567	petsto šezdeset sedam
+num_2009	dvije tisuće devet
+num_821	osamsto dvadeset jedan
+num_821	osamsto dvadeset jedna
+num_821	osamsto dvadeset jedni
+num_821	osamsto dvadeset jedno
+num_759	sedamsto pedeset devet
+num_985	devetsto osamdeset pet
+num_525	petsto dvadeset pet
+num_2660	dve tisuće šesto šezdeset
+num_1663	jedna tisuća šesto šezdeset tri
+num_394	tristo devedeset četiri
+num_418	četristo osamnaest
+num_867	osamsto šezdeset sedam
+num_8200	osam tisuća dvjesto
+num_472	četristo sedamdeset dva
+num_472	četristo sedamdeset dvije
+num_472	četristo sedamdeset dvoje
+num_761	sedamsto šezdeset jedan
+num_761	sedamsto šezdeset jedna
+num_761	sedamsto šezdeset jedni
+num_761	sedamsto šezdeset jedno
+num_1998_g_o	tisuću devetsto devedeset osma godine
+num_1998_g_o	tisuću devetsto devedeset osme godine
+num_1998_g_o	tisuću devetsto devedeset osmoj godine
+num_512	petsto dva
+num_512	petsto dvanaest
+num_512	petsto dvije
+num_512	petsto dvoje
+num_324	tristo dvadeset četiri
+num_975	devetsto sedamdeset pet
+num_495	četristo devedeset pet
+num_3821	tri tisuće osamsto dvadeset jedan
+num_3821	tri tisuće osamsto dvadeset jedna
+num_3821	tri tisuće osamsto dvadeset jedni
+num_3821	tri tisuće osamsto dvadeset jedno
+num_492	četristo devedeset dva
+num_492	četristo devedeset dvije
+num_492	četristo devedeset dvoje
+num_689	šesto osamdeset devet
+num_1996_g_o	tisuću devetsto devedeset šesta godine
+num_1996_g_o	tisuću devetsto devedeset šeste godine
+num_1996_g_o	tisuću devetsto devedeset šestoj godine
+num_486	četristo osamdeset šest
+num_1583	jedna tisuća petsto osamdeset tri
+num_737	sedamsto trideset sedam
+num_521	petsto dvadeset jedan
+num_521	petsto dvadeset jedna
+num_521	petsto dvadeset jedni
+num_521	petsto dvadeset jedno
+num_1950_o	tisuću devetsto pedeseta
+num_1950_o	tisuću devetsto pedesete
+num_1950_o	tisuću devetsto pedeseti
+num_1950_o	tisuću devetsto pedeseto
+num_1950_o	tisuću devetsto pedesetog
+num_1950_o	tisuću devetsto pedesetoj
+num_1950_o	tisuću devetsto pedesetom
+num_808	osamsto osam
+num_664	šesto šezdeset četiri
+num_735	sedamsto trideset pet
+num_1967_o	tisuću devetsto šezdeset sedma
+num_1967_o	tisuću devetsto šezdeset sedme
+num_1967_o	tisuću devetsto šezdeset sedmi
+num_1967_o	tisuću devetsto šezdeset sedmo
+num_1967_o	tisuću devetsto šezdeset sedmog
+num_1967_o	tisuću devetsto šezdeset sedmoj
+num_1967_o	tisuću devetsto šezdeset sedmom
+num_922	devetsto dvadeset dva
+num_922	devetsto dvadeset dvije
+num_922	devetsto dvadeset dvoje
+num_468	četristo šezdeset osam
+num_715	sedamsto petnaest
+num_1923	tisuću devetsto dvadeset tri
+num_768	sedamsto šezdeset osam
+num_393	tristo devedeset tri
+num_1919_o	tisuću devetsto devetnaesta
+num_1919_o	tisuću devetsto devetnaeste
+num_1919_o	tisuću devetsto devetnaesti
+num_1919_o	tisuću devetsto devetnaesto
+num_1919_o	tisuću devetsto devetnaestog
+num_1919_o	tisuću devetsto devetnaestoj
+num_1919_o	tisuću devetsto devetnaestom
+num_1912_o	tisuću devetsto dvanaesta
+num_1912_o	tisuću devetsto dvanaeste
+num_1912_o	tisuću devetsto dvanaesti
+num_1912_o	tisuću devetsto dvanaesto
+num_1912_o	tisuću devetsto dvanaestog
+num_1912_o	tisuću devetsto dvanaestoj
+num_1912_o	tisuću devetsto dvanaestom
+num_939	devetsto trideset devet
+num_553	petsto pedeset tri
+num_804	osamsto četiri
+num_687	šesto osamdeset sedam
+num_261	dvjesto šezdeset jedan
+num_261	dvjesto šezdeset jedna
+num_261	dvjesto šezdeset jedni
+num_261	dvjesto šezdeset jedno
+num_549	petsto četrdeset devet
+num_446	četristo četrdeset šest
+num_1947_o	tisuću devetsto četrdeset sedma
+num_1947_o	tisuću devetsto četrdeset sedme
+num_1947_o	tisuću devetsto četrdeset sedmi
+num_1947_o	tisuću devetsto četrdeset sedmo
+num_1947_o	tisuću devetsto četrdeset sedmog
+num_1947_o	tisuću devetsto četrdeset sedmoj
+num_1947_o	tisuću devetsto četrdeset sedmom
+num_721	sedamsto dvadeset jedan
+num_721	sedamsto dvadeset jedna
+num_721	sedamsto dvadeset jedni
+num_721	sedamsto dvadeset jedno
+num_518	petsto osamnaest
+num_818	osamsto osamnaest
+num_554	petsto pedeset četiri
+num_892	osamsto devedeset dva
+num_892	osamsto devedeset dvije
+num_892	osamsto devedeset dvoje
+num_558	petsto pedeset osam
+num_684	šesto osamdeset četiri
+num_633	šesto trideset tri
+num_993	devetsto devedeset tri
+num_334	tristo trideset četiri
+num_568	petsto šezdeset osam
+num_503	petsto tri
+num_2039_o	dvije tisuće trideset deveta
+num_2039_o	dvije tisuće trideset devete
+num_2039_o	dvije tisuće trideset deveti
+num_2039_o	dvije tisuće trideset deveto
+num_2039_o	dvije tisuće trideset devetog
+num_2039_o	dvije tisuće trideset devetoj
+num_2039_o	dvije tisuće trideset devetom
+num_863	osamsto šezdeset tri
+num_797	sedamsto devedeset sedam
+num_574	petsto sedamdeset četiri
+num_671	šesto sedamdeset jedan
+num_671	šesto sedamdeset jedna
+num_671	šesto sedamdeset jedni
+num_671	šesto sedamdeset jedno
+num_594	petsto devedeset četiri
+num_1925_o	tisuću devetsto dvadeset peta
+num_1925_o	tisuću devetsto dvadeset pete
+num_1925_o	tisuću devetsto dvadeset peti
+num_1925_o	tisuću devetsto dvadeset peto
+num_1925_o	tisuću devetsto dvadeset petog
+num_1925_o	tisuću devetsto dvadeset petoj
+num_1925_o	tisuću devetsto dvadeset petom
+num_544	petsto četrdeset četiri
+num_925	devetsto dvadeset pet
+num_536	petsto trideset šest
+num_638	šesto trideset osam
+num_351	tristo pedeset jedan
+num_351	tristo pedeset jedna
+num_351	tristo pedeset jedni
+num_351	tristo pedeset jedno
+num_526	petsto dvadeset šest
+num_616	šesto šesnaest
+num_658	šesto pedeset osam
+num_586	petsto osamdeset šest
+num_341	tristo četrdeset jedan
+num_341	tristo četrdeset jedna
+num_341	tristo četrdeset jedni
+num_341	tristo četrdeset jedno
+num_676	šesto sedamdeset šest
+num_845	osamsto četrdeset pet
+num_948	devetsto četrdeset osam
+num_2058_o	dvije tisuće pedeset osma
+num_2058_o	dvije tisuće pedeset osme
+num_2058_o	dvije tisuće pedeset osmi
+num_2058_o	dvije tisuće pedeset osmo
+num_2058_o	dvije tisuće pedeset osmog
+num_2058_o	dvije tisuće pedeset osmoj
+num_2058_o	dvije tisuće pedeset osmom
+num_00	nula
+num_588	petsto osamdeset osam
+num_392	tristo devedeset dva
+num_392	tristo devedeset dvije
+num_392	tristo devedeset dvoje
+num_1973_o	tisuću devetsto sedamdeset treća
+num_1973_o	tisuću devetsto sedamdeset treće
+num_1973_o	tisuću devetsto sedamdeset trećeg
+num_1973_o	tisuću devetsto sedamdeset trećem
+num_1973_o	tisuću devetsto sedamdeset treći
+num_1973_o	tisuću devetsto sedamdeset trećoj
+num_337	tristo trideset sedam
+num_533	petsto trideset tri
+num_617	šesto sedamnaest
+num_714	sedamsto četrnaest
+num_513	petsto trinaest
+num_672	šesto sedamdeset dva
+num_672	šesto sedamdeset dvije
+num_672	šesto sedamdeset dvoje
+num_1137	jedna tisuća sto trideset sedam
+num_753	sedamsto pedeset tri
+num_1209	jedna tisuća dvjesto devet
+num_803	osamsto tri
+num_652	šesto pedeset dva
+num_652	šesto pedeset dvije
+num_652	šesto pedeset dvoje
+num_452	četristo pedeset dva
+num_452	četristo pedeset dvije
+num_452	četristo pedeset dvoje
+num_2043_o	dvije tisuće četrdeset treća
+num_2043_o	dvije tisuće četrdeset treće
+num_2043_o	dvije tisuće četrdeset trećeg
+num_2043_o	dvije tisuće četrdeset trećem
+num_2043_o	dvije tisuće četrdeset treći
+num_2043_o	dvije tisuće četrdeset trećoj
+num_379	tristo sedamdeset devet
+num_858	osamsto pedeset osam
+num_723	sedamsto dvadeset tri
+num_508	petsto osam
+num_4655	četiri tisuće šesto pedeset pet
+num_565	petsto šezdeset pet
+num_1588	jedna tisuća petsto osamdeset osam
+num_1963_o	tisuću devetsto šezdeset treća
+num_1963_o	tisuću devetsto šezdeset treće
+num_1963_o	tisuću devetsto šezdeset trećeg
+num_1963_o	tisuću devetsto šezdeset trećem
+num_1963_o	tisuću devetsto šezdeset treći
+num_1963_o	tisuću devetsto šezdeset trećoj
+num_649	šesto četrdeset devet
+num_732	sedamsto trideset dva
+num_732	sedamsto trideset dvije
+num_732	sedamsto trideset dvoje
+num_322	tristo dvadeset dva
+num_322	tristo dvadeset dvije
+num_322	tristo dvadeset dvoje
+num_846	osamsto četrdeset šest
+num_942	devetsto četrdeset dva
+num_942	devetsto četrdeset dvije
+num_942	devetsto četrdeset dvoje
+num_708	sedamsto osam
+num_963	devetsto šezdeset tri
+num_872	osamsto sedamdeset dva
+num_872	osamsto sedamdeset dvije
+num_872	osamsto sedamdeset dvoje
+num_1020	jedna tisuća dvadeset
+num_747	sedamsto četrdeset sedam
+num_736	sedamsto trideset šest
+num_609	šesto devet
+num_499	četristo devedeset devet
+num_519	petsto devetnaest
+num_434	četristo trideset četiri
+num_1160	jedna tisuća sto šezdeset
+num_531	petsto trideset jedan
+num_531	petsto trideset jedna
+num_531	petsto trideset jedni
+num_531	petsto trideset jedno
+num_2014	dvije tisuće četrnaest
+num_667	šesto šezdeset sedam
+num_882	osamsto osamdeset dva
+num_882	osamsto osamdeset dvije
+num_882	osamsto osamdeset dvoje
+num_987	devetsto osamdeset sedam
+num_581	petsto osamdeset jedan
+num_581	petsto osamdeset jedna
+num_581	petsto osamdeset jedni
+num_581	petsto osamdeset jedno
+num_001	jedan
+num_001	jedna
+num_001	jedni
+num_001	jedno
+num_1949_o	tisuću devetsto četrdeset deveta
+num_1949_o	tisuću devetsto četrdeset devete
+num_1949_o	tisuću devetsto četrdeset deveti
+num_1949_o	tisuću devetsto četrdeset deveto
+num_1949_o	tisuću devetsto četrdeset devetog
+num_1949_o	tisuću devetsto četrdeset devetoj
+num_1949_o	tisuću devetsto četrdeset devetom
+num_1147	jedna tisuća sto četrdeset sedam
+num_822	osamsto dvadeset dva
+num_822	osamsto dvadeset dvije
+num_822	osamsto dvadeset dvoje
+num_408	četristo osam
+num_976	devetsto sedamdeset šest
+num_659	šesto pedeset devet
+num_873	osamsto sedamdeset tri
+num_413	četristo trinaest
+num_603	šesto tri
+num_924	devetsto dvadeset četiri
+num_509	petsto devet
+num_371	tristo sedamdeset jedan
+num_371	tristo sedamdeset jedna
+num_371	tristo sedamdeset jedni
+num_371	tristo sedamdeset jedno
+num_538	petsto trideset osam
+num_929	devetsto dvadeset devet
+num_1981_o	tisuću devetsto osamdeset prva
+num_1981_o	tisuću devetsto osamdeset prve
+num_1981_o	tisuću devetsto osamdeset prvi
+num_1981_o	tisuću devetsto osamdeset prvo
+num_1981_o	tisuću devetsto osamdeset prvog
+num_1981_o	tisuću devetsto osamdeset prvoj
+num_1981_o	tisuću devetsto osamdeset prvom
+num_642	šesto četrdeset dva
+num_642	šesto četrdeset dvije
+num_642	šesto četrdeset dvoje
+num_339	tristo trideset devet
+num_824	osamsto dvadeset četiri
+num_5654	pet tisuća šesto pedeset četiri
+num_864	osamsto šezdeset četiri
+num_1920_o	tisuću devetsto dvadeseta
+num_1920_o	tisuću devetsto dvadesete
+num_1920_o	tisuću devetsto dvadeseti
+num_1920_o	tisuću devetsto dvadeseto
+num_1920_o	tisuću devetsto dvadesetog
+num_1920_o	tisuću devetsto dvadesetoj
+num_1920_o	tisuću devetsto dvadesetom
+num_494	četristo devedeset četiri
+num_1325	jedna tisuća tristo dvadeset pet
+num_815	osamsto petnaest
+num_726	sedamsto dvadeset šest
+num_707	sedamsto sedam
+num_632	šesto trideset dva
+num_632	šesto trideset dvije
+num_632	šesto trideset dvoje
+num_775	sedamsto sedamdeset pet
+num_443	četristo četrdeset tri
+num_849	osamsto četrdeset devet
+num_829	osamsto dvadeset devet
+num_646	šesto četrdeset šest
+num_368	tristo šezdeset osam
+num_433	četristo trideset tri
+num_2035_o	dvije tisuće trideset peta
+num_2035_o	dvije tisuće trideset pete
+num_2035_o	dvije tisuće trideset peti
+num_2035_o	dvije tisuće trideset peto
+num_2035_o	dvije tisuće trideset petog
+num_2035_o	dvije tisuće trideset petoj
+num_2035_o	dvije tisuće trideset petom
+num_855	osamsto pedeset pet
+num_788	sedamsto osamdeset osam
+num_645	šesto četrdeset pet
+num_487	četristo osamdeset sedam
+num_579	petsto sedamdeset devet
+num_456	četristo pedeset šest
+num_1957_o	tisuću devetsto pedeset sedma
+num_1957_o	tisuću devetsto pedeset sedme
+num_1957_o	tisuću devetsto pedeset sedmi
+num_1957_o	tisuću devetsto pedeset sedmo
+num_1957_o	tisuću devetsto pedeset sedmog
+num_1957_o	tisuću devetsto pedeset sedmoj
+num_1957_o	tisuću devetsto pedeset sedmom
+num_388	tristo osamdeset osam
+num_745	sedamsto četrdeset pet
+num_1916_o	tisuću devetsto šesnaesta
+num_1916_o	tisuću devetsto šesnaeste
+num_1916_o	tisuću devetsto šesnaesti
+num_1916_o	tisuću devetsto šesnaesto
+num_1916_o	tisuću devetsto šesnaestog
+num_1916_o	tisuću devetsto šesnaestoj
+num_1916_o	tisuću devetsto šesnaestom
+num_755	sedamsto pedeset pet
+num_848	osamsto četrdeset osam
+num_662	šesto šezdeset dva
+num_662	šesto šezdeset dvije
+num_662	šesto šezdeset dvoje
+num_453	četristo pedeset tri
+num_679	šesto sedamdeset devet
+num_4800	četiri tisuće osamsto
+num_627	šesto dvadeset sedam
+num_583	petsto osamdeset tri
+num_1571	jedna tisuća petsto sedamdeset jedan
+num_1571	jedna tisuća petsto sedamdeset jedna
+num_1571	jedna tisuća petsto sedamdeset jedni
+num_1571	jedna tisuća petsto sedamdeset jedno
+num_911	devetsto jedan
+num_911	devetsto jedanaest
+num_911	devetsto jedna
+num_911	devetsto jedni
+num_911	devetsto jedno
+num_391	tristo devedeset jedan
+num_391	tristo devedeset jedna
+num_391	tristo devedeset jedni
+num_391	tristo devedeset jedno
+num_887	osamsto osamdeset sedam
+num_356	tristo pedeset šest
+num_398	tristo devedeset osam
+num_527	petsto dvadeset sedam
+num_1983_o	tisuću devetsto osamdeset treća
+num_1983_o	tisuću devetsto osamdeset treće
+num_1983_o	tisuću devetsto osamdeset trećeg
+num_1983_o	tisuću devetsto osamdeset trećem
+num_1983_o	tisuću devetsto osamdeset treći
+num_1983_o	tisuću devetsto osamdeset trećoj
+num_767	sedamsto šezdeset sedam
+num_296	dvjesto devedeset šest
+num_457	četristo pedeset sedam
+num_688	šesto osamdeset osam
+num_1995_g_o	tisuću devetsto devedeset peta godine
+num_1995_g_o	tisuću devetsto devedeset pete godine
+num_1995_g_o	tisuću devetsto devedeset petoj godine
+num_763	sedamsto šezdeset tri
+num_773	sedamsto sedamdeset tri
+num_9500	devet tisuća petsto
+num_673	šesto sedamdeset tri
+num_910	devetsto deset
+num_1150	jedna tisuća sto pedeset
+num_416	četristo šesnaest
+num_636	šesto trideset šest
+num_865	osamsto šezdeset pet
+num_1350	jedna tisuća tristo pedeset
+num_784	sedamsto osamdeset četiri
+num_677	šesto sedamdeset sedam
+num_957	devetsto pedeset sedam
+num_458	četristo pedeset osam
+num_571	petsto sedamdeset jedan
+num_571	petsto sedamdeset jedna
+num_571	petsto sedamdeset jedni
+num_571	petsto sedamdeset jedno
+num_663	šesto šezdeset tri
+num_415	četristo petnaest
+num_1024	jedna tisuća dvadeset četiri
+num_621	šesto dvadeset jedan
+num_621	šesto dvadeset jedna
+num_621	šesto dvadeset jedni
+num_621	šesto dvadeset jedno
+num_619	šesto devetnaest
+num_699	šesto devedeset devet
+num_615	šesto petnaest
+num_988	devetsto osamdeset osam
+num_752	sedamsto pedeset dva
+num_752	sedamsto pedeset dvije
+num_752	sedamsto pedeset dvoje
+num_1917_o	tisuću devetsto sedamnaesta
+num_1917_o	tisuću devetsto sedamnaeste
+num_1917_o	tisuću devetsto sedamnaesti
+num_1917_o	tisuću devetsto sedamnaesto
+num_1917_o	tisuću devetsto sedamnaestog
+num_1917_o	tisuću devetsto sedamnaestoj
+num_1917_o	tisuću devetsto sedamnaestom
+num_257	dvjesto pedeset sedam
+num_562	petsto šezdeset dva
+num_562	petsto šezdeset dvije
+num_562	petsto šezdeset dvoje
+num_1010	jedna tisuća deset
+num_04_o	četvrta
+num_04_o	četvrte
+num_04_o	četvrti
+num_04_o	četvrto
+num_04_o	četvrtog
+num_04_o	četvrtoj
+num_04_o	četvrtom
+num_825	osamsto dvadeset pet
+num_3250	tri tisuće dvjesto pedeset
+num_4250	četiri tisuće dvjesto pedeset
+num_991	devetsto devedeset jedan
+num_991	devetsto devedeset jedna
+num_991	devetsto devedeset jedni
+num_991	devetsto devedeset jedno
+num_3326	tri tisuće tristo dvadeset šest
+num_561	petsto šezdeset jedan
+num_561	petsto šezdeset jedna
+num_561	petsto šezdeset jedni
+num_561	petsto šezdeset jedno
+num_879	osamsto sedamdeset devet
+num_461	četristo šezdeset jedan
+num_461	četristo šezdeset jedna
+num_461	četristo šezdeset jedni
+num_461	četristo šezdeset jedno
+num_862	osamsto šezdeset dva
+num_862	osamsto šezdeset dvije
+num_862	osamsto šezdeset dvoje
+num_951	devetsto pedeset jedan
+num_951	devetsto pedeset jedna
+num_951	devetsto pedeset jedni
+num_951	devetsto pedeset jedno
+num_2083	dvije tisuće osamdeset tri
+num_6800	šest tisuća osamsto
+num_1951_o	tisuću devetsto pedeset prva
+num_1951_o	tisuću devetsto pedeset prve
+num_1951_o	tisuću devetsto pedeset prvi
+num_1951_o	tisuću devetsto pedeset prvo
+num_1951_o	tisuću devetsto pedeset prvog
+num_1951_o	tisuću devetsto pedeset prvoj
+num_1951_o	tisuću devetsto pedeset prvom
+num_9900	devet tisuća devetsto
+num_629	šesto dvadeset devet
+num_685	šesto osamdeset pet
+num_794	sedamsto devedeset četiri
+num_704	sedamsto četiri
+num_739	sedamsto trideset devet
+num_765	sedamsto šezdeset pet
+num_1943_o	tisuću devetsto četrdeset treća
+num_1943_o	tisuću devetsto četrdeset treće
+num_1943_o	tisuću devetsto četrdeset trećeg
+num_1943_o	tisuću devetsto četrdeset trećem
+num_1943_o	tisuću devetsto četrdeset treći
+num_1943_o	tisuću devetsto četrdeset trećoj
+num_813	osamsto trinaest
+num_756	sedamsto pedeset šest
+num_854	osamsto pedeset četiri
+num_724	sedamsto dvadeset četiri
+num_1360	jedna tisuća tristo šezdeset
+num_956	devetsto pedeset šest
+num_2890	dve tisuće osamsto devedeset
+num_1890	jedna tisuća osamsto devedeset
+num_6300	šest tisuća tristo
+num_816	osamsto šesnaest
+num_917	devetsto sedamnaest
+num_552	petsto pedeset dva
+num_552	petsto pedeset dvije
+num_552	petsto pedeset dvoje
+num_743	sedamsto četrdeset tri
+num_572	petsto sedamdeset dva
+num_572	petsto sedamdeset dvije
+num_572	petsto sedamdeset dvoje
+num_777	sedamsto sedamdeset sedam
+num_733	sedamsto trideset tri
+num_2012	dvije tisuće dvanaest
+num_1959_o	tisuću devetsto pedeset deveta
+num_1959_o	tisuću devetsto pedeset devete
+num_1959_o	tisuću devetsto pedeset deveti
+num_1959_o	tisuću devetsto pedeset deveto
+num_1959_o	tisuću devetsto pedeset devetog
+num_1959_o	tisuću devetsto pedeset devetoj
+num_1959_o	tisuću devetsto pedeset devetom
+num_931	devetsto trideset jedan
+num_931	devetsto trideset jedna
+num_931	devetsto trideset jedni
+num_931	devetsto trideset jedno
+num_613	šesto trinaest
+num_539	petsto trideset devet
+num_399	tristo devedeset devet
+num_593	petsto devedeset tri
+num_695	šesto devedeset pet
+num_2620	dve tisuće šesto dvadeset
+num_906	devetsto šest
+num_928	devetsto dvadeset osam
+num_3150	tri tisuće sto pedeset
+num_1994_g_o	tisuću devetsto devedeset četvrta godine
+num_1994_g_o	tisuću devetsto devedeset četvrte godine
+num_1994_g_o	tisuću devetsto devedeset četvrtoj godine
+num_1908_o	tisuću devetsto osma
+num_1908_o	tisuću devetsto osme
+num_1908_o	tisuću devetsto osmi
+num_1908_o	tisuću devetsto osmo
+num_1908_o	tisuću devetsto osmog
+num_1908_o	tisuću devetsto osmoj
+num_1908_o	tisuću devetsto osmom
+num_843	osamsto četrdeset tri
+num_1969_o	tisuću devetsto šezdeset deveta
+num_1969_o	tisuću devetsto šezdeset devete
+num_1969_o	tisuću devetsto šezdeset deveti
+num_1969_o	tisuću devetsto šezdeset deveto
+num_1969_o	tisuću devetsto šezdeset devetog
+num_1969_o	tisuću devetsto šezdeset devetoj
+num_1969_o	tisuću devetsto šezdeset devetom
+num_681	šesto osamdeset jedan
+num_681	šesto osamdeset jedna
+num_681	šesto osamdeset jedni
+num_681	šesto osamdeset jedno
+num_2021	dvije tisuće dvadeset jedan
+num_2021	dvije tisuće dvadeset jedna
+num_2021	dvije tisuće dvadeset jedni
+num_2021	dvije tisuće dvadeset jedno
+num_1939	tisuću devetsto trideset devet
+num_2160	dve tisuće sto šezdeset
+num_923	devetsto dvadeset tri
+num_844	osamsto četrdeset četiri
+num_3602	tri tisuće šesto dva
+num_3602	tri tisuće šesto dvije
+num_3602	tri tisuće šesto dvoje
+num_1481	jedna tisuća četristo osamdeset jedan
+num_1481	jedna tisuća četristo osamdeset jedna
+num_1481	jedna tisuća četristo osamdeset jedni
+num_1481	jedna tisuća četristo osamdeset jedno
+num_912	devetsto dva
+num_912	devetsto dvanaest
+num_912	devetsto dvije
+num_912	devetsto dvoje
+num_2099	dvije tisuće devedeset devet
+num_1231	jedna tisuća dvjesto trideset jedan
+num_1231	jedna tisuća dvjesto trideset jedna
+num_1231	jedna tisuća dvjesto trideset jedni
+num_1231	jedna tisuća dvjesto trideset jedno
+num_853	osamsto pedeset tri
+num_935	devetsto trideset pet
+num_731	sedamsto trideset jedan
+num_731	sedamsto trideset jedna
+num_731	sedamsto trideset jedni
+num_731	sedamsto trideset jedno
+num_563	petsto šezdeset tri
+num_559	petsto pedeset devet
+num_874	osamsto sedamdeset četiri
+num_4400	četiri tisuće četristo
+num_0800	osamsto
+num_376	tristo sedamdeset šest
+num_727	sedamsto dvadeset sedam
+num_692	šesto devedeset dva
+num_692	šesto devedeset dvije
+num_692	šesto devedeset dvoje
+num_1018	jedna tisuća osamnaest
+num_268	dvjesto šezdeset osam
+num_8900	osam tisuća devetsto
+num_1939_o	tisuću devetsto trideset deveta
+num_1939_o	tisuću devetsto trideset devete
+num_1939_o	tisuću devetsto trideset deveti
+num_1939_o	tisuću devetsto trideset deveto
+num_1939_o	tisuću devetsto trideset devetog
+num_1939_o	tisuću devetsto trideset devetoj
+num_1939_o	tisuću devetsto trideset devetom
+num_605	šesto pet
+num_501	petsto jedan
+num_501	petsto jedna
+num_501	petsto jedni
+num_501	petsto jedno
+num_639	šesto trideset devet
+num_1968_g_o	tisuću devetsto šezdeset osma godine
+num_1968_g_o	tisuću devetsto šezdeset osme godine
+num_1968_g_o	tisuću devetsto šezdeset osmoj godine
+num_2030	dvije tisuće trideset
+num_982	devetsto osamdeset dva
+num_982	devetsto osamdeset dvije
+num_982	devetsto osamdeset dvoje
+num_0000	nula
+num_801	osamsto jedan
+num_801	osamsto jedna
+num_801	osamsto jedni
+num_801	osamsto jedno
+num_686	šesto osamdeset šest
+num_1012	jedna tisuća dva
+num_1012	jedna tisuća dvanaest
+num_1012	jedna tisuća dvije
+num_1012	jedna tisuća dvoje
+num_729	sedamsto dvadeset devet
+num_2750	dve tisuće sedamsto pedeset
+num_903	devetsto tri
+num_812	osamsto dva
+num_812	osamsto dvanaest
+num_812	osamsto dvije
+num_812	osamsto dvoje
+num_1824	jedna tisuća osamsto dvadeset četiri
+num_1381	jedna tisuća tristo osamdeset jedan
+num_1381	jedna tisuća tristo osamdeset jedna
+num_1381	jedna tisuća tristo osamdeset jedni
+num_1381	jedna tisuća tristo osamdeset jedno
+num_1520	jedna tisuća petsto dvadeset
+num_3990	tri tisuće devetsto devedeset
+num_383	tristo osamdeset tri
+num_842	osamsto četrdeset dva
+num_842	osamsto četrdeset dvije
+num_842	osamsto četrdeset dvoje
+num_2508	dve tisuće petsto osam
+num_2047	dvije tisuće četrdeset sedam
+num_060	šezdeset
+num_868	osamsto šezdeset osam
+num_977	devetsto sedamdeset sedam
+num_876	osamsto sedamdeset šest
+num_489	četristo osamdeset devet
+num_7300	sedam tisuća tristo
+num_1371	jedna tisuća tristo sedamdeset jedan
+num_1371	jedna tisuća tristo sedamdeset jedna
+num_1371	jedna tisuća tristo sedamdeset jedni
+num_1371	jedna tisuća tristo sedamdeset jedno
+num_2050	dvije tisuće pedeset
+num_852	osamsto pedeset dva
+num_852	osamsto pedeset dvije
+num_852	osamsto pedeset dvoje
+num_4300	četiri tisuće tristo
+num_2045_o	dvije tisuće četrdeset peta
+num_2045_o	dvije tisuće četrdeset pete
+num_2045_o	dvije tisuće četrdeset peti
+num_2045_o	dvije tisuće četrdeset peto
+num_2045_o	dvije tisuće četrdeset petog
+num_2045_o	dvije tisuće četrdeset petoj
+num_2045_o	dvije tisuće četrdeset petom
+num_4060	četiri tisuće šezdeset
+num_076	sedamdeset šest
+num_7800	sedam tisuća osamsto
+num_6724	šest tisuća sedamsto dvadeset četiri
+num_628	šesto dvadeset osam
+num_1902	tisuću devetsto dva
+num_1902	tisuću devetsto dvije
+num_1902	tisuću devetsto dvoje
+num_599	petsto devedeset devet
+num_909	devetsto devet
+num_476	četristo sedamdeset šest
+num_945	devetsto četrdeset pet
+num_3632	tri tisuće šesto trideset dva
+num_3632	tri tisuće šesto trideset dvije
+num_3632	tri tisuće šesto trideset dvoje
+num_483	četristo osamdeset tri
+num_791	sedamsto devedeset jedan
+num_791	sedamsto devedeset jedna
+num_791	sedamsto devedeset jedni
+num_791	sedamsto devedeset jedno
+num_1827	jedna tisuća osamsto dvadeset sedam
+num_782	sedamsto osamdeset dva
+num_782	sedamsto osamdeset dvije
+num_782	sedamsto osamdeset dvoje
+num_1603	jedna tisuća šesto tri
+num_614	šesto četrnaest
+num_954	devetsto pedeset četiri
+num_2663	dve tisuće šesto šezdeset tri
+num_7600	sedam tisuća šesto
+num_622	šesto dvadeset dva
+num_622	šesto dvadeset dvije
+num_622	šesto dvadeset dvoje
+num_734	sedamsto trideset četiri
+num_656	šesto pedeset šest
+num_2085	dvije tisuće osamdeset pet
+num_916	devetsto šesnaest
+num_1942_o	tisuću devetsto četrdeset druga
+num_1942_o	tisuću devetsto četrdeset druge
+num_1942_o	tisuću devetsto četrdeset drugi
+num_1942_o	tisuću devetsto četrdeset drugo
+num_1942_o	tisuću devetsto četrdeset drugog
+num_1942_o	tisuću devetsto četrdeset drugoj
+num_1942_o	tisuću devetsto četrdeset drugom
+num_938	devetsto trideset osam
+num_2594	dve tisuće petsto devedeset četiri
+num_847	osamsto četrdeset sedam
+num_669	šesto šezdeset devet
+num_1990	tisuću devetsto devedeset
+num_712	sedamsto dva
+num_712	sedamsto dvanaest
+num_712	sedamsto dvije
+num_712	sedamsto dvoje
+num_762	sedamsto šezdeset dva
+num_762	sedamsto šezdeset dvije
+num_762	sedamsto šezdeset dvoje
+num_1036	jedna tisuća trideset šest
+num_742	sedamsto četrdeset dva
+num_742	sedamsto četrdeset dvije
+num_742	sedamsto četrdeset dvoje
+num_947	devetsto četrdeset sedam
+num_8035	osam tisuća trideset pet
+num_5100	pet tisuća sto
+num_1955_o	tisuću devetsto pedeset peta
+num_1955_o	tisuću devetsto pedeset pete
+num_1955_o	tisuću devetsto pedeset peti
+num_1955_o	tisuću devetsto pedeset peto
+num_1955_o	tisuću devetsto pedeset petog
+num_1955_o	tisuću devetsto pedeset petoj
+num_1955_o	tisuću devetsto pedeset petom
+num_895	osamsto devedeset pet
+num_709	sedamsto devet
+num_8400	osam tisuća četristo
+num_719	sedamsto devetnaest
+num_897	osamsto devedeset sedam
+num_856	osamsto pedeset šest
+num_764	sedamsto šezdeset četiri
+num_1976_o	tisuću devetsto sedamdeset šesta
+num_1976_o	tisuću devetsto sedamdeset šeste
+num_1976_o	tisuću devetsto sedamdeset šesti
+num_1976_o	tisuću devetsto sedamdeset šesto
+num_1976_o	tisuću devetsto sedamdeset šestog
+num_1976_o	tisuću devetsto sedamdeset šestoj
+num_1976_o	tisuću devetsto sedamdeset šestom
+num_055	pedeset pet
+num_644	šesto četrdeset četiri
+num_749	sedamsto četrdeset devet
+num_546	petsto četrdeset šest
+num_851	osamsto pedeset jedan
+num_851	osamsto pedeset jedna
+num_851	osamsto pedeset jedni
+num_851	osamsto pedeset jedno
+num_889	osamsto osamdeset devet
+num_634	šesto trideset četiri
+num_1938_o	tisuću devetsto trideset osma
+num_1938_o	tisuću devetsto trideset osme
+num_1938_o	tisuću devetsto trideset osmi
+num_1938_o	tisuću devetsto trideset osmo
+num_1938_o	tisuću devetsto trideset osmog
+num_1938_o	tisuću devetsto trideset osmoj
+num_1938_o	tisuću devetsto trideset osmom
+num_1710	jedna tisuća sedamsto deset
+num_514	petsto četrnaest
+num_1650	jedna tisuća šesto pedeset
+num_7574	sedam tisuća petsto sedamdeset četiri
+num_5850	pet tisuća osamsto pedeset
+num_1850	jedna tisuća osamsto pedeset
+num_971	devetsto sedamdeset jedan
+num_971	devetsto sedamdeset jedna
+num_971	devetsto sedamdeset jedni
+num_971	devetsto sedamdeset jedno
+num_1089	jedna tisuća osamdeset devet
+num_1946_o	tisuću devetsto četrdeset šesta
+num_1946_o	tisuću devetsto četrdeset šeste
+num_1946_o	tisuću devetsto četrdeset šesti
+num_1946_o	tisuću devetsto četrdeset šesto
+num_1946_o	tisuću devetsto četrdeset šestog
+num_1946_o	tisuću devetsto četrdeset šestoj
+num_1946_o	tisuću devetsto četrdeset šestom
+num_1964_o	tisuću devetsto šezdeset četvrta
+num_1964_o	tisuću devetsto šezdeset četvrte
+num_1964_o	tisuću devetsto šezdeset četvrti
+num_1964_o	tisuću devetsto šezdeset četvrto
+num_1964_o	tisuću devetsto šezdeset četvrtog
+num_1964_o	tisuću devetsto šezdeset četvrtoj
+num_1964_o	tisuću devetsto šezdeset četvrtom
+num_548	petsto četrdeset osam
+num_654	šesto pedeset četiri
+num_799	sedamsto devedeset devet
+num_1972_o	tisuću devetsto sedamdeset druga
+num_1972_o	tisuću devetsto sedamdeset druge
+num_1972_o	tisuću devetsto sedamdeset drugi
+num_1972_o	tisuću devetsto sedamdeset drugo
+num_1972_o	tisuću devetsto sedamdeset drugog
+num_1972_o	tisuću devetsto sedamdeset drugoj
+num_1972_o	tisuću devetsto sedamdeset drugom
+num_1153	jedna tisuća sto pedeset tri
+num_1809	jedna tisuća osamsto devet
+num_1966_o	tisuću devetsto šezdeset šesta
+num_1966_o	tisuću devetsto šezdeset šeste
+num_1966_o	tisuću devetsto šezdeset šesti
+num_1966_o	tisuću devetsto šezdeset šesto
+num_1966_o	tisuću devetsto šezdeset šestog
+num_1966_o	tisuću devetsto šezdeset šestoj
+num_1966_o	tisuću devetsto šezdeset šestom
+num_2032_g_o	dvije tisuće trideset druga godine
+num_2032_g_o	dvije tisuće trideset druge godine
+num_2032_g_o	dvije tisuće trideset drugoj godine
+num_839	osamsto trideset devet
+num_668	šesto šezdeset osam
+num_828	osamsto dvadeset osam
+num_1365	jedna tisuća tristo šezdeset pet
+num_611	šesto jedan
+num_611	šesto jedanaest
+num_611	šesto jedna
+num_611	šesto jedni
+num_611	šesto jedno
+num_2031	dvije tisuće trideset jedan
+num_2031	dvije tisuće trideset jedna
+num_2031	dvije tisuće trideset jedni
+num_2031	dvije tisuće trideset jedno
+num_968	devetsto šezdeset osam
+num_1491	jedna tisuća četristo devedeset jedan
+num_1491	jedna tisuća četristo devedeset jedna
+num_1491	jedna tisuća četristo devedeset jedni
+num_1491	jedna tisuća četristo devedeset jedno
+num_1660	jedna tisuća šesto šezdeset
+num_2710	dve tisuće sedamsto deset
+num_5700	pet tisuća sedamsto
+num_007	sedam
+num_1563	jedna tisuća petsto šezdeset tri
+num_701	sedamsto jedan
+num_701	sedamsto jedna
+num_701	sedamsto jedni
+num_701	sedamsto jedno
+num_481	četristo osamdeset jedan
+num_481	četristo osamdeset jedna
+num_481	četristo osamdeset jedni
+num_481	četristo osamdeset jedno
+num_1573	jedna tisuća petsto sedamdeset tri
+num_2037_o	dvije tisuće trideset sedma
+num_2037_o	dvije tisuće trideset sedme
+num_2037_o	dvije tisuće trideset sedmi
+num_2037_o	dvije tisuće trideset sedmo
+num_2037_o	dvije tisuće trideset sedmog
+num_2037_o	dvije tisuće trideset sedmoj
+num_2037_o	dvije tisuće trideset sedmom
+num_666	šesto šezdeset šest
+num_809	osamsto devet
+num_551	petsto pedeset jedan
+num_551	petsto pedeset jedna
+num_551	petsto pedeset jedni
+num_551	petsto pedeset jedno
+num_1930_o	tisuću devetsto trideseta
+num_1930_o	tisuću devetsto tridesete
+num_1930_o	tisuću devetsto trideseti
+num_1930_o	tisuću devetsto trideseto
+num_1930_o	tisuću devetsto tridesetog
+num_1930_o	tisuću devetsto tridesetoj
+num_1930_o	tisuću devetsto tridesetom
+num_926	devetsto dvadeset šest
+num_869	osamsto šezdeset devet
+num_1380	jedna tisuća tristo osamdeset
+num_2001	dvije tisuće jedan
+num_2001	dvije tisuće jedna
+num_2001	dvije tisuće jedni
+num_2001	dvije tisuće jedno
+num_766	sedamsto šezdeset šest
+num_601	šesto jedan
+num_601	šesto jedna
+num_601	šesto jedni
+num_601	šesto jedno
+num_1090	jedna tisuća devedeset
+num_1953_o	tisuću devetsto pedeset treća
+num_1953_o	tisuću devetsto pedeset treće
+num_1953_o	tisuću devetsto pedeset trećeg
+num_1953_o	tisuću devetsto pedeset trećem
+num_1953_o	tisuću devetsto pedeset treći
+num_1953_o	tisuću devetsto pedeset trećoj
+num_1045	jedna tisuća četrdeset pet
+num_2583	dve tisuće petsto osamdeset tri
+num_1925	tisuću devetsto dvadeset pet
+num_877	osamsto sedamdeset sedam
+num_010	deset
+num_1330	jedna tisuća tristo trideset
+num_967	devetsto šezdeset sedam
+num_1035	jedna tisuća trideset pet
+num_4100	četiri tisuće sto
+num_1083	jedna tisuća osamdeset tri
+num_1988_g_o	tisuću devetsto osamdeset osma godine
+num_1988_g_o	tisuću devetsto osamdeset osme godine
+num_1988_g_o	tisuću devetsto osamdeset osmoj godine
+num_1831	jedna tisuća osamsto trideset jedan
+num_1831	jedna tisuća osamsto trideset jedna
+num_1831	jedna tisuća osamsto trideset jedni
+num_1831	jedna tisuća osamsto trideset jedno
+num_1892	jedna tisuća osamsto devedeset dva
+num_1892	jedna tisuća osamsto devedeset dvije
+num_1892	jedna tisuća osamsto devedeset dvoje
+num_2325	dve tisuće tristo dvadeset pet
+num_819	osamsto devetnaest
+num_1130	jedna tisuća sto trideset
+num_541	petsto četrdeset jedan
+num_541	petsto četrdeset jedna
+num_541	petsto četrdeset jedni
+num_541	petsto četrdeset jedno
+num_1323	jedna tisuća tristo dvadeset tri
+num_2195	dve tisuće sto devedeset pet
+num_2495	dve tisuće četristo devedeset pet
+num_648	šesto četrdeset osam
+num_2467	dve tisuće četristo šezdeset sedam
+num_2011	dvije tisuće jedanaest
+num_596	petsto devedeset šest
+num_1091	jedna tisuća devedeset jedan
+num_1091	jedna tisuća devedeset jedna
+num_1091	jedna tisuća devedeset jedni
+num_1091	jedna tisuća devedeset jedno
+num_861	osamsto šezdeset jedan
+num_861	osamsto šezdeset jedna
+num_861	osamsto šezdeset jedni
+num_861	osamsto šezdeset jedno
+num_1051	jedna tisuća pedeset jedan
+num_1051	jedna tisuća pedeset jedna
+num_1051	jedna tisuća pedeset jedni
+num_1051	jedna tisuća pedeset jedno
+num_2340	dve tisuće tristo četrdeset
+num_696	šesto devedeset šest
+num_1858	jedna tisuća osamsto pedeset osam
+num_2460	dve tisuće četristo šezdeset
+num_496	četristo devedeset šest
+num_1989_g_o	tisuću devetsto osamdeset deveta godine
+num_1989_g_o	tisuću devetsto osamdeset devete godine
+num_1989_g_o	tisuću devetsto osamdeset devetoj godine
+num_2029_o	dvije tisuće dvadeset deveta
+num_2029_o	dvije tisuće dvadeset devete
+num_2029_o	dvije tisuće dvadeset deveti
+num_2029_o	dvije tisuće dvadeset deveto
+num_2029_o	dvije tisuće dvadeset devetog
+num_2029_o	dvije tisuće dvadeset devetoj
+num_2029_o	dvije tisuće dvadeset devetom
+num_5650	pet tisuća šesto pedeset
+num_1261	jedna tisuća dvjesto šezdeset jedan
+num_1261	jedna tisuća dvjesto šezdeset jedna
+num_1261	jedna tisuća dvjesto šezdeset jedni
+num_1261	jedna tisuća dvjesto šezdeset jedno
+num_1958_o	tisuću devetsto pedeset osma
+num_1958_o	tisuću devetsto pedeset osme
+num_1958_o	tisuću devetsto pedeset osmi
+num_1958_o	tisuću devetsto pedeset osmo
+num_1958_o	tisuću devetsto pedeset osmog
+num_1958_o	tisuću devetsto pedeset osmoj
+num_1958_o	tisuću devetsto pedeset osmom
+num_1956_o	tisuću devetsto pedeset šesta
+num_1956_o	tisuću devetsto pedeset šeste
+num_1956_o	tisuću devetsto pedeset šesti
+num_1956_o	tisuću devetsto pedeset šesto
+num_1956_o	tisuću devetsto pedeset šestog
+num_1956_o	tisuću devetsto pedeset šestoj
+num_1956_o	tisuću devetsto pedeset šestom
+num_933	devetsto trideset tri
+num_718	sedamsto osamnaest
+num_1972	tisuću devetsto sedamdeset dva
+num_1972	tisuću devetsto sedamdeset dvije
+num_1972	tisuću devetsto sedamdeset dvoje
+num_1884	jedna tisuća osamsto osamdeset četiri
+num_932	devetsto trideset dva
+num_932	devetsto trideset dvije
+num_932	devetsto trideset dvoje
+num_9200	devet tisuća dvjesto
+num_1913_o	tisuću devetsto trinaesta
+num_1913_o	tisuću devetsto trinaeste
+num_1913_o	tisuću devetsto trinaesti
+num_1913_o	tisuću devetsto trinaesto
+num_1913_o	tisuću devetsto trinaestog
+num_1913_o	tisuću devetsto trinaestoj
+num_1913_o	tisuću devetsto trinaestom
+num_591	petsto devedeset jedan
+num_591	petsto devedeset jedna
+num_591	petsto devedeset jedni
+num_591	petsto devedeset jedno
+num_1119	jedna tisuća sto devetnaest
+num_5940	pet tisuća devetsto četrdeset
+num_802	osamsto dva
+num_802	osamsto dvije
+num_802	osamsto dvoje
+num_020	dvadeset
+num_1050	jedna tisuća pedeset
+num_1869	jedna tisuća osamsto šezdeset devet
+num_1034	jedna tisuća trideset četiri
+num_2125	dve tisuće sto dvadeset pet
+num_09	devet
+num_557	petsto pedeset sedam
+num_921	devetsto dvadeset jedan
+num_921	devetsto dvadeset jedna
+num_921	devetsto dvadeset jedni
+num_921	devetsto dvadeset jedno
+num_4263	četiri tisuće dvjesto šezdeset tri
+num_817	osamsto sedamnaest
+num_2751	dve tisuće sedamsto pedeset jedan
+num_2751	dve tisuće sedamsto pedeset jedna
+num_2751	dve tisuće sedamsto pedeset jedni
+num_2751	dve tisuće sedamsto pedeset jedno
+num_674	šesto sedamdeset četiri
+num_2034_o	dvije tisuće trideset četvrta
+num_2034_o	dvije tisuće trideset četvrte
+num_2034_o	dvije tisuće trideset četvrti
+num_2034_o	dvije tisuće trideset četvrto
+num_2034_o	dvije tisuće trideset četvrtog
+num_2034_o	dvije tisuće trideset četvrtoj
+num_2034_o	dvije tisuće trideset četvrtom
+num_2853	dve tisuće osamsto pedeset tri
+num_8600	osam tisuća šesto
+num_990	devetsto devedeset
+num_602	šesto dva
+num_602	šesto dvije
+num_602	šesto dvoje
+num_5220	pet tisuća dvjesto dvadeset
+num_1023	jedna tisuća dvadeset tri
+num_9600	devet tisuća šesto
+num_1880	jedna tisuća osamsto osamdeset
+num_1190	jedna tisuća sto devedeset
+num_898	osamsto devedeset osam
+num_1172	jedna tisuća sto sedamdeset dva
+num_1172	jedna tisuća sto sedamdeset dvije
+num_1172	jedna tisuća sto sedamdeset dvoje
+num_3740	tri tisuće sedamsto četrdeset
+num_769	sedamsto šezdeset devet
+num_705	sedamsto pet
+num_3734	tri tisuće sedamsto trideset četiri
+num_859	osamsto pedeset devet
+num_885	osamsto osamdeset pet
+num_4840	četiri tisuće osamsto četrdeset
+num_793	sedamsto devedeset tri
+num_1164	jedna tisuća sto šezdeset četiri
+num_785	sedamsto osamdeset pet
+num_1829	jedna tisuća osamsto dvadeset devet
+num_986	devetsto osamdeset šest
+num_1841	jedna tisuća osamsto četrdeset jedan
+num_1841	jedna tisuća osamsto četrdeset jedna
+num_1841	jedna tisuća osamsto četrdeset jedni
+num_1841	jedna tisuća osamsto četrdeset jedno
+num_2245	dve tisuće dvjesto četrdeset pet
+num_3267	tri tisuće dvjesto šezdeset sedam
+num_626	šesto dvadeset šest
+num_1993	tisuću devetsto devedeset tri
+num_1517	jedna tisuća petsto sedamnaest
+num_827	osamsto dvadeset sedam
+num_1094	jedna tisuća devedeset četiri
+num_893	osamsto devedeset tri
+num_746	sedamsto četrdeset šest
+num_1903_o	tisuću devetsto treća
+num_1903_o	tisuću devetsto treće
+num_1903_o	tisuću devetsto trećeg
+num_1903_o	tisuću devetsto trećem
+num_1903_o	tisuću devetsto treći
+num_1903_o	tisuću devetsto trećoj
+num_905	devetsto pet
+num_1488	jedna tisuća četristo osamdeset osam
+num_2052_o	dvije tisuće pedeset druga
+num_2052_o	dvije tisuće pedeset druge
+num_2052_o	dvije tisuće pedeset drugi
+num_2052_o	dvije tisuće pedeset drugo
+num_2052_o	dvije tisuće pedeset drugog
+num_2052_o	dvije tisuće pedeset drugoj
+num_2052_o	dvije tisuće pedeset drugom
+num_2162	dve tisuće sto šezdeset dva
+num_2162	dve tisuće sto šezdeset dvije
+num_2162	dve tisuće sto šezdeset dvoje
+num_1112	jedna tisuća sto dva
+num_1112	jedna tisuća sto dvanaest
+num_1112	jedna tisuća sto dvije
+num_1112	jedna tisuća sto dvoje
+num_1876	jedna tisuća osamsto sedamdeset šest
+num_1932_o	tisuću devetsto trideset druga
+num_1932_o	tisuću devetsto trideset druge
+num_1932_o	tisuću devetsto trideset drugi
+num_1932_o	tisuću devetsto trideset drugo
+num_1932_o	tisuću devetsto trideset drugog
+num_1932_o	tisuću devetsto trideset drugoj
+num_1932_o	tisuću devetsto trideset drugom
+num_3729	tri tisuće sedamsto dvadeset devet
+num_1925_g_o	tisuću devetsto dvadeset peta godine
+num_1925_g_o	tisuću devetsto dvadeset pete godine
+num_1925_g_o	tisuću devetsto dvadeset petoj godine
+num_3473	tri tisuće četristo sedamdeset tri
+num_1979	tisuću devetsto sedamdeset devet
+num_969	devetsto šezdeset devet
+num_902	devetsto dva
+num_902	devetsto dvije
+num_902	devetsto dvoje
+num_918	devetsto osamnaest
+num_899	osamsto devedeset devet
+num_9800	devet tisuća osamsto
+num_2613	dve tisuće šesto trinaest
+num_1788	jedna tisuća sedamsto osamdeset osam
+num_4147	četiri tisuće sto četrdeset sedam
+num_6697	šest tisuća šesto devedeset sedam
+num_1719	jedna tisuća sedamsto devetnaest
+num_637	šesto trideset sedam
+num_096	devedeset šest
+num_4184	četiri tisuće sto osamdeset četiri
+num_883	osamsto osamdeset tri
+num_2042_o	dvije tisuće četrdeset druga
+num_2042_o	dvije tisuće četrdeset druge
+num_2042_o	dvije tisuće četrdeset drugi
+num_2042_o	dvije tisuće četrdeset drugo
+num_2042_o	dvije tisuće četrdeset drugog
+num_2042_o	dvije tisuće četrdeset drugoj
+num_2042_o	dvije tisuće četrdeset drugom
+num_2266	dve tisuće dvjesto šezdeset šest
+num_441	četristo četrdeset jedan
+num_441	četristo četrdeset jedna
+num_441	četristo četrdeset jedni
+num_441	četristo četrdeset jedno
+num_1975_o	tisuću devetsto sedamdeset peta
+num_1975_o	tisuću devetsto sedamdeset pete
+num_1975_o	tisuću devetsto sedamdeset peti
+num_1975_o	tisuću devetsto sedamdeset peto
+num_1975_o	tisuću devetsto sedamdeset petog
+num_1975_o	tisuću devetsto sedamdeset petoj
+num_1975_o	tisuću devetsto sedamdeset petom
+num_4122	četiri tisuće sto dvadeset dva
+num_4122	četiri tisuće sto dvadeset dvije
+num_4122	četiri tisuće sto dvadeset dvoje
+num_1922_o	tisuću devetsto dvadeset druga
+num_1922_o	tisuću devetsto dvadeset druge
+num_1922_o	tisuću devetsto dvadeset drugi
+num_1922_o	tisuću devetsto dvadeset drugo
+num_1922_o	tisuću devetsto dvadeset drugog
+num_1922_o	tisuću devetsto dvadeset drugoj
+num_1922_o	tisuću devetsto dvadeset drugom
+num_05	pet
+num_795	sedamsto devedeset pet
+num_3860	tri tisuće osamsto šezdeset
+num_8300	osam tisuća tristo
+num_2060_g_o	dvije tisuće šezdeseta godine
+num_2060_g_o	dvije tisuće šezdesete godine
+num_2060_g_o	dvije tisuće šezdesetoj godine
+num_2035_g_o	dvije tisuće trideset peta godine
+num_2035_g_o	dvije tisuće trideset pete godine
+num_2035_g_o	dvije tisuće trideset petoj godine
+num_6660	šest tisuća šesto šezdeset
+num_1497	jedna tisuća četristo devedeset sedam
+num_2690	dve tisuće šesto devedeset
+num_7812	sedam tisuća osamsto dva
+num_7812	sedam tisuća osamsto dvanaest
+num_7812	sedam tisuća osamsto dvije
+num_7812	sedam tisuća osamsto dvoje
+num_678	šesto sedamdeset osam
+num_1026	jedna tisuća dvadeset šest
+num_2717	dve tisuće sedamsto sedamnaest
+num_034	trideset četiri
+num_896	osamsto devedeset šest
+num_1370	jedna tisuća tristo sedamdeset
+num_7827	sedam tisuća osamsto dvadeset sedam
+num_2150	dve tisuće sto pedeset
+num_2006	dvije tisuće šest
+num_589	petsto osamdeset devet
+num_8800	osam tisuća osamsto
+num_8094	osam tisuća devedeset četiri
+num_1093	jedna tisuća devedeset tri
+num_834	osamsto trideset četiri
+num_3439	tri tisuće četristo trideset devet
+num_493	četristo devedeset tri
+num_995	devetsto devedeset pet
+num_1048	jedna tisuća četrdeset osam
+num_1364	jedna tisuća tristo šezdeset četiri
+num_914	devetsto četrnaest
+num_1512	jedna tisuća petsto dva
+num_1512	jedna tisuća petsto dvanaest
+num_1512	jedna tisuća petsto dvije
+num_1512	jedna tisuća petsto dvoje
+num_5800	pet tisuća osamsto
+num_2062_o	dvije tisuće šezdeset druga
+num_2062_o	dvije tisuće šezdeset druge
+num_2062_o	dvije tisuće šezdeset drugi
+num_2062_o	dvije tisuće šezdeset drugo
+num_2062_o	dvije tisuće šezdeset drugog
+num_2062_o	dvije tisuće šezdeset drugoj
+num_2062_o	dvije tisuće šezdeset drugom
+num_631	šesto trideset jedan
+num_631	šesto trideset jedna
+num_631	šesto trideset jedni
+num_631	šesto trideset jedno
+num_6400	šest tisuća četristo
+num_786	sedamsto osamdeset šest
+num_482	četristo osamdeset dva
+num_482	četristo osamdeset dvije
+num_482	četristo osamdeset dvoje
+num_2005	dvije tisuće pet
+num_3640	tri tisuće šesto četrdeset
+num_2650	dve tisuće šesto pedeset
+num_2250	dve tisuće dvjesto pedeset
+num_2566	dve tisuće petsto šezdeset šest
+num_8182	osam tisuća sto osamdeset dva
+num_8182	osam tisuća sto osamdeset dvije
+num_8182	osam tisuća sto osamdeset dvoje
+num_955	devetsto pedeset pet
+num_1961_g_o	tisuću devetsto šezdeset prva godine
+num_1961_g_o	tisuću devetsto šezdeset prve godine
+num_1961_g_o	tisuću devetsto šezdeset prvoj godine
+num_2080_o	dvije tisuće osamdeseta
+num_2080_o	dvije tisuće osamdesete
+num_2080_o	dvije tisuće osamdeseti
+num_2080_o	dvije tisuće osamdeseto
+num_2080_o	dvije tisuće osamdesetog
+num_2080_o	dvije tisuće osamdesetoj
+num_2080_o	dvije tisuće osamdesetom
+num_1157	jedna tisuća sto pedeset sedam
+num_6981	šest tisuća devetsto osamdeset jedan
+num_6981	šest tisuća devetsto osamdeset jedna
+num_6981	šest tisuća devetsto osamdeset jedni
+num_6981	šest tisuća devetsto osamdeset jedno
+num_1918_g_o	tisuću devetsto osamnaesta godine
+num_1918_g_o	tisuću devetsto osamnaeste godine
+num_1918_g_o	tisuću devetsto osamnaestoj godine
+num_1550	jedna tisuća petsto pedeset
+num_6756	šest tisuća sedamsto pedeset šest
+num_2589	dve tisuće petsto osamdeset devet
+num_1974_g_o	tisuću devetsto sedamdeset četvrta godine
+num_1974_g_o	tisuću devetsto sedamdeset četvrte godine
+num_1974_g_o	tisuću devetsto sedamdeset četvrtoj godine
+num_2760	dve tisuće sedamsto šezdeset
+num_4718	četiri tisuće sedamsto osamnaest
+num_1277	jedna tisuća dvjesto sedamdeset sedam
+num_3164	tri tisuće sto šezdeset četiri
+num_1564	jedna tisuća petsto šezdeset četiri
+num_1062	jedna tisuća šezdeset dva
+num_1062	jedna tisuća šezdeset dvije
+num_1062	jedna tisuća šezdeset dvoje
+num_1764	jedna tisuća sedamsto šezdeset četiri
+num_1914	tisuću devetsto četrnaest
+num_1021	jedna tisuća dvadeset jedan
+num_1021	jedna tisuća dvadeset jedna
+num_1021	jedna tisuća dvadeset jedni
+num_1021	jedna tisuća dvadeset jedno
+num_1859	jedna tisuća osamsto pedeset devet
+num_7502	sedam tisuća petsto dva
+num_7502	sedam tisuća petsto dvije
+num_7502	sedam tisuća petsto dvoje
+num_4670	četiri tisuće šesto sedamdeset
+num_604	šesto četiri
+num_2850	dve tisuće osamsto pedeset
+num_2147	dve tisuće sto četrdeset sedam
+num_2405	dve tisuće četristo pet
+num_1934_o	tisuću devetsto trideset četvrta
+num_1934_o	tisuću devetsto trideset četvrte
+num_1934_o	tisuću devetsto trideset četvrti
+num_1934_o	tisuću devetsto trideset četvrto
+num_1934_o	tisuću devetsto trideset četvrtog
+num_1934_o	tisuću devetsto trideset četvrtoj
+num_1934_o	tisuću devetsto trideset četvrtom
+num_1937_o	tisuću devetsto trideset sedma
+num_1937_o	tisuću devetsto trideset sedme
+num_1937_o	tisuću devetsto trideset sedmi
+num_1937_o	tisuću devetsto trideset sedmo
+num_1937_o	tisuću devetsto trideset sedmog
+num_1937_o	tisuću devetsto trideset sedmoj
+num_1937_o	tisuću devetsto trideset sedmom
+num_1539	jedna tisuća petsto trideset devet
+num_1185	jedna tisuća sto osamdeset pet
+num_4664	četiri tisuće šesto šezdeset četiri
+num_1306	jedna tisuća tristo šest
+num_2117	dve tisuće sto sedamnaest
+num_2450	dve tisuće četristo pedeset
+num_1966	tisuću devetsto šezdeset šest
+num_1441	jedna tisuća četristo četrdeset jedan
+num_1441	jedna tisuća četristo četrdeset jedna
+num_1441	jedna tisuća četristo četrdeset jedni
+num_1441	jedna tisuća četristo četrdeset jedno
+num_2033_g_o	dvije tisuće trideset treća godine
+num_2033_g_o	dvije tisuće trideset treće godine
+num_2033_g_o	dvije tisuće trideset trećoj godine
+num_1860	jedna tisuća osamsto šezdeset
+num_1047	jedna tisuća četrdeset sedam
+num_783	sedamsto osamdeset tri
+num_2434	dve tisuće četristo trideset četiri
+num_1629	jedna tisuća šesto dvadeset devet
+num_2238	dve tisuće dvjesto trideset osam
+num_1375	jedna tisuća tristo sedamdeset pet
+num_973	devetsto sedamdeset tri
+num_1009	jedna tisuća devet
+num_3034	tri tisuće trideset četiri
+num_1914_o	tisuću devetsto četrnaesta
+num_1914_o	tisuću devetsto četrnaeste
+num_1914_o	tisuću devetsto četrnaesti
+num_1914_o	tisuću devetsto četrnaesto
+num_1914_o	tisuću devetsto četrnaestog
+num_1914_o	tisuću devetsto četrnaestoj
+num_1914_o	tisuću devetsto četrnaestom
+num_949	devetsto četrdeset devet
+num_1192	jedna tisuća sto devedeset dva
+num_1192	jedna tisuća sto devedeset dvije
+num_1192	jedna tisuća sto devedeset dvoje
+num_952	devetsto pedeset dva
+num_952	devetsto pedeset dvije
+num_952	devetsto pedeset dvoje
+num_4235	četiri tisuće dvjesto trideset pet
+num_3366	tri tisuće tristo šezdeset šest
+num_7100	sedam tisuća sto
+num_1558	jedna tisuća petsto pedeset osam
+num_065	šezdeset pet
+num_1257	jedna tisuća dvjesto pedeset sedam
+num_1856	jedna tisuća osamsto pedeset šest
+num_781	sedamsto osamdeset jedan
+num_781	sedamsto osamdeset jedna
+num_781	sedamsto osamdeset jedni
+num_781	sedamsto osamdeset jedno
+num_3721	tri tisuće sedamsto dvadeset jedan
+num_3721	tri tisuće sedamsto dvadeset jedna
+num_3721	tri tisuće sedamsto dvadeset jedni
+num_3721	tri tisuće sedamsto dvadeset jedno
+num_1016	jedna tisuća šesnaest
+num_2481	dve tisuće četristo osamdeset jedan
+num_2481	dve tisuće četristo osamdeset jedna
+num_2481	dve tisuće četristo osamdeset jedni
+num_2481	dve tisuće četristo osamdeset jedno
+num_8017	osam tisuća sedamnaest
+num_3398	tri tisuće tristo devedeset osam
+num_1954_o	tisuću devetsto pedeset četvrta
+num_1954_o	tisuću devetsto pedeset četvrte
+num_1954_o	tisuću devetsto pedeset četvrti
+num_1954_o	tisuću devetsto pedeset četvrto
+num_1954_o	tisuću devetsto pedeset četvrtog
+num_1954_o	tisuću devetsto pedeset četvrtoj
+num_1954_o	tisuću devetsto pedeset četvrtom
+num_1444	jedna tisuća četristo četrdeset četiri
+num_857	osamsto pedeset sedam
+num_1708	jedna tisuća sedamsto osam
+num_1962_g_o	tisuću devetsto šezdeset druga godine
+num_1962_g_o	tisuću devetsto šezdeset druge godine
+num_1962_g_o	tisuću devetsto šezdeset drugoj godine
+num_2008	dvije tisuće osam
+num_3009	tri tisuće devet
+num_1044	jedna tisuća četrdeset četiri
+num_2577	dve tisuće petsto sedamdeset sedam
+num_2060	dvije tisuće šezdeset
+num_8700	osam tisuća sedamsto
+num_08	osam
+num_4039	četiri tisuće trideset devet
+num_2334	dve tisuće tristo trideset četiri
+num_946	devetsto četrdeset šest
+num_3032	tri tisuće trideset dva
+num_3032	tri tisuće trideset dvije
+num_3032	tri tisuće trideset dvoje
+num_3678	tri tisuće šesto sedamdeset osam
+num_1291	jedna tisuća dvjesto devedeset jedan
+num_1291	jedna tisuća dvjesto devedeset jedna
+num_1291	jedna tisuća dvjesto devedeset jedni
+num_1291	jedna tisuća dvjesto devedeset jedno
+num_099	devedeset devet
+num_2277	dve tisuće dvjesto sedamdeset sedam
+num_1853	jedna tisuća osamsto pedeset tri
+num_3109	tri tisuće sto devet
+num_965	devetsto šezdeset pet
+num_1566	jedna tisuća petsto šezdeset šest
+num_1618	jedna tisuća šesto osamnaest
+num_2040	dvije tisuće četrdeset
+num_070	sedamdeset
+num_962	devetsto šezdeset dva
+num_962	devetsto šezdeset dvije
+num_962	devetsto šezdeset dvoje
+num_2756	dve tisuće sedamsto pedeset šest
+num_5607	pet tisuća šesto sedam
+num_2172	dve tisuće sto sedamdeset dva
+num_2172	dve tisuće sto sedamdeset dvije
+num_2172	dve tisuće sto sedamdeset dvoje
+num_0637	šesto trideset sedam
+num_792	sedamsto devedeset dva
+num_792	sedamsto devedeset dvije
+num_792	sedamsto devedeset dvoje
+num_881	osamsto osamdeset jedan
+num_881	osamsto osamdeset jedna
+num_881	osamsto osamdeset jedni
+num_881	osamsto osamdeset jedno
+num_738	sedamsto trideset osam
+num_1960	tisuću devetsto šezdeset
+num_1477	jedna tisuća četristo sedamdeset sedam
+num_3006	tri tisuće šest
+num_5310	pet tisuća tristo deset
+num_1533	jedna tisuća petsto trideset tri
+num_1546	jedna tisuća petsto četrdeset šest
+num_06005	šest tisuća pet
+num_1270	jedna tisuća dvjesto sedamdeset
+num_796	sedamsto devedeset šest
+num_1206	jedna tisuća dvjesto šest
+num_1901_o	tisuću devetsto prva
+num_1901_o	tisuću devetsto prve
+num_1901_o	tisuću devetsto prvi
+num_1901_o	tisuću devetsto prvo
+num_1901_o	tisuću devetsto prvog
+num_1901_o	tisuću devetsto prvoj
+num_1901_o	tisuću devetsto prvom
+num_713	sedamsto trinaest
+num_937	devetsto trideset sedam
+num_958	devetsto pedeset osam
+num_1978_g_o	tisuću devetsto sedamdeset osma godine
+num_1978_g_o	tisuću devetsto sedamdeset osme godine
+num_1978_g_o	tisuću devetsto sedamdeset osmoj godine
+num_4998	četiri tisuće devetsto devedeset osam
+num_598	petsto devedeset osam
+num_1630	jedna tisuća šesto trideset
+num_4062	četiri tisuće šezdeset dva
+num_4062	četiri tisuće šezdeset dvije
+num_4062	četiri tisuće šezdeset dvoje
+num_698	šesto devedeset osam
+num_2338	dve tisuće tristo trideset osam
+num_974	devetsto sedamdeset četiri
+num_3794	tri tisuće sedamsto devedeset četiri
+num_1357	jedna tisuća tristo pedeset sedam
+num_1461	jedna tisuća četristo šezdeset jedan
+num_1461	jedna tisuća četristo šezdeset jedna
+num_1461	jedna tisuća četristo šezdeset jedni
+num_1461	jedna tisuća četristo šezdeset jedno
+num_728	sedamsto dvadeset osam
+num_1039	jedna tisuća trideset devet
+num_1872	jedna tisuća osamsto sedamdeset dva
+num_1872	jedna tisuća osamsto sedamdeset dvije
+num_1872	jedna tisuća osamsto sedamdeset dvoje
+num_1690	jedna tisuća šesto devedeset
+num_4150	četiri tisuće sto pedeset
+num_837	osamsto trideset sedam
+num_2007	dvije tisuće sedam
+num_7637	sedam tisuća šesto trideset sedam
+num_1408	jedna tisuća četristo osam
+num_1949_g_o	tisuću devetsto četrdeset deveta godine
+num_1949_g_o	tisuću devetsto četrdeset devete godine
+num_1949_g_o	tisuću devetsto četrdeset devetoj godine
+num_1320	jedna tisuća tristo dvadeset
+num_1429	jedna tisuća četristo dvadeset devet
+num_2070	dvije tisuće sedamdeset
+num_8458	osam tisuća četristo pedeset osam
+num_2685	dve tisuće šesto osamdeset pet
+num_2253	dve tisuće dvjesto pedeset tri
+num_866	osamsto šezdeset šest
+num_1440	jedna tisuća četristo četrdeset
+num_1560	jedna tisuća petsto šezdeset
+num_1096	jedna tisuća devedeset šest
+num_891	osamsto devedeset jedan
+num_891	osamsto devedeset jedna
+num_891	osamsto devedeset jedni
+num_891	osamsto devedeset jedno
+num_1070	jedna tisuća sedamdeset
+num_2482	dve tisuće četristo osamdeset dva
+num_2482	dve tisuće četristo osamdeset dvije
+num_2482	dve tisuće četristo osamdeset dvoje
+num_1922	tisuću devetsto dvadeset dva
+num_1922	tisuću devetsto dvadeset dvije
+num_1922	tisuću devetsto dvadeset dvoje
+num_2042_g_o	dvije tisuće četrdeset druga godine
+num_2042_g_o	dvije tisuće četrdeset druge godine
+num_2042_g_o	dvije tisuće četrdeset drugoj godine
+num_1285	jedna tisuća dvjesto osamdeset pet
+num_1419	jedna tisuća četristo devetnaest
+num_4539	četiri tisuće petsto trideset devet
+num_1434	jedna tisuća četristo trideset četiri
+num_1308	jedna tisuća tristo osam
+num_2104	dve tisuće sto četiri
+num_5491	pet tisuća četristo devedeset jedan
+num_5491	pet tisuća četristo devedeset jedna
+num_5491	pet tisuća četristo devedeset jedni
+num_5491	pet tisuća četristo devedeset jedno
+num_3476	tri tisuće četristo sedamdeset šest
+num_1931_o	tisuću devetsto trideset prva
+num_1931_o	tisuću devetsto trideset prve
+num_1931_o	tisuću devetsto trideset prvi
+num_1931_o	tisuću devetsto trideset prvo
+num_1931_o	tisuću devetsto trideset prvog
+num_1931_o	tisuću devetsto trideset prvoj
+num_1931_o	tisuću devetsto trideset prvom
+num_1143	jedna tisuća sto četrdeset tri
+num_1676	jedna tisuća šesto sedamdeset šest
+num_2058_g_o	dvije tisuće pedeset osma godine
+num_2058_g_o	dvije tisuće pedeset osme godine
+num_2058_g_o	dvije tisuće pedeset osmoj godine
+num_1332	jedna tisuća tristo trideset dva
+num_1332	jedna tisuća tristo trideset dvije
+num_1332	jedna tisuća tristo trideset dvoje
+num_07	sedam
+num_2480	dve tisuće četristo osamdeset
+num_2177	dve tisuće sto sedamdeset sedam
+num_1221	jedna tisuća dvjesto dvadeset jedan
+num_1221	jedna tisuća dvjesto dvadeset jedna
+num_1221	jedna tisuća dvjesto dvadeset jedni
+num_1221	jedna tisuća dvjesto dvadeset jedno
+num_2237	dve tisuće dvjesto trideset sedam
+num_3650	tri tisuće šesto pedeset
+num_1327	jedna tisuća tristo dvadeset sedam
+num_934	devetsto trideset četiri
+num_1945_g_o	tisuću devetsto četrdeset peta godine
+num_1945_g_o	tisuću devetsto četrdeset pete godine
+num_1945_g_o	tisuću devetsto četrdeset petoj godine
+num_8272	osam tisuća dvjesto sedamdeset dva
+num_8272	osam tisuća dvjesto sedamdeset dvije
+num_8272	osam tisuća dvjesto sedamdeset dvoje
+num_7754	sedam tisuća sedamsto pedeset četiri
+num_1135	jedna tisuća sto trideset pet
+num_569	petsto šezdeset devet
+num_1205	jedna tisuća dvjesto pet
+num_823	osamsto dvadeset tri
+num_1986_g_o	tisuću devetsto osamdeset šesta godine
+num_1986_g_o	tisuću devetsto osamdeset šeste godine
+num_1986_g_o	tisuću devetsto osamdeset šestoj godine
+num_3852	tri tisuće osamsto pedeset dva
+num_3852	tri tisuće osamsto pedeset dvije
+num_3852	tri tisuće osamsto pedeset dvoje
+num_1068	jedna tisuća šezdeset osam
+num_1102	jedna tisuća sto dva
+num_1102	jedna tisuća sto dvije
+num_1102	jedna tisuća sto dvoje
+num_1352	jedna tisuća tristo pedeset dva
+num_1352	jedna tisuća tristo pedeset dvije
+num_1352	jedna tisuća tristo pedeset dvoje
+num_979	devetsto sedamdeset devet
+num_2002	dvije tisuće dva
+num_2002	dvije tisuće dvije
+num_2002	dvije tisuće dvoje
+num_661	šesto šezdeset jedan
+num_661	šesto šezdeset jedna
+num_661	šesto šezdeset jedni
+num_661	šesto šezdeset jedno
+num_2292	dve tisuće dvjesto devedeset dva
+num_2292	dve tisuće dvjesto devedeset dvije
+num_2292	dve tisuće dvjesto devedeset dvoje
+num_2041_o	dvije tisuće četrdeset prva
+num_2041_o	dvije tisuće četrdeset prve
+num_2041_o	dvije tisuće četrdeset prvi
+num_2041_o	dvije tisuće četrdeset prvo
+num_2041_o	dvije tisuće četrdeset prvog
+num_2041_o	dvije tisuće četrdeset prvoj
+num_2041_o	dvije tisuće četrdeset prvom
+num_3850	tri tisuće osamsto pedeset
+num_2502	dve tisuće petsto dva
+num_2502	dve tisuće petsto dvije
+num_2502	dve tisuće petsto dvoje
+num_936	devetsto trideset šest
+num_1043	jedna tisuća četrdeset tri
+num_1022	jedna tisuća dvadeset dva
+num_1022	jedna tisuća dvadeset dvije
+num_1022	jedna tisuća dvadeset dvoje
+num_1227	jedna tisuća dvjesto dvadeset sedam
+num_1509	jedna tisuća petsto devet
+num_1240	jedna tisuća dvjesto četrdeset
+num_2885	dve tisuće osamsto osamdeset pet
+num_09620	devet tisuća šesto dvadeset
+num_2365	dve tisuće tristo šezdeset pet
+num_3770	tri tisuće sedamsto sedamdeset
+num_2897	dve tisuće osamsto devedeset sedam
+num_6700	šest tisuća sedamsto
+num_1239	jedna tisuća dvjesto trideset devet
+num_3423	tri tisuće četristo dvadeset tri
+num_1031	jedna tisuća trideset jedan
+num_1031	jedna tisuća trideset jedna
+num_1031	jedna tisuća trideset jedni
+num_1031	jedna tisuća trideset jedno
+num_9094	devet tisuća devedeset četiri
+num_1937	tisuću devetsto trideset sedam
+num_1902_o	tisuću devetsto druga
+num_1902_o	tisuću devetsto druge
+num_1902_o	tisuću devetsto drugi
+num_1902_o	tisuću devetsto drugo
+num_1902_o	tisuću devetsto drugog
+num_1902_o	tisuću devetsto drugoj
+num_1902_o	tisuću devetsto drugom
+num_1948_g_o	tisuću devetsto četrdeset osma godine
+num_1948_g_o	tisuću devetsto četrdeset osme godine
+num_1948_g_o	tisuću devetsto četrdeset osmoj godine
+num_3470	tri tisuće četristo sedamdeset
+num_547	petsto četrdeset sedam
+num_2666	dve tisuće šesto šezdeset šest
+num_1027	jedna tisuća dvadeset sedam
+num_6600	šest tisuća šesto
+num_6248	šest tisuća dvjesto četrdeset osam
+num_2799	dve tisuće sedamsto devedeset devet
+num_1644	jedna tisuća šesto četrdeset četiri
+num_2734	dve tisuće sedamsto trideset četiri
+num_1161	jedna tisuća sto šezdeset jedan
+num_1161	jedna tisuća sto šezdeset jedna
+num_1161	jedna tisuća sto šezdeset jedni
+num_1161	jedna tisuća sto šezdeset jedno
+num_1905_o	tisuću devetsto peta
+num_1905_o	tisuću devetsto pete
+num_1905_o	tisuću devetsto peti
+num_1905_o	tisuću devetsto peto
+num_1905_o	tisuću devetsto petog
+num_1905_o	tisuću devetsto petoj
+num_1905_o	tisuću devetsto petom
+num_3417	tri tisuće četristo sedamnaest
+num_1965_o	tisuću devetsto šezdeset peta
+num_1965_o	tisuću devetsto šezdeset pete
+num_1965_o	tisuću devetsto šezdeset peti
+num_1965_o	tisuću devetsto šezdeset peto
+num_1965_o	tisuću devetsto šezdeset petog
+num_1965_o	tisuću devetsto šezdeset petoj
+num_1965_o	tisuću devetsto šezdeset petom
+num_2542	dve tisuće petsto četrdeset dva
+num_2542	dve tisuće petsto četrdeset dvije
+num_2542	dve tisuće petsto četrdeset dvoje
+num_2648	dve tisuće šesto četrdeset osam
+num_3581	tri tisuće petsto osamdeset jedan
+num_3581	tri tisuće petsto osamdeset jedna
+num_3581	tri tisuće petsto osamdeset jedni
+num_3581	tri tisuće petsto osamdeset jedno
+num_7106	sedam tisuća sto šest
+num_7533	sedam tisuća petsto trideset tri
+num_5400	pet tisuća četristo
+num_1605	jedna tisuća šesto pet
+num_4538	četiri tisuće petsto trideset osam
+num_1879	jedna tisuća osamsto sedamdeset devet
+num_1117	jedna tisuća sto sedamnaest
+num_841	osamsto četrdeset jedan
+num_841	osamsto četrdeset jedna
+num_841	osamsto četrdeset jedni
+num_841	osamsto četrdeset jedno
+num_5960	pet tisuća devetsto šezdeset
+num_3321	tri tisuće tristo dvadeset jedan
+num_3321	tri tisuće tristo dvadeset jedna
+num_3321	tri tisuće tristo dvadeset jedni
+num_3321	tri tisuće tristo dvadeset jedno
+num_2867	dve tisuće osamsto šezdeset sedam
+num_1907_o	tisuću devetsto sedma
+num_1907_o	tisuću devetsto sedme
+num_1907_o	tisuću devetsto sedmi
+num_1907_o	tisuću devetsto sedmo
+num_1907_o	tisuću devetsto sedmog
+num_1907_o	tisuću devetsto sedmoj
+num_1907_o	tisuću devetsto sedmom
+num_787	sedamsto osamdeset sedam
+num_2707	dve tisuće sedamsto sedam
+num_1557	jedna tisuća petsto pedeset sedam
+num_1163	jedna tisuća sto šezdeset tri
+num_1794	jedna tisuća sedamsto devedeset četiri
+num_831	osamsto trideset jedan
+num_831	osamsto trideset jedna
+num_831	osamsto trideset jedni
+num_831	osamsto trideset jedno
+num_7078	sedam tisuća sedamdeset osam
+num_908	devetsto osam
+num_9264	devet tisuća dvjesto šezdeset četiri
+num_4118	četiri tisuće sto osamnaest
+num_1680	jedna tisuća šesto osamdeset
+num_009	devet
+num_981	devetsto osamdeset jedan
+num_981	devetsto osamdeset jedna
+num_981	devetsto osamdeset jedni
+num_981	devetsto osamdeset jedno
+num_2285	dve tisuće dvjesto osamdeset pet
+num_2038	dvije tisuće trideset osam
+num_3304	tri tisuće tristo četiri
+num_966	devetsto šezdeset šest
+num_1861	jedna tisuća osamsto šezdeset jedan
+num_1861	jedna tisuća osamsto šezdeset jedna
+num_1861	jedna tisuća osamsto šezdeset jedni
+num_1861	jedna tisuća osamsto šezdeset jedno
+num_8055	osam tisuća pedeset pet
+num_1601	jedna tisuća šesto jedan
+num_1601	jedna tisuća šesto jedna
+num_1601	jedna tisuća šesto jedni
+num_1601	jedna tisuća šesto jedno
+num_3208	tri tisuće dvjesto osam
+num_8720	osam tisuća sedamsto dvadeset
+num_811	osamsto jedan
+num_811	osamsto jedanaest
+num_811	osamsto jedna
+num_811	osamsto jedni
+num_811	osamsto jedno
+num_1120	jedna tisuća sto dvadeset
+num_1935	tisuću devetsto trideset pet
+num_9203	devet tisuća dvjesto tri
+num_2770	dve tisuće sedamsto sedamdeset
+num_1950	tisuću devetsto pedeset
+num_1556	jedna tisuća petsto pedeset šest
+num_048	četrdeset osam
+num_6750	šest tisuća sedamsto pedeset
+num_4401	četiri tisuće četristo jedan
+num_4401	četiri tisuće četristo jedna
+num_4401	četiri tisuće četristo jedni
+num_4401	četiri tisuće četristo jedno
+num_4408	četiri tisuće četristo osam
+num_657	šesto pedeset sedam
+num_1756	jedna tisuća sedamsto pedeset šest
+num_1413	jedna tisuća četristo trinaest
+num_2061_o	dvije tisuće šezdeset prva
+num_2061_o	dvije tisuće šezdeset prve
+num_2061_o	dvije tisuće šezdeset prvi
+num_2061_o	dvije tisuće šezdeset prvo
+num_2061_o	dvije tisuće šezdeset prvog
+num_2061_o	dvije tisuće šezdeset prvoj
+num_2061_o	dvije tisuće šezdeset prvom
+num_1579	jedna tisuća petsto sedamdeset devet
+num_5900	pet tisuća devetsto
+num_1745	jedna tisuća sedamsto četrdeset pet
+num_1985	tisuću devetsto osamdeset pet
+num_1272	jedna tisuća dvjesto sedamdeset dva
+num_1272	jedna tisuća dvjesto sedamdeset dvije
+num_1272	jedna tisuća dvjesto sedamdeset dvoje
+num_901	devetsto jedan
+num_901	devetsto jedna
+num_901	devetsto jedni
+num_901	devetsto jedno
+num_064	šezdeset četiri
+num_2605	dve tisuće šesto pet
+num_1338	jedna tisuća tristo trideset osam
+num_2258	dve tisuće dvjesto pedeset osam
+num_2459	dve tisuće četristo pedeset devet
+num_2737	dve tisuće sedamsto trideset sedam
+num_1924_o	tisuću devetsto dvadeset četvrta
+num_1924_o	tisuću devetsto dvadeset četvrte
+num_1924_o	tisuću devetsto dvadeset četvrti
+num_1924_o	tisuću devetsto dvadeset četvrto
+num_1924_o	tisuću devetsto dvadeset četvrtog
+num_1924_o	tisuću devetsto dvadeset četvrtoj
+num_1924_o	tisuću devetsto dvadeset četvrtom
+num_4350	četiri tisuće tristo pedeset
+num_1358	jedna tisuća tristo pedeset osam
+num_1921_o	tisuću devetsto dvadeset prva
+num_1921_o	tisuću devetsto dvadeset prve
+num_1921_o	tisuću devetsto dvadeset prvi
+num_1921_o	tisuću devetsto dvadeset prvo
+num_1921_o	tisuću devetsto dvadeset prvog
+num_1921_o	tisuću devetsto dvadeset prvoj
+num_1921_o	tisuću devetsto dvadeset prvom
+num_3120	tri tisuće sto dvadeset
+num_1292	jedna tisuća dvjesto devedeset dva
+num_1292	jedna tisuća dvjesto devedeset dvije
+num_1292	jedna tisuća dvjesto devedeset dvoje
+num_1621	jedna tisuća šesto dvadeset jedan
+num_1621	jedna tisuća šesto dvadeset jedna
+num_1621	jedna tisuća šesto dvadeset jedni
+num_1621	jedna tisuća šesto dvadeset jedno
+num_1938	tisuću devetsto trideset osam
+num_02	dva
+num_02	dvije
+num_02	dvoje
+num_1712	jedna tisuća sedamsto dva
+num_1712	jedna tisuća sedamsto dvanaest
+num_1712	jedna tisuća sedamsto dvije
+num_1712	jedna tisuća sedamsto dvoje
+num_1215	jedna tisuća dvjesto petnaest
+num_2045_g_o	dvije tisuće četrdeset peta godine
+num_2045_g_o	dvije tisuće četrdeset pete godine
+num_2045_g_o	dvije tisuće četrdeset petoj godine
+num_2432	dve tisuće četristo trideset dva
+num_2432	dve tisuće četristo trideset dvije
+num_2432	dve tisuće četristo trideset dvoje
+num_2314	dve tisuće tristo četrnaest
+num_584	petsto osamdeset četiri
+num_401	četristo jedan
+num_401	četristo jedna
+num_401	četristo jedni
+num_401	četristo jedno
+num_2183	dve tisuće sto osamdeset tri
+num_1927_o	tisuću devetsto dvadeset sedma
+num_1927_o	tisuću devetsto dvadeset sedme
+num_1927_o	tisuću devetsto dvadeset sedmi
+num_1927_o	tisuću devetsto dvadeset sedmo
+num_1927_o	tisuću devetsto dvadeset sedmog
+num_1927_o	tisuću devetsto dvadeset sedmoj
+num_1927_o	tisuću devetsto dvadeset sedmom
+num_697	šesto devedeset sedam
+num_1525	jedna tisuća petsto dvadeset pet
+num_1092	jedna tisuća devedeset dva
+num_1092	jedna tisuća devedeset dvije
+num_1092	jedna tisuća devedeset dvoje
+num_1289	jedna tisuća dvjesto osamdeset devet
+num_1411	jedna tisuća četristo jedan
+num_1411	jedna tisuća četristo jedanaest
+num_1411	jedna tisuća četristo jedna
+num_1411	jedna tisuća četristo jedni
+num_1411	jedna tisuća četristo jedno
+num_2812	dve tisuće osamsto dva
+num_2812	dve tisuće osamsto dvanaest
+num_2812	dve tisuće osamsto dvije
+num_2812	dve tisuće osamsto dvoje
+num_7200	sedam tisuća dvjesto
+num_2680	dve tisuće šesto osamdeset
+num_1940_g_o	tisuću devetsto četrdeseta godine
+num_1940_g_o	tisuću devetsto četrdesete godine
+num_1940_g_o	tisuću devetsto četrdesetoj godine
+num_1866	jedna tisuća osamsto šezdeset šest
+num_7450	sedam tisuća četristo pedeset
+num_042	četrdeset dva
+num_042	četrdeset dvije
+num_042	četrdeset dvoje
+num_06055	šest tisuća pedeset pet
+num_4796	četiri tisuće sedamsto devedeset šest
+num_1146	jedna tisuća sto četrdeset šest
+num_943	devetsto četrdeset tri
+num_4760	četiri tisuće sedamsto šezdeset
+num_3539	tri tisuće petsto trideset devet
+num_4313	četiri tisuće tristo trinaest
+num_6782	šest tisuća sedamsto osamdeset dva
+num_6782	šest tisuća sedamsto osamdeset dvije
+num_6782	šest tisuća sedamsto osamdeset dvoje
+num_3052	tri tisuće pedeset dva
+num_3052	tri tisuće pedeset dvije
+num_3052	tri tisuće pedeset dvoje
+num_3139	tri tisuće sto trideset devet
+num_2140	dve tisuće sto četrdeset
+num_7492	sedam tisuća četristo devedeset dva
+num_7492	sedam tisuća četristo devedeset dvije
+num_7492	sedam tisuća četristo devedeset dvoje
+num_4153	četiri tisuće sto pedeset tri
+num_1467	jedna tisuća četristo šezdeset sedam
+num_1670	jedna tisuća šesto sedamdeset
+num_4888	četiri tisuće osamsto osamdeset osam
+num_5623	pet tisuća šesto dvadeset tri
+num_1578	jedna tisuća petsto sedamdeset osam
+num_7632	sedam tisuća šesto trideset dva
+num_7632	sedam tisuća šesto trideset dvije
+num_7632	sedam tisuća šesto trideset dvoje
+num_8168	osam tisuća sto šezdeset osam
+num_4544	četiri tisuće petsto četrdeset četiri
+num_9714	devet tisuća sedamsto četrnaest
+num_1103	jedna tisuća sto tri
+num_8030	osam tisuća trideset
+num_994	devetsto devedeset četiri
+num_814	osamsto četrnaest
+num_789	sedamsto osamdeset devet
+num_7026	sedam tisuća dvadeset šest
+num_1940_o	tisuću devetsto četrdeseta
+num_1940_o	tisuću devetsto četrdesete
+num_1940_o	tisuću devetsto četrdeseti
+num_1940_o	tisuću devetsto četrdeseto
+num_1940_o	tisuću devetsto četrdesetog
+num_1940_o	tisuću devetsto četrdesetoj
+num_1940_o	tisuću devetsto četrdesetom
+num_3409	tri tisuće četristo devet
+num_5030	pet tisuća trideset
+num_1391	jedna tisuća tristo devedeset jedan
+num_1391	jedna tisuća tristo devedeset jedna
+num_1391	jedna tisuća tristo devedeset jedni
+num_1391	jedna tisuća tristo devedeset jedno
+num_1954_g_o	tisuću devetsto pedeset četvrta godine
+num_1954_g_o	tisuću devetsto pedeset četvrte godine
+num_1954_g_o	tisuću devetsto pedeset četvrtoj godine
+num_1933_g_o	tisuću devetsto trideset treća godine
+num_1933_g_o	tisuću devetsto trideset treće godine
+num_1933_g_o	tisuću devetsto trideset trećoj godine
+num_2504	dve tisuće petsto četiri
+num_2341	dve tisuće tristo četrdeset jedan
+num_2341	dve tisuće tristo četrdeset jedna
+num_2341	dve tisuće tristo četrdeset jedni
+num_2341	dve tisuće tristo četrdeset jedno
+num_2507	dve tisuće petsto sedam
+num_1428	jedna tisuća četristo dvadeset osam
+num_779	sedamsto sedamdeset devet
+num_5626	pet tisuća šesto dvadeset šest
+num_3857	tri tisuće osamsto pedeset sedam
+num_2531	dve tisuće petsto trideset jedan
+num_2531	dve tisuće petsto trideset jedna
+num_2531	dve tisuće petsto trideset jedni
+num_2531	dve tisuće petsto trideset jedno
+num_5999	pet tisuća devetsto devedeset devet
+num_2910	dve tisuće devetsto deset
+num_1934_g_o	tisuću devetsto trideset četvrta godine
+num_1934_g_o	tisuću devetsto trideset četvrte godine
+num_1934_g_o	tisuću devetsto trideset četvrtoj godine
+num_1549	jedna tisuća petsto četrdeset devet
+num_1948	tisuću devetsto četrdeset osam
+num_1656	jedna tisuća šesto pedeset šest
+num_1787	jedna tisuća sedamsto osamdeset sedam
+num_1278	jedna tisuća dvjesto sedamdeset osam
+num_2251	dve tisuće dvjesto pedeset jedan
+num_2251	dve tisuće dvjesto pedeset jedna
+num_2251	dve tisuće dvjesto pedeset jedni
+num_2251	dve tisuće dvjesto pedeset jedno
+num_3774	tri tisuće sedamsto sedamdeset četiri
+num_4113	četiri tisuće sto trinaest
+num_2235	dve tisuće dvjesto trideset pet
+num_5686	pet tisuća šesto osamdeset šest
+num_2525	dve tisuće petsto dvadeset pet
+num_3887	tri tisuće osamsto osamdeset sedam
+num_6650	šest tisuća šesto pedeset
+num_7033	sedam tisuća trideset tri
+num_3048	tri tisuće četrdeset osam
+num_6122	šest tisuća sto dvadeset dva
+num_6122	šest tisuća sto dvadeset dvije
+num_6122	šest tisuća sto dvadeset dvoje
+num_1836	jedna tisuća osamsto trideset šest
+num_5188	pet tisuća sto osamdeset osam
+num_040	četrdeset
+num_2179	dve tisuće sto sedamdeset devet
+num_6570	šest tisuća petsto sedamdeset
+num_3950	tri tisuće devetsto pedeset
+num_4370	četiri tisuće tristo sedamdeset
+num_1942_g_o	tisuću devetsto četrdeset druga godine
+num_1942_g_o	tisuću devetsto četrdeset druge godine
+num_1942_g_o	tisuću devetsto četrdeset drugoj godine
+num_1799	jedna tisuća sedamsto devedeset devet
+num_4561	četiri tisuće petsto šezdeset jedan
+num_4561	četiri tisuće petsto šezdeset jedna
+num_4561	četiri tisuće petsto šezdeset jedni
+num_4561	četiri tisuće petsto šezdeset jedno
+num_9166	devet tisuća sto šezdeset šest
+num_992	devetsto devedeset dva
+num_992	devetsto devedeset dvije
+num_992	devetsto devedeset dvoje
+num_5189	pet tisuća sto osamdeset devet
+num_1913_g_o	tisuću devetsto trinaesta godine
+num_1913_g_o	tisuću devetsto trinaeste godine
+num_1913_g_o	tisuću devetsto trinaestoj godine
+num_5950	pet tisuća devetsto pedeset
+num_1254	jedna tisuća dvjesto pedeset četiri
+num_1857	jedna tisuća osamsto pedeset sedam
+num_4570	četiri tisuće petsto sedamdeset
+num_1662	jedna tisuća šesto šezdeset dva
+num_1662	jedna tisuća šesto šezdeset dvije
+num_1662	jedna tisuća šesto šezdeset dvoje
+num_5441	pet tisuća četristo četrdeset jedan
+num_5441	pet tisuća četristo četrdeset jedna
+num_5441	pet tisuća četristo četrdeset jedni
+num_5441	pet tisuća četristo četrdeset jedno
+num_5246	pet tisuća dvjesto četrdeset šest
+num_4681	četiri tisuće šesto osamdeset jedan
+num_4681	četiri tisuće šesto osamdeset jedna
+num_4681	četiri tisuće šesto osamdeset jedni
+num_4681	četiri tisuće šesto osamdeset jedno
+num_1843	jedna tisuća osamsto četrdeset tri
+num_5283	pet tisuća dvjesto osamdeset tri
+num_3237	tri tisuće dvjesto trideset sedam
+num_7750	sedam tisuća sedamsto pedeset
+num_4137	četiri tisuće sto trideset sedam
+num_062	šezdeset dva
+num_062	šezdeset dvije
+num_062	šezdeset dvoje
+num_1967	tisuću devetsto šezdeset sedam
+num_1947_g_o	tisuću devetsto četrdeset sedma godine
+num_1947_g_o	tisuću devetsto četrdeset sedme godine
+num_1947_g_o	tisuću devetsto četrdeset sedmoj godine
+num_3070	tri tisuće sedamdeset
+num_3337	tri tisuće tristo trideset sedam
+num_3570	tri tisuće petsto sedamdeset
+num_6953	šest tisuća devetsto pedeset tri
+num_2728	dve tisuće sedamsto dvadeset osam
+num_3059	tri tisuće pedeset devet
+num_6728	šest tisuća sedamsto dvadeset osam
+num_4469	četiri tisuće četristo šezdeset devet
+num_3440	tri tisuće četristo četrdeset
+num_1768	jedna tisuća sedamsto šezdeset osam
+num_2347	dve tisuće tristo četrdeset sedam
+num_06	šest
+num_4257	četiri tisuće dvjesto pedeset sedam
+num_2212	dve tisuće dvjesto dva
+num_2212	dve tisuće dvjesto dvanaest
+num_2212	dve tisuće dvjesto dvije
+num_2212	dve tisuće dvjesto dvoje
+num_1245	jedna tisuća dvjesto četrdeset pet
+num_2498	dve tisuće četristo devedeset osam
+num_4666	četiri tisuće šesto šezdeset šest
+num_3380	tri tisuće tristo osamdeset
+num_2520	dve tisuće petsto dvadeset
+num_2560	dve tisuće petsto šezdeset
+num_6534	šest tisuća petsto trideset četiri
+num_1445	jedna tisuća četristo četrdeset pet
+num_7292	sedam tisuća dvjesto devedeset dva
+num_7292	sedam tisuća dvjesto devedeset dvije
+num_7292	sedam tisuća dvjesto devedeset dvoje
+num_1543	jedna tisuća petsto četrdeset tri
+num_2773	dve tisuće sedamsto sedamdeset tri
+num_2917	dve tisuće devetsto sedamnaest
+num_2640	dve tisuće šesto četrdeset
+num_4618	četiri tisuće šesto osamnaest
+num_2138	dve tisuće sto trideset osam
+num_1716	jedna tisuća sedamsto šesnaest
+num_8706	osam tisuća sedamsto šest
+num_2027	dvije tisuće dvadeset sedam
+num_3290	tri tisuće dvjesto devedeset
+num_2022	dvije tisuće dvadeset dva
+num_2022	dvije tisuće dvadeset dvije
+num_2022	dvije tisuće dvadeset dvoje
+num_6285	šest tisuća dvjesto osamdeset pet
+num_1595	jedna tisuća petsto devedeset pet
+num_1921_g_o	tisuću devetsto dvadeset prva godine
+num_1921_g_o	tisuću devetsto dvadeset prve godine
+num_1921_g_o	tisuću devetsto dvadeset prvoj godine
+num_036	trideset šest
+num_2178	dve tisuće sto sedamdeset osam
+num_4969	četiri tisuće devetsto šezdeset devet
+num_4864	četiri tisuće osamsto šezdeset četiri
+num_894	osamsto devedeset četiri
+num_060_o	šezdeseta
+num_060_o	šezdesete
+num_060_o	šezdeseti
+num_060_o	šezdeseto
+num_060_o	šezdesetog
+num_060_o	šezdesetoj
+num_060_o	šezdesetom
+num_2099_o	dvije tisuće devedeset deveta
+num_2099_o	dvije tisuće devedeset devete
+num_2099_o	dvije tisuće devedeset deveti
+num_2099_o	dvije tisuće devedeset deveto
+num_2099_o	dvije tisuće devedeset devetog
+num_2099_o	dvije tisuće devedeset devetoj
+num_2099_o	dvije tisuće devedeset devetom
+num_4524	četiri tisuće petsto dvadeset četiri
+num_3411	tri tisuće četristo jedan
+num_3411	tri tisuće četristo jedanaest
+num_3411	tri tisuće četristo jedna
+num_3411	tri tisuće četristo jedni
+num_3411	tri tisuće četristo jedno
+num_09605	devet tisuća šesto pet
+num_081	osamdeset jedan
+num_081	osamdeset jedna
+num_081	osamdeset jedni
+num_081	osamdeset jedno
+num_1347	jedna tisuća tristo četrdeset sedam
+num_5648	pet tisuća šesto četrdeset osam
+num_7432	sedam tisuća četristo trideset dva
+num_7432	sedam tisuća četristo trideset dvije
+num_7432	sedam tisuća četristo trideset dvoje
+num_5070	pet tisuća sedamdeset
+num_1952	tisuću devetsto pedeset dva
+num_1952	tisuću devetsto pedeset dvije
+num_1952	tisuću devetsto pedeset dvoje
+num_4777	četiri tisuće sedamsto sedamdeset sedam
+num_2252	dve tisuće dvjesto pedeset dva
+num_2252	dve tisuće dvjesto pedeset dvije
+num_2252	dve tisuće dvjesto pedeset dvoje
+num_1229	jedna tisuća dvjesto dvadeset devet
+num_4066	četiri tisuće šezdeset šest
+num_2066	dvije tisuće šezdeset šest
+num_4521	četiri tisuće petsto dvadeset jedan
+num_4521	četiri tisuće petsto dvadeset jedna
+num_4521	četiri tisuće petsto dvadeset jedni
+num_4521	četiri tisuće petsto dvadeset jedno
+num_2049	dvije tisuće četrdeset devet
+num_1071	jedna tisuća sedamdeset jedan
+num_1071	jedna tisuća sedamdeset jedna
+num_1071	jedna tisuća sedamdeset jedni
+num_1071	jedna tisuća sedamdeset jedno
+num_4166	četiri tisuće sto šezdeset šest
+num_3629	tri tisuće šesto dvadeset devet
+num_7246	sedam tisuća dvjesto četrdeset šest
+num_6803	šest tisuća osamsto tri
+num_1105	jedna tisuća sto pet
+num_1439	jedna tisuća četristo trideset devet
+num_2306	dve tisuće tristo šest
+num_1108	jedna tisuća sto osam
+num_2501	dve tisuće petsto jedan
+num_2501	dve tisuće petsto jedna
+num_2501	dve tisuće petsto jedni
+num_2501	dve tisuće petsto jedno
+num_5888	pet tisuća osamsto osamdeset osam
+num_3761	tri tisuće sedamsto šezdeset jedan
+num_3761	tri tisuće sedamsto šezdeset jedna
+num_3761	tri tisuće sedamsto šezdeset jedni
+num_3761	tri tisuće sedamsto šezdeset jedno
+num_2344	dve tisuće tristo četrdeset četiri
+num_2865	dve tisuće osamsto šezdeset pet
+num_2559	dve tisuće petsto pedeset devet
+num_3829	tri tisuće osamsto dvadeset devet
+num_6052	šest tisuća pedeset dva
+num_6052	šest tisuća pedeset dvije
+num_6052	šest tisuća pedeset dvoje
+num_3930	tri tisuće devetsto trideset
+num_1959_g_o	tisuću devetsto pedeset deveta godine
+num_1959_g_o	tisuću devetsto pedeset devete godine
+num_1959_g_o	tisuću devetsto pedeset devetoj godine
+num_1854	jedna tisuća osamsto pedeset četiri
+num_1902_g_o	tisuću devetsto druga godine
+num_1902_g_o	tisuću devetsto druge godine
+num_1902_g_o	tisuću devetsto drugoj godine
+num_8530	osam tisuća petsto trideset
+num_1170	jedna tisuća sto sedamdeset
+num_2963	dve tisuće devetsto šezdeset tri
+num_3798	tri tisuće sedamsto devedeset osam
+num_1999	tisuću devetsto devedeset devet
+num_1340	jedna tisuća tristo četrdeset
+num_3780	tri tisuće sedamsto osamdeset
+num_1126	jedna tisuća sto dvadeset šest
+num_4248	četiri tisuće dvjesto četrdeset osam
+num_1749	jedna tisuća sedamsto četrdeset devet
+num_2789	dve tisuće sedamsto osamdeset devet
+num_3169	tri tisuće sto šezdeset devet
+num_2411	dve tisuće četristo jedan
+num_2411	dve tisuće četristo jedanaest
+num_2411	dve tisuće četristo jedna
+num_2411	dve tisuće četristo jedni
+num_2411	dve tisuće četristo jedno
+num_6398	šest tisuća tristo devedeset osam
+num_1997	tisuću devetsto devedeset sedam
+num_2221	dve tisuće dvjesto dvadeset jedan
+num_2221	dve tisuće dvjesto dvadeset jedna
+num_2221	dve tisuće dvjesto dvadeset jedni
+num_2221	dve tisuće dvjesto dvadeset jedno
+num_1526	jedna tisuća petsto dvadeset šest
+num_4999	četiri tisuće devetsto devedeset devet
+num_1928_o	tisuću devetsto dvadeset osma
+num_1928_o	tisuću devetsto dvadeset osme
+num_1928_o	tisuću devetsto dvadeset osmi
+num_1928_o	tisuću devetsto dvadeset osmo
+num_1928_o	tisuću devetsto dvadeset osmog
+num_1928_o	tisuću devetsto dvadeset osmoj
+num_1928_o	tisuću devetsto dvadeset osmom
+num_1982	tisuću devetsto osamdeset dva
+num_1982	tisuću devetsto osamdeset dvije
+num_1982	tisuću devetsto osamdeset dvoje
+num_1889	jedna tisuća osamsto osamdeset devet
+num_2426	dve tisuće četristo dvadeset šest
+num_7313	sedam tisuća tristo trinaest
+num_8059	osam tisuća pedeset devet
+num_2747	dve tisuće sedamsto četrdeset sedam
+num_1647	jedna tisuća šesto četrdeset sedam
+num_2687	dve tisuće šesto osamdeset sedam
+num_1544	jedna tisuća petsto četrdeset četiri
+num_7987	sedam tisuća devetsto osamdeset sedam
+num_7999	sedam tisuća devetsto devedeset devet
+num_2563	dve tisuće petsto šezdeset tri
+num_068	šezdeset osam
+num_1905	tisuću devetsto pet
+num_1730	jedna tisuća sedamsto trideset
+num_5108	pet tisuća sto osam
+num_3214	tri tisuće dvjesto četrnaest
+num_1282	jedna tisuća dvjesto osamdeset dva
+num_1282	jedna tisuća dvjesto osamdeset dvije
+num_1282	jedna tisuća dvjesto osamdeset dvoje
+num_3333	tri tisuće tristo trideset tri
+num_1958	tisuću devetsto pedeset osam
+num_1677	jedna tisuća šesto sedamdeset sedam
+num_1169	jedna tisuća sto šezdeset devet
+num_1943	tisuću devetsto četrdeset tri
+num_5007	pet tisuća sedam
+num_8150	osam tisuća sto pedeset
+num_2777	dve tisuće sedamsto sedamdeset sedam
+num_1981_g_o	tisuću devetsto osamdeset prva godine
+num_1981_g_o	tisuću devetsto osamdeset prve godine
+num_1981_g_o	tisuću devetsto osamdeset prvoj godine
+num_9908	devet tisuća devetsto osam
+num_1931_g_o	tisuću devetsto trideset prva godine
+num_1931_g_o	tisuću devetsto trideset prve godine
+num_1931_g_o	tisuću devetsto trideset prvoj godine
+num_1076	jedna tisuća sedamdeset šest
+num_7775	sedam tisuća sedamsto sedamdeset pet
+num_1499	jedna tisuća četristo devedeset devet
+num_1906_o	tisuću devetsto šesta
+num_1906_o	tisuću devetsto šeste
+num_1906_o	tisuću devetsto šesti
+num_1906_o	tisuću devetsto šesto
+num_1906_o	tisuću devetsto šestog
+num_1906_o	tisuću devetsto šestoj
+num_1906_o	tisuću devetsto šestom
+num_8959	osam tisuća devetsto pedeset devet
+num_1456	jedna tisuća četristo pedeset šest
+num_1637	jedna tisuća šesto trideset sedam
+num_1482	jedna tisuća četristo osamdeset dva
+num_1482	jedna tisuća četristo osamdeset dvije
+num_1482	jedna tisuća četristo osamdeset dvoje
+num_1014	jedna tisuća četrnaest
+num_1971_g_o	tisuću devetsto sedamdeset prva godine
+num_1971_g_o	tisuću devetsto sedamdeset prve godine
+num_1971_g_o	tisuću devetsto sedamdeset prvoj godine
+num_1991	tisuću devetsto devedeset jedan
+num_1991	tisuću devetsto devedeset jedna
+num_1991	tisuću devetsto devedeset jedni
+num_1991	tisuću devetsto devedeset jedno
+num_2638	dve tisuće šesto trideset osam
+num_2618	dve tisuće šesto osamnaest
+num_1606	jedna tisuća šesto šest
+num_2040_g_o	dvije tisuće četrdeseta godine
+num_2040_g_o	dvije tisuće četrdesete godine
+num_2040_g_o	dvije tisuće četrdesetoj godine
+num_1963_g_o	tisuću devetsto šezdeset treća godine
+num_1963_g_o	tisuću devetsto šezdeset treće godine
+num_1963_g_o	tisuću devetsto šezdeset trećoj godine
+num_1297	jedna tisuća dvjesto devedeset sedam
+num_4050	četiri tisuće pedeset
+num_4148	četiri tisuće sto četrdeset osam
+num_1881	jedna tisuća osamsto osamdeset jedan
+num_1881	jedna tisuća osamsto osamdeset jedna
+num_1881	jedna tisuća osamsto osamdeset jedni
+num_1881	jedna tisuća osamsto osamdeset jedno
+num_1276	jedna tisuća dvjesto sedamdeset šest
+num_1322	jedna tisuća tristo dvadeset dva
+num_1322	jedna tisuća tristo dvadeset dvije
+num_1322	jedna tisuća tristo dvadeset dvoje
+num_2855	dve tisuće osamsto pedeset pet
+num_1149	jedna tisuća sto četrdeset devet
+num_083	osamdeset tri
+num_2242	dve tisuće dvjesto četrdeset dva
+num_2242	dve tisuće dvjesto četrdeset dvije
+num_2242	dve tisuće dvjesto četrdeset dvoje
+num_098	devedeset osam
+num_006	šest
+num_3681	tri tisuće šesto osamdeset jedan
+num_3681	tri tisuće šesto osamdeset jedna
+num_3681	tri tisuće šesto osamdeset jedni
+num_3681	tri tisuće šesto osamdeset jedno
+num_3618	tri tisuće šesto osamnaest
+num_1194	jedna tisuća sto devedeset četiri
+num_1849	jedna tisuća osamsto četrdeset devet
+num_1262	jedna tisuća dvjesto šezdeset dva
+num_1262	jedna tisuća dvjesto šezdeset dvije
+num_1262	jedna tisuća dvjesto šezdeset dvoje
+num_8880	osam tisuća osamsto osamdeset
+num_8888	osam tisuća osamsto osamdeset osam
+num_3631	tri tisuće šesto trideset jedan
+num_3631	tri tisuće šesto trideset jedna
+num_3631	tri tisuće šesto trideset jedni
+num_3631	tri tisuće šesto trideset jedno
+num_1792	jedna tisuća sedamsto devedeset dva
+num_1792	jedna tisuća sedamsto devedeset dvije
+num_1792	jedna tisuća sedamsto devedeset dvoje
+num_8973	osam tisuća devetsto sedamdeset tri
+num_1151	jedna tisuća sto pedeset jedan
+num_1151	jedna tisuća sto pedeset jedna
+num_1151	jedna tisuća sto pedeset jedni
+num_1151	jedna tisuća sto pedeset jedno
+num_2307	dve tisuće tristo sedam
+num_2043	dvije tisuće četrdeset tri
+num_5097	pet tisuća devedeset sedam
+num_1373	jedna tisuća tristo sedamdeset tri
+num_3658	tri tisuće šesto pedeset osam
+num_1501	jedna tisuća petsto jedan
+num_1501	jedna tisuća petsto jedna
+num_1501	jedna tisuća petsto jedni
+num_1501	jedna tisuća petsto jedno
+num_3370	tri tisuće tristo sedamdeset
+num_6454	šest tisuća četristo pedeset četiri
+num_1462	jedna tisuća četristo šezdeset dva
+num_1462	jedna tisuća četristo šezdeset dvije
+num_1462	jedna tisuća četristo šezdeset dvoje
+num_3419	tri tisuće četristo devetnaest
+num_3416	tri tisuće četristo šesnaest
+num_1816	jedna tisuća osamsto šesnaest
+num_1604	jedna tisuća šesto četiri
+num_5635	pet tisuća šesto trideset pet
+num_2380	dve tisuće tristo osamdeset
+num_1672	jedna tisuća šesto sedamdeset dva
+num_1672	jedna tisuća šesto sedamdeset dvije
+num_1672	jedna tisuća šesto sedamdeset dvoje
+num_3599	tri tisuće petsto devedeset devet
+num_2070_g_o	dvije tisuće sedamdeseta godine
+num_2070_g_o	dvije tisuće sedamdesete godine
+num_2070_g_o	dvije tisuće sedamdesetoj godine
+num_6859	šest tisuća osamsto pedeset devet
+num_7031	sedam tisuća trideset jedan
+num_7031	sedam tisuća trideset jedna
+num_7031	sedam tisuća trideset jedni
+num_7031	sedam tisuća trideset jedno
+num_3145	tri tisuće sto četrdeset pet
+num_2158	dve tisuće sto pedeset osam
+num_6488	šest tisuća četristo osamdeset osam
+num_2420	dve tisuće četristo dvadeset
+num_2493	dve tisuće četristo devedeset tri
+num_3653	tri tisuće šesto pedeset tri
+num_3329	tri tisuće tristo dvadeset devet
+num_1271	jedna tisuća dvjesto sedamdeset jedan
+num_1271	jedna tisuća dvjesto sedamdeset jedna
+num_1271	jedna tisuća dvjesto sedamdeset jedni
+num_1271	jedna tisuća dvjesto sedamdeset jedno
+num_3719	tri tisuće sedamsto devetnaest
+num_6621	šest tisuća šesto dvadeset jedan
+num_6621	šest tisuća šesto dvadeset jedna
+num_6621	šest tisuća šesto dvadeset jedni
+num_6621	šest tisuća šesto dvadeset jedno
+num_7901	sedam tisuća devetsto jedan
+num_7901	sedam tisuća devetsto jedna
+num_7901	sedam tisuća devetsto jedni
+num_7901	sedam tisuća devetsto jedno
+num_4068	četiri tisuće šezdeset osam
+num_8448	osam tisuća četristo četrdeset osam
+num_5685	pet tisuća šesto osamdeset pet
+num_2336	dve tisuće tristo trideset šest
+num_2175	dve tisuće sto sedamdeset pet
+num_3113	tri tisuće sto trinaest
+num_3899	tri tisuće osamsto devedeset devet
+num_7400	sedam tisuća četristo
+num_1935_o	tisuću devetsto trideset peta
+num_1935_o	tisuću devetsto trideset pete
+num_1935_o	tisuću devetsto trideset peti
+num_1935_o	tisuću devetsto trideset peto
+num_1935_o	tisuću devetsto trideset petog
+num_1935_o	tisuću devetsto trideset petoj
+num_1935_o	tisuću devetsto trideset petom
+num_2906	dve tisuće devetsto šest
+num_2129	dve tisuće sto dvadeset devet
+num_2821	dve tisuće osamsto dvadeset jedan
+num_2821	dve tisuće osamsto dvadeset jedna
+num_2821	dve tisuće osamsto dvadeset jedni
+num_2821	dve tisuće osamsto dvadeset jedno
+num_1956_g_o	tisuću devetsto pedeset šesta godine
+num_1956_g_o	tisuću devetsto pedeset šeste godine
+num_1956_g_o	tisuću devetsto pedeset šestoj godine
+num_4850	četiri tisuće osamsto pedeset
+num_1826	jedna tisuća osamsto dvadeset šest
+num_2026	dvije tisuće dvadeset šest
+num_1992	tisuću devetsto devedeset dva
+num_1992	tisuću devetsto devedeset dvije
+num_1992	tisuću devetsto devedeset dvoje
+num_2841	dve tisuće osamsto četrdeset jedan
+num_2841	dve tisuće osamsto četrdeset jedna
+num_2841	dve tisuće osamsto četrdeset jedni
+num_2841	dve tisuće osamsto četrdeset jedno
+num_1344	jedna tisuća tristo četrdeset četiri
+num_7539	sedam tisuća petsto trideset devet
+num_4228	četiri tisuće dvjesto dvadeset osam
+num_1246	jedna tisuća dvjesto četrdeset šest
+num_1589	jedna tisuća petsto osamdeset devet
+num_3043	tri tisuće četrdeset tri
+num_1870	jedna tisuća osamsto sedamdeset
+num_3749	tri tisuće sedamsto četrdeset devet
+num_3462	tri tisuće četristo šezdeset dva
+num_3462	tri tisuće četristo šezdeset dvije
+num_3462	tri tisuće četristo šezdeset dvoje
+num_5490	pet tisuća četristo devedeset
+num_2234	dve tisuće dvjesto trideset četiri
+num_1887	jedna tisuća osamsto osamdeset sedam
+num_3197	tri tisuće sto devedeset sedam
+num_9999	devet tisuća devetsto devedeset devet
+num_1088	jedna tisuća osamdeset osam
+num_4520	četiri tisuće petsto dvadeset
+num_1960_g_o	tisuću devetsto šezdeseta godine
+num_1960_g_o	tisuću devetsto šezdesete godine
+num_1960_g_o	tisuću devetsto šezdesetoj godine
+num_6593	šest tisuća petsto devedeset tri
+num_1451	jedna tisuća četristo pedeset jedan
+num_1451	jedna tisuća četristo pedeset jedna
+num_1451	jedna tisuća četristo pedeset jedni
+num_1451	jedna tisuća četristo pedeset jedno
+num_2570	dve tisuće petsto sedamdeset
+num_2087	dvije tisuće osamdeset sedam
+num_6844	šest tisuća osamsto četrdeset četiri
+num_4165	četiri tisuće sto šezdeset pet
+num_3890	tri tisuće osamsto devedeset
+num_3541	tri tisuće petsto četrdeset jedan
+num_3541	tri tisuće petsto četrdeset jedna
+num_3541	tri tisuće petsto četrdeset jedni
+num_3541	tri tisuće petsto četrdeset jedno
+num_1542	jedna tisuća petsto četrdeset dva
+num_1542	jedna tisuća petsto četrdeset dvije
+num_1542	jedna tisuća petsto četrdeset dvoje
+num_1540	jedna tisuća petsto četrdeset
+num_5193	pet tisuća sto devedeset tri
+num_8844	osam tisuća osamsto četrdeset četiri
+num_998	devetsto devedeset osam
+num_2025	dvije tisuće dvadeset pet
+num_2476	dve tisuće četristo sedamdeset šest
+num_3276	tri tisuće dvjesto sedamdeset šest
+num_2352	dve tisuće tristo pedeset dva
+num_2352	dve tisuće tristo pedeset dvije
+num_2352	dve tisuće tristo pedeset dvoje
+num_1581	jedna tisuća petsto osamdeset jedan
+num_1581	jedna tisuća petsto osamdeset jedna
+num_1581	jedna tisuća petsto osamdeset jedni
+num_1581	jedna tisuća petsto osamdeset jedno
+num_4294	četiri tisuće dvjesto devedeset četiri
+num_073	sedamdeset tri
+num_838	osamsto trideset osam
+num_6390	šest tisuća tristo devedeset
+num_2469	dve tisuće četristo šezdeset devet
+num_2586	dve tisuće petsto osamdeset šest
+num_3622	tri tisuće šesto dvadeset dva
+num_3622	tri tisuće šesto dvadeset dvije
+num_3622	tri tisuće šesto dvadeset dvoje
+num_1224	jedna tisuća dvjesto dvadeset četiri
+num_2331	dve tisuće tristo trideset jedan
+num_2331	dve tisuće tristo trideset jedna
+num_2331	dve tisuće tristo trideset jedni
+num_2331	dve tisuće tristo trideset jedno
+num_1243	jedna tisuća dvjesto četrdeset tri
+num_3033	tri tisuće trideset tri
+num_2944	dve tisuće devetsto četrdeset četiri
+num_4111	četiri tisuće sto jedan
+num_4111	četiri tisuće sto jedanaest
+num_4111	četiri tisuće sto jedna
+num_4111	četiri tisuće sto jedni
+num_4111	četiri tisuće sto jedno
+num_1176	jedna tisuća sto sedamdeset šest
+num_1311	jedna tisuća tristo jedan
+num_1311	jedna tisuća tristo jedanaest
+num_1311	jedna tisuća tristo jedna
+num_1311	jedna tisuća tristo jedni
+num_1311	jedna tisuća tristo jedno
+num_5773	pet tisuća sedamsto sedamdeset tri
+num_1505	jedna tisuća petsto pet
+num_1929	tisuću devetsto dvadeset devet
+num_3818	tri tisuće osamsto osamnaest
+num_058	pedeset osam
+num_2746	dve tisuće sedamsto četrdeset šest
+num_6990	šest tisuća devetsto devedeset
+num_5085	pet tisuća osamdeset pet
+num_2705	dve tisuće sedamsto pet
+num_1454	jedna tisuća četristo pedeset četiri
+num_6350	šest tisuća tristo pedeset
+num_2041	dvije tisuće četrdeset jedan
+num_2041	dvije tisuće četrdeset jedna
+num_2041	dvije tisuće četrdeset jedni
+num_2041	dvije tisuće četrdeset jedno
+num_4042	četiri tisuće četrdeset dva
+num_4042	četiri tisuće četrdeset dvije
+num_4042	četiri tisuće četrdeset dvoje
+num_7471	sedam tisuća četristo sedamdeset jedan
+num_7471	sedam tisuća četristo sedamdeset jedna
+num_7471	sedam tisuća četristo sedamdeset jedni
+num_7471	sedam tisuća četristo sedamdeset jedno
+num_8422	osam tisuća četristo dvadeset dva
+num_8422	osam tisuća četristo dvadeset dvije
+num_8422	osam tisuća četristo dvadeset dvoje
+num_3076	tri tisuće sedamdeset šest
+num_8020	osam tisuća dvadeset
+num_2164	dve tisuće sto šezdeset četiri
+num_2321	dve tisuće tristo dvadeset jedan
+num_2321	dve tisuće tristo dvadeset jedna
+num_2321	dve tisuće tristo dvadeset jedni
+num_2321	dve tisuće tristo dvadeset jedno
+num_9975	devet tisuća devetsto sedamdeset pet
+num_9615	devet tisuća šesto petnaest
+num_2597	dve tisuće petsto devedeset sedam
+num_1241	jedna tisuća dvjesto četrdeset jedan
+num_1241	jedna tisuća dvjesto četrdeset jedna
+num_1241	jedna tisuća dvjesto četrdeset jedni
+num_1241	jedna tisuća dvjesto četrdeset jedno
+num_5678	pet tisuća šesto sedamdeset osam
+num_4870	četiri tisuće osamsto sedamdeset
+num_5608	pet tisuća šesto osam
+num_4482	četiri tisuće četristo osamdeset dva
+num_4482	četiri tisuće četristo osamdeset dvije
+num_4482	četiri tisuće četristo osamdeset dvoje
+num_9270	devet tisuća dvjesto sedamdeset
+num_978	devetsto sedamdeset osam
+num_5155	pet tisuća sto pedeset pet
+num_3050	tri tisuće pedeset
+num_6963	šest tisuća devetsto šezdeset tri
+num_4856	četiri tisuće osamsto pedeset šest
+num_5797	pet tisuća sedamsto devedeset sedam
+num_1665	jedna tisuća šesto šezdeset pet
+num_4571	četiri tisuće petsto sedamdeset jedan
+num_4571	četiri tisuće petsto sedamdeset jedna
+num_4571	četiri tisuće petsto sedamdeset jedni
+num_4571	četiri tisuće petsto sedamdeset jedno
+num_6497	šest tisuća četristo devedeset sedam
+num_5274	pet tisuća dvjesto sedamdeset četiri
+num_2625	dve tisuće šesto dvadeset pet
+num_2089	dvije tisuće osamdeset devet
+num_5398	pet tisuća tristo devedeset osam
+num_1910	tisuću devetsto deset
+num_4342	četiri tisuće tristo četrdeset dva
+num_4342	četiri tisuće tristo četrdeset dvije
+num_4342	četiri tisuće tristo četrdeset dvoje
+num_9550	devet tisuća petsto pedeset
+num_3610	tri tisuće šesto deset
+num_1302	jedna tisuća tristo dva
+num_1302	jedna tisuća tristo dvije
+num_1302	jedna tisuća tristo dvoje
+num_1017	jedna tisuća sedamnaest
+num_1706	jedna tisuća sedamsto šest
+num_2748	dve tisuće sedamsto četrdeset osam
+num_3425	tri tisuće četristo dvadeset pet
+num_3563	tri tisuće petsto šezdeset tri
+num_4352	četiri tisuće tristo pedeset dva
+num_4352	četiri tisuće tristo pedeset dvije
+num_4352	četiri tisuće tristo pedeset dvoje
+num_4763	četiri tisuće sedamsto šezdeset tri
+num_2342	dve tisuće tristo četrdeset dva
+num_2342	dve tisuće tristo četrdeset dvije
+num_2342	dve tisuće tristo četrdeset dvoje
+num_4972	četiri tisuće devetsto sedamdeset dva
+num_4972	četiri tisuće devetsto sedamdeset dvije
+num_4972	četiri tisuće devetsto sedamdeset dvoje
+num_1175	jedna tisuća sto sedamdeset pet
+num_1333	jedna tisuća tristo trideset tri
+num_2740	dve tisuće sedamsto četrdeset
+num_8932	osam tisuća devetsto trideset dva
+num_8932	osam tisuća devetsto trideset dvije
+num_8932	osam tisuća devetsto trideset dvoje
+num_1480	jedna tisuća četristo osamdeset
+num_1913	tisuću devetsto trinaest
+num_1348	jedna tisuća tristo četrdeset osam
+num_2240	dve tisuće dvjesto četrdeset
+num_1910_o	tisuću devetsto deseta
+num_1910_o	tisuću devetsto desete
+num_1910_o	tisuću devetsto deseti
+num_1910_o	tisuću devetsto deseto
+num_1910_o	tisuću devetsto desetog
+num_1910_o	tisuću devetsto desetoj
+num_1910_o	tisuću devetsto desetom
+num_9700	devet tisuća sedamsto
+num_008	osam
+num_4480	četiri tisuće četristo osamdeset
+num_2698	dve tisuće šesto devedeset osam
+num_7858	sedam tisuća osamsto pedeset osam
+num_2635	dve tisuće šesto trideset pet
+num_1326	jedna tisuća tristo dvadeset šest
+num_2901	dve tisuće devetsto jedan
+num_2901	dve tisuće devetsto jedna
+num_2901	dve tisuće devetsto jedni
+num_2901	dve tisuće devetsto jedno
+num_1950_g_o	tisuću devetsto pedeseta godine
+num_1950_g_o	tisuću devetsto pedesete godine
+num_1950_g_o	tisuću devetsto pedesetoj godine
+num_6074	šest tisuća sedamdeset četiri
+num_2222	dve tisuće dvjesto dvadeset dva
+num_2222	dve tisuće dvjesto dvadeset dvije
+num_2222	dve tisuće dvjesto dvadeset dvoje
+num_6308	šest tisuća tristo osam
+num_2031_g_o	dvije tisuće trideset prva godine
+num_2031_g_o	dvije tisuće trideset prve godine
+num_2031_g_o	dvije tisuće trideset prvoj godine
+num_2130	dve tisuće sto trideset
+num_1057	jedna tisuća pedeset sedam
+num_833	osamsto trideset tri
+num_3927	tri tisuće devetsto dvadeset sedam
+num_1183	jedna tisuća sto osamdeset tri
+num_2090_o	dvije tisuće devedeseta
+num_2090_o	dvije tisuće devedesete
+num_2090_o	dvije tisuće devedeseti
+num_2090_o	dvije tisuće devedeseto
+num_2090_o	dvije tisuće devedesetog
+num_2090_o	dvije tisuće devedesetoj
+num_2090_o	dvije tisuće devedesetom
+num_1615	jedna tisuća šesto petnaest
+num_2357	dve tisuće tristo pedeset sedam
+num_3177	tri tisuće sto sedamdeset sedam
+num_2398	dve tisuće tristo devedeset osam
+num_996	devetsto devedeset šest
+num_1158	jedna tisuća sto pedeset osam
+num_2506	dve tisuće petsto šest
+num_2043_g_o	dvije tisuće četrdeset treća godine
+num_2043_g_o	dvije tisuće četrdeset treće godine
+num_2043_g_o	dvije tisuće četrdeset trećoj godine
+num_06025	šest tisuća dvadeset pet
+num_2641	dve tisuće šesto četrdeset jedan
+num_2641	dve tisuće šesto četrdeset jedna
+num_2641	dve tisuće šesto četrdeset jedni
+num_2641	dve tisuće šesto četrdeset jedno
+num_3135	tri tisuće sto trideset pet
+num_2269	dve tisuće dvjesto šezdeset devet
+num_3720	tri tisuće sedamsto dvadeset
+num_1951	tisuću devetsto pedeset jedan
+num_1951	tisuću devetsto pedeset jedna
+num_1951	tisuću devetsto pedeset jedni
+num_1951	tisuću devetsto pedeset jedno
+num_3841	tri tisuće osamsto četrdeset jedan
+num_3841	tri tisuće osamsto četrdeset jedna
+num_3841	tri tisuće osamsto četrdeset jedni
+num_3841	tri tisuće osamsto četrdeset jedno
+num_5314	pet tisuća tristo četrnaest
+num_1394	jedna tisuća tristo devedeset četiri
+num_1201	jedna tisuća dvjesto jedan
+num_1201	jedna tisuća dvjesto jedna
+num_1201	jedna tisuća dvjesto jedni
+num_1201	jedna tisuća dvjesto jedno
+num_3605	tri tisuće šesto pet
+num_953	devetsto pedeset tri
+num_4911	četiri tisuće devetsto jedan
+num_4911	četiri tisuće devetsto jedanaest
+num_4911	četiri tisuće devetsto jedna
+num_4911	četiri tisuće devetsto jedni
+num_4911	četiri tisuće devetsto jedno
+num_1679	jedna tisuća šesto sedamdeset devet
+num_1328	jedna tisuća tristo dvadeset osam
+num_1313	jedna tisuća tristo trinaest
+num_5951	pet tisuća devetsto pedeset jedan
+num_5951	pet tisuća devetsto pedeset jedna
+num_5951	pet tisuća devetsto pedeset jedni
+num_5951	pet tisuća devetsto pedeset jedno
+num_2378	dve tisuće tristo sedamdeset osam
+num_1757	jedna tisuća sedamsto pedeset sedam
+num_5250	pet tisuća dvjesto pedeset
+num_2004	dvije tisuće četiri
+num_1003	jedna tisuća tri
+num_1148	jedna tisuća sto četrdeset osam
+num_1978	tisuću devetsto sedamdeset osam
+num_9569	devet tisuća petsto šezdeset devet
+num_3323	tri tisuće tristo dvadeset tri
+num_2080	dvije tisuće osamdeset
+num_4211	četiri tisuće dvjesto jedan
+num_4211	četiri tisuće dvjesto jedanaest
+num_4211	četiri tisuće dvjesto jedna
+num_4211	četiri tisuće dvjesto jedni
+num_4211	četiri tisuće dvjesto jedno
+num_1812	jedna tisuća osamsto dva
+num_1812	jedna tisuća osamsto dvanaest
+num_1812	jedna tisuća osamsto dvije
+num_1812	jedna tisuća osamsto dvoje
+num_4074	četiri tisuće sedamdeset četiri
+num_3004	tri tisuće četiri
+num_2103	dve tisuće sto tri
+num_2176	dve tisuće sto sedamdeset šest
+num_031	trideset jedan
+num_031	trideset jedna
+num_031	trideset jedni
+num_031	trideset jedno
+num_5899	pet tisuća osamsto devedeset devet
+num_1983_g_o	tisuću devetsto osamdeset treća godine
+num_1983_g_o	tisuću devetsto osamdeset treće godine
+num_1983_g_o	tisuću devetsto osamdeset trećoj godine
+num_9509	devet tisuća petsto devet
+num_3296	tri tisuće dvjesto devedeset šest
+num_2490	dve tisuće četristo devedeset
+num_2827	dve tisuće osamsto dvadeset sedam
+num_7315	sedam tisuća tristo petnaest
+num_1759	jedna tisuća sedamsto pedeset devet
+num_094	devedeset četiri
+num_1731	jedna tisuća sedamsto trideset jedan
+num_1731	jedna tisuća sedamsto trideset jedna
+num_1731	jedna tisuća sedamsto trideset jedni
+num_1731	jedna tisuća sedamsto trideset jedno
+num_1182	jedna tisuća sto osamdeset dva
+num_1182	jedna tisuća sto osamdeset dvije
+num_1182	jedna tisuća sto osamdeset dvoje
+num_3576	tri tisuće petsto sedamdeset šest
+num_4529	četiri tisuće petsto dvadeset devet
+num_4741	četiri tisuće sedamsto četrdeset jedan
+num_4741	četiri tisuće sedamsto četrdeset jedna
+num_4741	četiri tisuće sedamsto četrdeset jedni
+num_4741	četiri tisuće sedamsto četrdeset jedno
+num_6430	šest tisuća četristo trideset
+num_4620	četiri tisuće šesto dvadeset
+num_3687	tri tisuće šesto osamdeset sedam
+num_1758	jedna tisuća sedamsto pedeset osam
+num_3723	tri tisuće sedamsto dvadeset tri
+num_1626	jedna tisuća šesto dvadeset šest
+num_3939	tri tisuće devetsto trideset devet
+num_3976	tri tisuće devetsto sedamdeset šest
+num_9265	devet tisuća dvjesto šezdeset pet
+num_4205	četiri tisuće dvjesto pet
+num_080	osamdeset
+num_1476	jedna tisuća četristo sedamdeset šest
+num_1404	jedna tisuća četristo četiri
+num_7895	sedam tisuća osamsto devedeset pet
+num_077	sedamdeset sedam
+num_9750	devet tisuća sedamsto pedeset
+num_3274	tri tisuće dvjesto sedamdeset četiri
+num_5681	pet tisuća šesto osamdeset jedan
+num_5681	pet tisuća šesto osamdeset jedna
+num_5681	pet tisuća šesto osamdeset jedni
+num_5681	pet tisuća šesto osamdeset jedno
+num_8306	osam tisuća tristo šest
+num_3565	tri tisuće petsto šezdeset pet
+num_4358	četiri tisuće tristo pedeset osam
+num_778	sedamsto sedamdeset osam
+num_1951_g_o	tisuću devetsto pedeset prva godine
+num_1951_g_o	tisuću devetsto pedeset prve godine
+num_1951_g_o	tisuću devetsto pedeset prvoj godine
+num_097_o	devedeset sedma
+num_097_o	devedeset sedme
+num_097_o	devedeset sedmi
+num_097_o	devedeset sedmo
+num_097_o	devedeset sedmog
+num_097_o	devedeset sedmoj
+num_097_o	devedeset sedmom
+num_091_o	devedeset prva
+num_091_o	devedeset prve
+num_091_o	devedeset prvi
+num_091_o	devedeset prvo
+num_091_o	devedeset prvog
+num_091_o	devedeset prvoj
+num_091_o	devedeset prvom
+num_1474	jedna tisuća četristo sedamdeset četiri
+num_1939_g_o	tisuću devetsto trideset deveta godine
+num_1939_g_o	tisuću devetsto trideset devete godine
+num_1939_g_o	tisuću devetsto trideset devetoj godine
+num_6203	šest tisuća dvjesto tri
+num_6815	šest tisuća osamsto petnaest
+num_2374	dve tisuće tristo sedamdeset četiri
+num_2689	dve tisuće šesto osamdeset devet
+num_3738	tri tisuće sedamsto trideset osam
+num_6253	šest tisuća dvjesto pedeset tri
+num_1915_o	tisuću devetsto petnaesta
+num_1915_o	tisuću devetsto petnaeste
+num_1915_o	tisuću devetsto petnaesti
+num_1915_o	tisuću devetsto petnaesto
+num_1915_o	tisuću devetsto petnaestog
+num_1915_o	tisuću devetsto petnaestoj
+num_1915_o	tisuću devetsto petnaestom
+num_3484	tri tisuće četristo osamdeset četiri
+num_3112	tri tisuće sto dva
+num_3112	tri tisuće sto dvanaest
+num_3112	tri tisuće sto dvije
+num_3112	tri tisuće sto dvoje
+num_3450	tri tisuće četristo pedeset
+num_3308	tri tisuće tristo osam
+num_9840	devet tisuća osamsto četrdeset
+num_5835	pet tisuća osamsto trideset pet
+num_4458	četiri tisuće četristo pedeset osam
+num_8506	osam tisuća petsto šest
+num_1874	jedna tisuća osamsto sedamdeset četiri
+num_1310	jedna tisuća tristo deset
+num_2810	dve tisuće osamsto deset
+num_5076	pet tisuća sedamdeset šest
+num_8190	osam tisuća sto devedeset
+num_2943	dve tisuće devetsto četrdeset tri
+num_3497	tri tisuće četristo devedeset sedam
+num_1907	tisuću devetsto sedam
+num_4450	četiri tisuće četristo pedeset
+num_3642	tri tisuće šesto četrdeset dva
+num_3642	tri tisuće šesto četrdeset dvije
+num_3642	tri tisuće šesto četrdeset dvoje
+num_2899	dve tisuće osamsto devedeset devet
+num_1099	jedna tisuća devedeset devet
+num_4177	četiri tisuće sto sedamdeset sedam
+num_3871	tri tisuće osamsto sedamdeset jedan
+num_3871	tri tisuće osamsto sedamdeset jedna
+num_3871	tri tisuće osamsto sedamdeset jedni
+num_3871	tri tisuće osamsto sedamdeset jedno
+num_2108	dve tisuće sto osam
+num_9136	devet tisuća sto trideset šest
+num_2749	dve tisuće sedamsto četrdeset devet
+num_3875	tri tisuće osamsto sedamdeset pet
+num_1729	jedna tisuća sedamsto dvadeset devet
+num_1345	jedna tisuća tristo četrdeset pet
+num_5824	pet tisuća osamsto dvadeset četiri
+num_7705	sedam tisuća sedamsto pet
+num_7035	sedam tisuća trideset pet
+num_7303	sedam tisuća tristo tri
+num_1567	jedna tisuća petsto šezdeset sedam
+num_1346	jedna tisuća tristo četrdeset šest
+num_2484	dve tisuće četristo osamdeset četiri
+num_6194	šest tisuća sto devedeset četiri
+num_1929_g_o	tisuću devetsto dvadeset deveta godine
+num_1929_g_o	tisuću devetsto dvadeset devete godine
+num_1929_g_o	tisuću devetsto dvadeset devetoj godine
+num_1030	jedna tisuća trideset
+num_776	sedamsto sedamdeset šest
+num_2033	dvije tisuće trideset tri
+num_1817	jedna tisuća osamsto sedamnaest
+num_1233	jedna tisuća dvjesto trideset tri
+num_1760	jedna tisuća sedamsto šezdeset
+num_2035	dvije tisuće trideset pet
+num_2402	dve tisuće četristo dva
+num_2402	dve tisuće četristo dvije
+num_2402	dve tisuće četristo dvoje
+num_1452	jedna tisuća četristo pedeset dva
+num_1452	jedna tisuća četristo pedeset dvije
+num_1452	jedna tisuća četristo pedeset dvoje
+num_1980_g_o	tisuću devetsto osamdeseta godine
+num_1980_g_o	tisuću devetsto osamdesete godine
+num_1980_g_o	tisuću devetsto osamdesetoj godine
+num_1104	jedna tisuća sto četiri
+num_1140	jedna tisuća sto četrdeset
+num_1796	jedna tisuća sedamsto devedeset šest
+num_4578	četiri tisuće petsto sedamdeset osam
+num_3313	tri tisuće tristo trinaest
+num_3490	tri tisuće četristo devedeset
+num_6283	šest tisuća dvjesto osamdeset tri
+num_2792	dve tisuće sedamsto devedeset dva
+num_2792	dve tisuće sedamsto devedeset dvije
+num_2792	dve tisuće sedamsto devedeset dvoje
+num_1553	jedna tisuća petsto pedeset tri
+num_2830	dve tisuće osamsto trideset
+num_6185	šest tisuća sto osamdeset pet
+num_3540	tri tisuće petsto četrdeset
+num_1875	jedna tisuća osamsto sedamdeset pet
+num_1116	jedna tisuća sto šesnaest
+num_2543	dve tisuće petsto četrdeset tri
+num_7263	sedam tisuća dvjesto šezdeset tri
+num_3235	tri tisuće dvjesto trideset pet
+num_1188	jedna tisuća sto osamdeset osam
+num_3973	tri tisuće devetsto sedamdeset tri
+num_5550	pet tisuća petsto pedeset
+num_8034	osam tisuća trideset četiri
+num_6364	šest tisuća tristo šezdeset četiri
+num_3325	tri tisuće tristo dvadeset pet
+num_1080	jedna tisuća osamdeset
+num_1811	jedna tisuća osamsto jedan
+num_1811	jedna tisuća osamsto jedanaest
+num_1811	jedna tisuća osamsto jedna
+num_1811	jedna tisuća osamsto jedni
+num_1811	jedna tisuća osamsto jedno
+num_1871	jedna tisuća osamsto sedamdeset jedan
+num_1871	jedna tisuća osamsto sedamdeset jedna
+num_1871	jedna tisuća osamsto sedamdeset jedni
+num_1871	jedna tisuća osamsto sedamdeset jedno
+num_1132	jedna tisuća sto trideset dva
+num_1132	jedna tisuća sto trideset dvije
+num_1132	jedna tisuća sto trideset dvoje
+num_7164	sedam tisuća sto šezdeset četiri
+num_1410	jedna tisuća četristo deset
+num_6239	šest tisuća dvjesto trideset devet
+num_3574	tri tisuće petsto sedamdeset četiri
+num_1632	jedna tisuća šesto trideset dva
+num_1632	jedna tisuća šesto trideset dvije
+num_1632	jedna tisuća šesto trideset dvoje
+num_1033	jedna tisuća trideset tri
+num_2558	dve tisuće petsto pedeset osam
+num_3655	tri tisuće šesto pedeset pet
+num_1189	jedna tisuća sto osamdeset devet
+num_4346	četiri tisuće tristo četrdeset šest
+num_1940	tisuću devetsto četrdeset
+num_1806	jedna tisuća osamsto šest
+num_6566	šest tisuća petsto šezdeset šest
+num_5874	pet tisuća osamsto sedamdeset četiri
+num_1645	jedna tisuća šesto četrdeset pet
+num_1933_o	tisuću devetsto trideset treća
+num_1933_o	tisuću devetsto trideset treće
+num_1933_o	tisuću devetsto trideset trećeg
+num_1933_o	tisuću devetsto trideset trećem
+num_1933_o	tisuću devetsto trideset treći
+num_1933_o	tisuću devetsto trideset trećoj
+num_045	četrdeset pet
+num_3999	tri tisuće devetsto devedeset devet
+num_3324	tri tisuće tristo dvadeset četiri
+num_4470	četiri tisuće četristo sedamdeset
+num_7487	sedam tisuća četristo osamdeset sedam
+num_2053_o	dvije tisuće pedeset treća
+num_2053_o	dvije tisuće pedeset treće
+num_2053_o	dvije tisuće pedeset trećeg
+num_2053_o	dvije tisuće pedeset trećem
+num_2053_o	dvije tisuće pedeset treći
+num_2053_o	dvije tisuće pedeset trećoj
+num_050	pedeset
+num_037	trideset sedam
+num_2730	dve tisuće sedamsto trideset
+num_032	trideset dva
+num_032	trideset dvije
+num_032	trideset dvoje
+num_1920_g_o	tisuću devetsto dvadeseta godine
+num_1920_g_o	tisuću devetsto dvadesete godine
+num_1920_g_o	tisuću devetsto dvadesetoj godine
+num_2351	dve tisuće tristo pedeset jedan
+num_2351	dve tisuće tristo pedeset jedna
+num_2351	dve tisuće tristo pedeset jedni
+num_2351	dve tisuće tristo pedeset jedno
+num_7442	sedam tisuća četristo četrdeset dva
+num_7442	sedam tisuća četristo četrdeset dvije
+num_7442	sedam tisuća četristo četrdeset dvoje
+num_2029	dvije tisuće dvadeset devet
+num_2247	dve tisuće dvjesto četrdeset sedam
+num_066	šezdeset šest
+num_2063	dvije tisuće šezdeset tri
+num_1356	jedna tisuća tristo pedeset šest
+num_6514	šest tisuća petsto četrnaest
+num_1910_g_o	tisuću devetsto deseta godine
+num_1910_g_o	tisuću devetsto desete godine
+num_1910_g_o	tisuću devetsto desetoj godine
+num_2048	dvije tisuće četrdeset osam
+num_6241	šest tisuća dvjesto četrdeset jedan
+num_6241	šest tisuća dvjesto četrdeset jedna
+num_6241	šest tisuća dvjesto četrdeset jedni
+num_6241	šest tisuća dvjesto četrdeset jedno
+num_4293	četiri tisuće dvjesto devedeset tri
+num_1624	jedna tisuća šesto dvadeset četiri
+num_3239	tri tisuće dvjesto trideset devet
+num_693	šesto devedeset tri
+num_4260	četiri tisuće dvjesto šezdeset
+num_2261	dve tisuće dvjesto šezdeset jedan
+num_2261	dve tisuće dvjesto šezdeset jedna
+num_2261	dve tisuće dvjesto šezdeset jedni
+num_2261	dve tisuće dvjesto šezdeset jedno
+num_3340	tri tisuće tristo četrdeset
+num_1976_g_o	tisuću devetsto sedamdeset šesta godine
+num_1976_g_o	tisuću devetsto sedamdeset šeste godine
+num_1976_g_o	tisuću devetsto sedamdeset šestoj godine
+num_2538	dve tisuće petsto trideset osam
+num_8316	osam tisuća tristo šesnaest
+num_8392	osam tisuća tristo devedeset dva
+num_8392	osam tisuća tristo devedeset dvije
+num_8392	osam tisuća tristo devedeset dvoje
+num_5373	pet tisuća tristo sedamdeset tri
+num_6900	šest tisuća devetsto
+num_1523	jedna tisuća petsto dvadeset tri
+num_798	sedamsto devedeset osam
+num_2045	dvije tisuće četrdeset pet
+num_3024	tri tisuće dvadeset četiri
+num_3229	tri tisuće dvjesto dvadeset devet
+num_2388	dve tisuće tristo osamdeset osam
+num_5664	pet tisuća šesto šezdeset četiri
+num_5213	pet tisuća dvjesto trinaest
+num_1893	jedna tisuća osamsto devedeset tri
+num_1823	jedna tisuća osamsto dvadeset tri
+num_9906	devet tisuća devetsto šest
+num_2093	dvije tisuće devedeset tri
+num_2913	dve tisuće devetsto trinaest
+num_8254	osam tisuća dvjesto pedeset četiri
+num_2255	dve tisuće dvjesto pedeset pet
+num_1002	jedna tisuća dva
+num_1002	jedna tisuća dvije
+num_1002	jedna tisuća dvoje
+num_1085	jedna tisuća osamdeset pet
+num_6478	šest tisuća četristo sedamdeset osam
+num_2218	dve tisuće dvjesto osamnaest
+num_2360	dve tisuće tristo šezdeset
+num_3358	tri tisuće tristo pedeset osam
+num_2354	dve tisuće tristo pedeset četiri
+num_7123	sedam tisuća sto dvadeset tri
+num_097	devedeset sedam
+num_4845	četiri tisuće osamsto četrdeset pet
+num_2024	dvije tisuće dvadeset četiri
+num_1223	jedna tisuća dvjesto dvadeset tri
+num_6956	šest tisuća devetsto pedeset šest
+num_8257	osam tisuća dvjesto pedeset sedam
+num_5657	pet tisuća šesto pedeset sedam
+num_7243	sedam tisuća dvjesto četrdeset tri
+num_9271	devet tisuća dvjesto sedamdeset jedan
+num_9271	devet tisuća dvjesto sedamdeset jedna
+num_9271	devet tisuća dvjesto sedamdeset jedni
+num_9271	devet tisuća dvjesto sedamdeset jedno
+num_7370	sedam tisuća tristo sedamdeset
+num_7913	sedam tisuća devetsto trinaest
+num_3498	tri tisuće četristo devedeset osam
+num_983	devetsto osamdeset tri
+num_4242	četiri tisuće dvjesto četrdeset dva
+num_4242	četiri tisuće dvjesto četrdeset dvije
+num_4242	četiri tisuće dvjesto četrdeset dvoje
+num_071	sedamdeset jedan
+num_071	sedamdeset jedna
+num_071	sedamdeset jedni
+num_071	sedamdeset jedno
+num_030	trideset
+num_7391	sedam tisuća tristo devedeset jedan
+num_7391	sedam tisuća tristo devedeset jedna
+num_7391	sedam tisuća tristo devedeset jedni
+num_7391	sedam tisuća tristo devedeset jedno
+num_3995	tri tisuće devetsto devedeset pet
+num_090	devedeset
+num_1514	jedna tisuća petsto četrnaest
+num_1979_g_o	tisuću devetsto sedamdeset deveta godine
+num_1979_g_o	tisuću devetsto sedamdeset devete godine
+num_1979_g_o	tisuću devetsto sedamdeset devetoj godine
+num_3502	tri tisuće petsto dva
+num_3502	tri tisuće petsto dvije
+num_3502	tri tisuće petsto dvoje
+num_1431	jedna tisuća četristo trideset jedan
+num_1431	jedna tisuća četristo trideset jedna
+num_1431	jedna tisuća četristo trideset jedni
+num_1431	jedna tisuća četristo trideset jedno
+num_1055	jedna tisuća pedeset pet
+num_3360	tri tisuće tristo šezdeset
+num_1283	jedna tisuća dvjesto osamdeset tri
+num_1450	jedna tisuća četristo pedeset
+num_1689	jedna tisuća šesto osamdeset devet
+num_1468	jedna tisuća četristo šezdeset osam
+num_4031	četiri tisuće trideset jedan
+num_4031	četiri tisuće trideset jedna
+num_4031	četiri tisuće trideset jedni
+num_4031	četiri tisuće trideset jedno
+num_1279	jedna tisuća dvjesto sedamdeset devet
+num_1406	jedna tisuća četristo šest
+num_1535	jedna tisuća petsto trideset pet
+num_2399	dve tisuće tristo devedeset devet
+num_2299	dve tisuće dvjesto devedeset devet
+num_1460	jedna tisuća četristo šezdeset
+num_1145	jedna tisuća sto četrdeset pet
+num_2615	dve tisuće šesto petnaest
+num_7245	sedam tisuća dvjesto četrdeset pet
+num_1073	jedna tisuća sedamdeset tri
+num_1125	jedna tisuća sto dvadeset pet
+num_1967_g_o	tisuću devetsto šezdeset sedma godine
+num_1967_g_o	tisuću devetsto šezdeset sedme godine
+num_1967_g_o	tisuću devetsto šezdeset sedmoj godine
+num_1916	tisuću devetsto šesnaest
+num_1402	jedna tisuća četristo dva
+num_1402	jedna tisuća četristo dvije
+num_1402	jedna tisuća četristo dvoje
+num_6258	šest tisuća dvjesto pedeset osam
+num_6179	šest tisuća sto sedamdeset devet
+num_1898	jedna tisuća osamsto devedeset osam
+num_2536	dve tisuće petsto trideset šest
+num_6895	šest tisuća osamsto devedeset pet
+num_1922_g_o	tisuću devetsto dvadeset druga godine
+num_1922_g_o	tisuću devetsto dvadeset druge godine
+num_1922_g_o	tisuću devetsto dvadeset drugoj godine
+num_6117	šest tisuća sto sedamnaest
+num_7386	sedam tisuća tristo osamdeset šest
+num_6206	šest tisuća dvjesto šest
+num_7912	sedam tisuća devetsto dva
+num_7912	sedam tisuća devetsto dvanaest
+num_7912	sedam tisuća devetsto dvije
+num_7912	sedam tisuća devetsto dvoje
+num_1475	jedna tisuća četristo sedamdeset pet
+num_3041	tri tisuće četrdeset jedan
+num_3041	tri tisuće četrdeset jedna
+num_3041	tri tisuće četrdeset jedni
+num_3041	tri tisuće četrdeset jedno
+num_2315	dve tisuće tristo petnaest
+num_4693	četiri tisuće šesto devedeset tri
+num_07605	sedam tisuća šesto pet
+num_3501	tri tisuće petsto jedan
+num_3501	tri tisuće petsto jedna
+num_3501	tri tisuće petsto jedni
+num_3501	tri tisuće petsto jedno
+num_1911_g_o	tisuću devetsto jedanaesta godine
+num_1911_g_o	tisuću devetsto jedanaeste godine
+num_1911_g_o	tisuću devetsto jedanaestoj godine
+num_1682	jedna tisuća šesto osamdeset dva
+num_1682	jedna tisuća šesto osamdeset dvije
+num_1682	jedna tisuća šesto osamdeset dvoje
+num_3242	tri tisuće dvjesto četrdeset dva
+num_3242	tri tisuće dvjesto četrdeset dvije
+num_3242	tri tisuće dvjesto četrdeset dvoje
+num_3309	tri tisuće tristo devet
+num_961	devetsto šezdeset jedan
+num_961	devetsto šezdeset jedna
+num_961	devetsto šezdeset jedni
+num_961	devetsto šezdeset jedno
+num_4781	četiri tisuće sedamsto osamdeset jedan
+num_4781	četiri tisuće sedamsto osamdeset jedna
+num_4781	četiri tisuće sedamsto osamdeset jedni
+num_4781	četiri tisuće sedamsto osamdeset jedno
+num_1390	jedna tisuća tristo devedeset
+num_033	trideset tri
+num_1952_o	tisuću devetsto pedeset druga
+num_1952_o	tisuću devetsto pedeset druge
+num_1952_o	tisuću devetsto pedeset drugi
+num_1952_o	tisuću devetsto pedeset drugo
+num_1952_o	tisuću devetsto pedeset drugog
+num_1952_o	tisuću devetsto pedeset drugoj
+num_1952_o	tisuću devetsto pedeset drugom
+num_1779	jedna tisuća sedamsto sedamdeset devet
+num_3067	tri tisuće šezdeset sedam
+num_1932	tisuću devetsto trideset dva
+num_1932	tisuću devetsto trideset dvije
+num_1932	tisuću devetsto trideset dvoje
+num_3833	tri tisuće osamsto trideset tri
+num_8669	osam tisuća šesto šezdeset devet
+num_8527	osam tisuća petsto dvadeset sedam
+num_5761	pet tisuća sedamsto šezdeset jedan
+num_5761	pet tisuća sedamsto šezdeset jedna
+num_5761	pet tisuća sedamsto šezdeset jedni
+num_5761	pet tisuća sedamsto šezdeset jedno
+num_1409	jedna tisuća četristo devet
+num_2985	dve tisuće devetsto osamdeset pet
+num_8935	osam tisuća devetsto trideset pet
+num_1296	jedna tisuća dvjesto devedeset šest
+num_2555	dve tisuće petsto pedeset pet
+num_2617	dve tisuće šesto sedamnaest
+num_5953	pet tisuća devetsto pedeset tri
+num_078	sedamdeset osam
+num_1912	tisuću devetsto dvanaest
+num_7204	sedam tisuća dvjesto četiri
+num_2611	dve tisuće šesto jedan
+num_2611	dve tisuće šesto jedanaest
+num_2611	dve tisuće šesto jedna
+num_2611	dve tisuće šesto jedni
+num_2611	dve tisuće šesto jedno
+num_8105	osam tisuća sto pet
+num_459	četristo pedeset devet
+num_2828	dve tisuće osamsto dvadeset osam
+num_1382	jedna tisuća tristo osamdeset dva
+num_1382	jedna tisuća tristo osamdeset dvije
+num_1382	jedna tisuća tristo osamdeset dvoje
+num_1196	jedna tisuća sto devedeset šest
+num_4115	četiri tisuće sto petnaest
+num_4001	četiri tisuće jedan
+num_4001	četiri tisuće jedna
+num_4001	četiri tisuće jedni
+num_4001	četiri tisuće jedno
+num_1447	jedna tisuća četristo četrdeset sedam
+num_4583	četiri tisuće petsto osamdeset tri
+num_1795	jedna tisuća sedamsto devedeset pet
+num_5080	pet tisuća osamdeset
+num_2764	dve tisuće sedamsto šezdeset četiri
+num_2036_o	dvije tisuće trideset šesta
+num_2036_o	dvije tisuće trideset šeste
+num_2036_o	dvije tisuće trideset šesti
+num_2036_o	dvije tisuće trideset šesto
+num_2036_o	dvije tisuće trideset šestog
+num_2036_o	dvije tisuće trideset šestoj
+num_2036_o	dvije tisuće trideset šestom
+num_2316	dve tisuće tristo šesnaest
+num_2630	dve tisuće šesto trideset
+num_2345	dve tisuće tristo četrdeset pet
+num_1780	jedna tisuća sedamsto osamdeset
+num_6190	šest tisuća sto devedeset
+num_4070	četiri tisuće sedamdeset
+num_4345	četiri tisuće tristo četrdeset pet
+num_9258	devet tisuća dvjesto pedeset osam
+num_1315	jedna tisuća tristo petnaest
+num_7157	sedam tisuća sto pedeset sedam
+num_1006	jedna tisuća šest
+num_1321	jedna tisuća tristo dvadeset jedan
+num_1321	jedna tisuća tristo dvadeset jedna
+num_1321	jedna tisuća tristo dvadeset jedni
+num_1321	jedna tisuća tristo dvadeset jedno
+num_2902	dve tisuće devetsto dva
+num_2902	dve tisuće devetsto dvije
+num_2902	dve tisuće devetsto dvoje
+num_1765	jedna tisuća sedamsto šezdeset pet
+num_1251	jedna tisuća dvjesto pedeset jedan
+num_1251	jedna tisuća dvjesto pedeset jedna
+num_1251	jedna tisuća dvjesto pedeset jedni
+num_1251	jedna tisuća dvjesto pedeset jedno
+num_1820	jedna tisuća osamsto dvadeset
+num_3086	tri tisuće osamdeset šest
+num_017	sedamnaest
+num_2142	dve tisuće sto četrdeset dva
+num_2142	dve tisuće sto četrdeset dvije
+num_2142	dve tisuće sto četrdeset dvoje
+num_1511	jedna tisuća petsto jedan
+num_1511	jedna tisuća petsto jedanaest
+num_1511	jedna tisuća petsto jedna
+num_1511	jedna tisuća petsto jedni
+num_1511	jedna tisuća petsto jedno
+num_3877	tri tisuće osamsto sedamdeset sedam
+num_3124	tri tisuće sto dvadeset četiri
+num_3372	tri tisuće tristo sedamdeset dva
+num_3372	tri tisuće tristo sedamdeset dvije
+num_3372	tri tisuće tristo sedamdeset dvoje
+num_2720	dve tisuće sedamsto dvadeset
+num_1776	jedna tisuća sedamsto sedamdeset šest
+num_1331	jedna tisuća tristo trideset jedan
+num_1331	jedna tisuća tristo trideset jedna
+num_1331	jedna tisuća tristo trideset jedni
+num_1331	jedna tisuća tristo trideset jedno
+num_2224	dve tisuće dvjesto dvadeset četiri
+num_3151	tri tisuće sto pedeset jedan
+num_3151	tri tisuće sto pedeset jedna
+num_3151	tri tisuće sto pedeset jedni
+num_3151	tri tisuće sto pedeset jedno
+num_1228	jedna tisuća dvjesto dvadeset osam
+num_4324	četiri tisuće tristo dvadeset četiri
+num_7334	sedam tisuća tristo trideset četiri
+num_6399	šest tisuća tristo devedeset devet
+num_1955_g_o	tisuću devetsto pedeset peta godine
+num_1955_g_o	tisuću devetsto pedeset pete godine
+num_1955_g_o	tisuću devetsto pedeset petoj godine
+num_1994	tisuću devetsto devedeset četiri
+num_2049_o	dvije tisuće četrdeset deveta
+num_2049_o	dvije tisuće četrdeset devete
+num_2049_o	dvije tisuće četrdeset deveti
+num_2049_o	dvije tisuće četrdeset deveto
+num_2049_o	dvije tisuće četrdeset devetog
+num_2049_o	dvije tisuće četrdeset devetoj
+num_2049_o	dvije tisuće četrdeset devetom
+num_025	dvadeset pet
+num_070_o	sedamdeseta
+num_070_o	sedamdesete
+num_070_o	sedamdeseti
+num_070_o	sedamdeseto
+num_070_o	sedamdesetog
+num_070_o	sedamdesetoj
+num_070_o	sedamdesetom
+num_2601	dve tisuće šesto jedan
+num_2601	dve tisuće šesto jedna
+num_2601	dve tisuće šesto jedni
+num_2601	dve tisuće šesto jedno
+num_1840	jedna tisuća osamsto četrdeset
+num_6165	šest tisuća sto šezdeset pet
+num_8238	osam tisuća dvjesto trideset osam
+num_4266	četiri tisuće dvjesto šezdeset šest
+num_1443	jedna tisuća četristo četrdeset tri
+num_4459	četiri tisuće četristo pedeset devet
+num_1208	jedna tisuća dvjesto osam
+num_2029_g_o	dvije tisuće dvadeset deveta godine
+num_2029_g_o	dvije tisuće dvadeset devete godine
+num_2029_g_o	dvije tisuće dvadeset devetoj godine
+num_3062	tri tisuće šezdeset dva
+num_3062	tri tisuće šezdeset dvije
+num_3062	tri tisuće šezdeset dvoje
+num_7475	sedam tisuća četristo sedamdeset pet
+num_1975	tisuću devetsto sedamdeset pet
+num_0238	dvjesto trideset osam
+num_0488	četristo osamdeset osam
+num_1133	jedna tisuća sto trideset tri
+num_1077	jedna tisuća sedamdeset sedam
+num_2223	dve tisuće dvjesto dvadeset tri
+num_2037_g_o	dvije tisuće trideset sedma godine
+num_2037_g_o	dvije tisuće trideset sedme godine
+num_2037_g_o	dvije tisuće trideset sedmoj godine
+num_3840	tri tisuće osamsto četrdeset
+num_1865	jedna tisuća osamsto šezdeset pet
+num_2621	dve tisuće šesto dvadeset jedan
+num_2621	dve tisuće šesto dvadeset jedna
+num_2621	dve tisuće šesto dvadeset jedni
+num_2621	dve tisuće šesto dvadeset jedno
+num_2927	dve tisuće devetsto dvadeset sedam
+num_3134	tri tisuće sto trideset četiri
+num_3442	tri tisuće četristo četrdeset dva
+num_3442	tri tisuće četristo četrdeset dvije
+num_3442	tri tisuće četristo četrdeset dvoje
+num_038	trideset osam
+num_4900	četiri tisuće devetsto
+num_1919	tisuću devetsto devetnaest
+num_6222	šest tisuća dvjesto dvadeset dva
+num_6222	šest tisuća dvjesto dvadeset dvije
+num_6222	šest tisuća dvjesto dvadeset dvoje
+num_4461	četiri tisuće četristo šezdeset jedan
+num_4461	četiri tisuće četristo šezdeset jedna
+num_4461	četiri tisuće četristo šezdeset jedni
+num_4461	četiri tisuće četristo šezdeset jedno
+num_007_o	sedma
+num_007_o	sedme
+num_007_o	sedmi
+num_007_o	sedmo
+num_007_o	sedmog
+num_007_o	sedmoj
+num_007_o	sedmom
+num_2073_o	dvije tisuće sedamdeset treća
+num_2073_o	dvije tisuće sedamdeset treće
+num_2073_o	dvije tisuće sedamdeset trećeg
+num_2073_o	dvije tisuće sedamdeset trećem
+num_2073_o	dvije tisuće sedamdeset treći
+num_2073_o	dvije tisuće sedamdeset trećoj
+num_9624	devet tisuća šesto dvadeset četiri
+num_2684	dve tisuće šesto osamdeset četiri
+num_4340	četiri tisuće tristo četrdeset
+num_984	devetsto osamdeset četiri
+num_5433	pet tisuća četristo trideset tri
+num_1707	jedna tisuća sedamsto sedam
+num_4454	četiri tisuće četristo pedeset četiri
+num_1064	jedna tisuća šezdeset četiri
+num_1433	jedna tisuća četristo trideset tri
+num_5520	pet tisuća petsto dvadeset
+num_02515	dve tisuće petsto petnaest
+num_3350	tri tisuće tristo pedeset
+num_1675	jedna tisuća šesto sedamdeset pet
+num_6161	šest tisuća sto šezdeset jedan
+num_6161	šest tisuća sto šezdeset jedna
+num_6161	šest tisuća sto šezdeset jedni
+num_6161	šest tisuća sto šezdeset jedno
+num_5198	pet tisuća sto devedeset osam
+num_4595	četiri tisuće petsto devedeset pet
+num_5141	pet tisuća sto četrdeset jedan
+num_5141	pet tisuća sto četrdeset jedna
+num_5141	pet tisuća sto četrdeset jedni
+num_5141	pet tisuća sto četrdeset jedno
+num_4871	četiri tisuće osamsto sedamdeset jedan
+num_4871	četiri tisuće osamsto sedamdeset jedna
+num_4871	četiri tisuće osamsto sedamdeset jedni
+num_4871	četiri tisuće osamsto sedamdeset jedno
+num_2044	dvije tisuće četrdeset četiri
+num_004_o	četvrta
+num_004_o	četvrte
+num_004_o	četvrti
+num_004_o	četvrto
+num_004_o	četvrtog
+num_004_o	četvrtoj
+num_004_o	četvrtom
+num_1576	jedna tisuća petsto sedamdeset šest
+num_3016	tri tisuće šesnaest
+num_1349	jedna tisuća tristo četrdeset devet
+num_2598	dve tisuće petsto devedeset osam
+num_3831	tri tisuće osamsto trideset jedan
+num_3831	tri tisuće osamsto trideset jedna
+num_3831	tri tisuće osamsto trideset jedni
+num_3831	tri tisuće osamsto trideset jedno
+num_1944_g_o	tisuću devetsto četrdeset četvrta godine
+num_1944_g_o	tisuću devetsto četrdeset četvrte godine
+num_1944_g_o	tisuću devetsto četrdeset četvrtoj godine
+num_1212	jedna tisuća dvjesto dva
+num_1212	jedna tisuća dvjesto dvanaest
+num_1212	jedna tisuća dvjesto dvije
+num_1212	jedna tisuća dvjesto dvoje
+num_2603	dve tisuće šesto tri
+num_9997	devet tisuća devetsto devedeset sedam
+num_2173	dve tisuće sto sedamdeset tri
+num_1926_o	tisuću devetsto dvadeset šesta
+num_1926_o	tisuću devetsto dvadeset šeste
+num_1926_o	tisuću devetsto dvadeset šesti
+num_1926_o	tisuću devetsto dvadeset šesto
+num_1926_o	tisuću devetsto dvadeset šestog
+num_1926_o	tisuću devetsto dvadeset šestoj
+num_1926_o	tisuću devetsto dvadeset šestom
+num_1943_g_o	tisuću devetsto četrdeset treća godine
+num_1943_g_o	tisuću devetsto četrdeset treće godine
+num_1943_g_o	tisuću devetsto četrdeset trećoj godine
+num_1958_g_o	tisuću devetsto pedeset osma godine
+num_1958_g_o	tisuću devetsto pedeset osme godine
+num_1958_g_o	tisuću devetsto pedeset osmoj godine
+num_1904_o	tisuću devetsto četvrta
+num_1904_o	tisuću devetsto četvrte
+num_1904_o	tisuću devetsto četvrti
+num_1904_o	tisuću devetsto četvrto
+num_1904_o	tisuću devetsto četvrtog
+num_1904_o	tisuću devetsto četvrtoj
+num_1904_o	tisuću devetsto četvrtom
+num_072	sedamdeset dva
+num_072	sedamdeset dvije
+num_072	sedamdeset dvoje
+num_2189	dve tisuće sto osamdeset devet
+num_9808	devet tisuća osamsto osam
+num_9400	devet tisuća četristo
+num_3226	tri tisuće dvjesto dvadeset šest
+num_2317	dve tisuće tristo sedamnaest
+num_2670	dve tisuće šesto sedamdeset

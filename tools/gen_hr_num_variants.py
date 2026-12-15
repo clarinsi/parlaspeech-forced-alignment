@@ -132,22 +132,136 @@ def ordinal_forms_1_99(n: int) -> list:
 LAST_ONE = ["jedan", "jedna", "jedno", "jedni"]
 LAST_TWO = ["dva", "dvije", "dvoje"]
 
+# Standalone digit names, for digit-sequence readings (e.g. "1153" -> jedan jedan pet tri).
+# All gender forms for 1 and 2 kept — any could occur depending on what follows.
+DIGIT_WORDS = {
+    "0": ["nula"],
+    "1": LAST_ONE,
+    "2": LAST_TWO,
+    "3": ["tri"],
+    "4": ["četiri"],
+    "5": ["pet"],
+    "6": ["šest"],
+    "7": ["sedam"],
+    "8": ["osam"],
+    "9": ["devet"],
+}
+
 
 def cardinal_forms(n: int) -> list:
-    """Nominative cardinal variants for 0 <= n <= 9999."""
+    """Nominative cardinal variants for 0 <= n <= 9999.
+
+    Emits both HR (tisuća/dvjesto/tristo) and SR (hiljada/dvesta/trista) bases —
+    both forms are heard in both HR and RS parliaments; dict beam is cheap.
+    """
     if n < 0 or n > 9999:
         return []
-    base = _hr_num(n)
-    out = {base}
-    last = n % 10
-    if last == 1 and n not in (11,):
-        head = " ".join(base.split()[:-1])
-        for g in LAST_ONE:
-            out.add((head + " " + g).strip())
-    elif last == 2 and n not in (12,):
-        head = " ".join(base.split()[:-1])
-        for g in LAST_TWO:
-            out.add((head + " " + g).strip())
+    bases = {_hr_num(n), num2words(n, lang="sr")}
+    out = set()
+    for base in bases:
+        out.add(base)
+        last = n % 10
+        if last == 1 and n not in (11,):
+            head = " ".join(base.split()[:-1])
+            for g in LAST_ONE:
+                out.add((head + " " + g).strip())
+        elif last == 2 and n not in (12,):
+            head = " ".join(base.split()[:-1])
+            for g in LAST_TWO:
+                out.add((head + " " + g).strip())
+    return sorted(out)
+
+
+def digit_sequence_forms(digits: str) -> list:
+    """Spell each digit individually. Gender variants permuted for any 1 or 2
+    position — speakers freely mix (`jedan jedna pet tri` / `jedan jedan pet tri`).
+    Keeps output bounded: for ≥4 gender-flexible positions we'd blow up, so cap
+    the permuted positions at the last two digits (where the grammatical choice
+    actually tends to vary); earlier 1/2 digits default to masculine `jedan`/`dva`.
+    """
+    if len(digits) < 2 or not digits.isdigit():
+        return []
+    # Fix non-terminal 1/2 to their default; permute only the last two positions.
+    head = []
+    for d in digits[:-2]:
+        head.append(DIGIT_WORDS[d][0])
+    tail_choices = [DIGIT_WORDS[d] for d in digits[-2:]]
+    out = set()
+    for a in tail_choices[0]:
+        for b in tail_choices[1]:
+            out.add(" ".join(head + [a, b]))
+    return sorted(out)
+
+
+def _pair_cardinal(d1: str, d2: str) -> list:
+    """Cardinal reading for a two-digit group. Allows '0X' as 'nula X' (digit-seq)
+    plus the natural cardinal for the full value (e.g. '05' -> 'nula pet', 'pet')."""
+    n = int(d1 + d2)
+    out = set()
+    # Natural cardinal (drops leading zero): 05 -> "pet", 11 -> "jedanaest", 50 -> "pedeset"
+    if n > 0:
+        for f in cardinal_forms(n):
+            out.add(f)
+    else:
+        out.add("nula")
+    # Digit-sequence reading of the pair, with gender permutations where applicable.
+    for a in DIGIT_WORDS[d1]:
+        for b in DIGIT_WORDS[d2]:
+            out.add(f"{a} {b}")
+    return sorted(out)
+
+
+def digit_pair_forms(digits: str) -> list:
+    """Pair-grouped readings for 3-4 digit numbers.
+
+    For 3 digits (ABC): (A, BC) and (AB, C) — spell each group as a small number.
+    For 4 digits (ABCD): (AB, CD) is by far the dominant reading (year-like);
+    also emit (A, BCD), (ABC, D), (A, B, CD), (A, BC, D) — generate all plausible
+    groupings per the design doc, no cost-based filtering.
+    """
+    if not digits.isdigit() or len(digits) not in (3, 4):
+        return []
+
+    def _spell_1(d):
+        # Single digit 1-9 spelled as its cardinal (not "nula X"); 0 just "nula".
+        return DIGIT_WORDS[d]
+
+    def _spell_n(group):
+        # 2-digit group -> _pair_cardinal; 3-digit -> cardinal_forms.
+        if len(group) == 1:
+            return _spell_1(group)
+        if len(group) == 2:
+            return _pair_cardinal(group[0], group[1])
+        return cardinal_forms(int(group)) or []
+
+    def _combine(groups):
+        """groups: list[list[str]]. Return every space-joined combination."""
+        acc = [""]
+        for g in groups:
+            acc = [(a + " " + b).strip() for a in acc for b in g]
+        return acc
+
+    out = set()
+    if len(digits) == 3:
+        a, bc = digits[0], digits[1:3]
+        ab, c = digits[0:2], digits[2]
+        for form in _combine([_spell_1(a), _spell_n(bc)]):
+            out.add(form)
+        for form in _combine([_spell_n(ab), _spell_1(c)]):
+            out.add(form)
+    else:  # 4 digits
+        a, b, c, d = digits[0], digits[1], digits[2], digits[3]
+        ab, bc, cd = digits[0:2], digits[1:3], digits[2:4]
+        bcd, abc = digits[1:4], digits[0:3]
+        for groups in (
+            [_spell_n(ab), _spell_n(cd)],
+            [_spell_1(a), _spell_n(bcd)],
+            [_spell_n(abc), _spell_1(d)],
+            [_spell_1(a), _spell_1(b), _spell_n(cd)],
+            [_spell_1(a), _spell_n(bc), _spell_1(d)],
+        ):
+            for form in _combine(groups):
+                out.add(form)
     return sorted(out)
 
 
@@ -225,19 +339,34 @@ def variants_for(key: str):
     if info is None:
         return None
     n = info["n"]
+    digits = str(n)
+    out = set()
+
     if 1900 <= n <= 2099:
         if info["is_godina"] and info["is_ordinal"]:
-            return year_godina_forms(n) or None
-        if info["is_ordinal"]:
-            return year_ordinal_forms(n) or None
-        if not info["is_godina"]:
-            return year_cardinal_forms(n) or None
+            out.update(year_godina_forms(n))
+        elif info["is_ordinal"]:
+            out.update(year_ordinal_forms(n))
+        elif not info["is_godina"]:
+            # Full cardinal + digit-pair (dominant year reading) + any grouping.
+            out.update(year_cardinal_forms(n))
+            out.update(digit_pair_forms(digits))
+            out.update(digit_sequence_forms(digits))
+    elif info["is_godina"]:
         return None
-    if info["is_godina"]:
-        return None
-    if info["is_ordinal"]:
-        return ordinal_forms_1_99(n) or None
-    return cardinal_forms(n) or None
+    elif info["is_ordinal"]:
+        out.update(ordinal_forms_1_99(n))
+    else:
+        # Bare cardinals: existing full form + digit-sequence for any 2+ digit
+        # number + digit-pair groupings for 3-4 digit numbers.
+        out.update(cardinal_forms(n))
+        if len(digits) >= 2:
+            out.update(digit_sequence_forms(digits))
+        if len(digits) in (3, 4):
+            out.update(digit_pair_forms(digits))
+
+    out.discard("")
+    return sorted(out) if out else None
 
 
 # ─────────────────────── IO + safety ───────────────────────
@@ -275,11 +404,15 @@ def main():
     ap.add_argument("--existing-variants", default=None,
                     help="optional existing variants/<lang>.tsv (read-only)")
     ap.add_argument("--out-gen", required=True,
-                    help="output: generated numeral lines only")
+                    help="output: generated numeral lines only (scratch path)")
     ap.add_argument("--out-merged", required=True,
                     help="output: existing + generated (ready for prepare.py --variants)")
     ap.add_argument("--out-unmatched", required=True,
                     help="output: num keys we couldn't handle (for LLM batch later)")
+    ap.add_argument("--out-variants-in", default=None,
+                    help="also write to tools/variants_in/<lang>/10_rule.tsv shape "
+                         "(public tracked, feeds merge_variants.py). "
+                         "If unset, this file is not written.")
     ap.add_argument("--dry-run", action="store_true",
                     help="print summary; do not write any files")
     ap.add_argument("--force", action="store_true",
@@ -290,6 +423,8 @@ def main():
         refuse_overwrite(a.out_gen, a.force)
         refuse_overwrite(a.out_merged, a.force)
         refuse_overwrite(a.out_unmatched, a.force)
+        if a.out_variants_in:
+            refuse_overwrite(a.out_variants_in, a.force)
 
     rows = list(csv.DictReader(open(a.needs, encoding="utf-8"), delimiter="\t"))
     num_rows = [r for r in rows if r["key"].startswith("num_")]
@@ -341,7 +476,19 @@ def main():
         f.write("key\tcount\texample\n")
         for k, c, ex in unmatched:
             f.write(f"{k}\t{c}\t{ex}\n")
-    print(f"wrote: {a.out_gen}, {a.out_merged}, {a.out_unmatched}")
+    msg = f"wrote: {a.out_gen}, {a.out_merged}, {a.out_unmatched}"
+    if a.out_variants_in:
+        # Sort deterministically so this file is reproducible across runs.
+        os.makedirs(os.path.dirname(os.path.abspath(a.out_variants_in)),
+                    exist_ok=True)
+        with open(a.out_variants_in, "w", encoding="utf-8", newline="\n") as f:
+            f.write("# Generated by tools/gen_hr_num_variants.py — rule-based "
+                    "numeric variants.\n# Priority 10 (lowest). Fed to "
+                    "tools/merge_variants.py.\n")
+            for k, s in sorted(set(gen)):
+                f.write(f"{k}\t{s}\n")
+        msg += f", {a.out_variants_in}"
+    print(msg)
 
 
 if __name__ == "__main__":
