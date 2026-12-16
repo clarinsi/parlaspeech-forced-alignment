@@ -1,0 +1,5 @@
+{"key": "acr_uskok", "add": ["uskok", "uskoka", "uskoku", "uskokom", "uskoci", "uskočio"], "suppress": ["u es ka o ka"]}
+{"key": "acr_hiv",   "add": ["hiv"], "suppress": ["ha i ve"]}
+{"key": "acr_kz",    "add": ["kazneni", "kaznena", "kazneno", "kazneni zakon"], "suppress": ["ka ze"]}
+{"key": "abr_cl",    "add": ["član", "članak", "članka", "članku", "članom"]}
+{"key": "abr_g",     "add": ["godine", "godina", "godini", "gospodine", "gospodin", "gospodina"]}
