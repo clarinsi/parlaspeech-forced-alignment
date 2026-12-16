@@ -5,7 +5,10 @@ Writes `<work>/meta/metrics.jsonl` (one JSON line per utterance) and, when
 `--tg-metrics` is non-empty, post-processes each aligned TextGrid under
 `<work>/<aligned>/<shard>/` to add one interval tier per requested metric,
 sharing interval boundaries with the existing `words` tier. Tier names are
-prefixed with `_` so Praat sorts them under the content tiers.
+CamelCase (`LogLikelihood`, `DurationDeviation`) — Praat renders anything
+after an underscore as subscript in tier labels, so we avoid `_`. Metric
+tiers are appended at the end of the file, keeping them below the content
+tiers in Praat regardless of name.
 
 The original TG is archived once as `<tg>.orig`; on later runs that archive
 is trusted as the source so metric tiers don't stack.
@@ -40,6 +43,15 @@ UTT_METRICS = (
 )
 WORD_METRICS = ("log_likelihood", "duration_deviation", "n_phones")
 SIL = {"", "sil", "sp", "<eps>", "silence", "spn"}
+
+
+def tier_name(metric: str) -> str:
+    """Praat-friendly tier name for a WORD_METRICS entry.
+
+    Praat subscripts anything after `_` in tier labels, so we turn
+    `log_likelihood` into `LogLikelihood` etc. Keep the metric keys in
+    snake_case everywhere else (JSONL fields, CLI args)."""
+    return "".join(w.capitalize() for w in metric.split("_"))
 
 
 def parse_args():
@@ -306,9 +318,12 @@ def rewrite_tg_with_metrics(tg_path, word_metrics, metric_names):
         return f"word-count mismatch: tg={len(non_sil)} db={len(word_metrics)}"
 
     # Preserve existing tier order (keep original content tiers as-is), then append metric tiers.
+    # Drop any pre-existing metric tiers (legacy `_`-prefixed or current CamelCase)
+    # so re-runs against a TG without a `.orig` sidecar don't stack tiers.
+    drop = {tier_name(m) for m in metric_names}
     all_tiers = []
     for name, ivs in tiers.items():
-        if name.startswith("_"):
+        if name.startswith("_") or name in drop:
             continue
         all_tiers.append((name, ivs))
     xmax = 0.0
@@ -320,7 +335,7 @@ def rewrite_tg_with_metrics(tg_path, word_metrics, metric_names):
     for metric in metric_names:
         vals = [wm.get(metric) for wm in word_metrics]
         tier = tg_tier_from_words(words_tier, vals)
-        all_tiers.append((f"_{metric}", tier))
+        all_tiers.append((tier_name(metric), tier))
 
     if not orig.exists():
         os.replace(tg_path, orig)

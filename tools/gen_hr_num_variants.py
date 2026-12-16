@@ -110,6 +110,23 @@ def _stem_forms(stem: str, soft: bool) -> set:
     return {stem + e for e in (ENDINGS_SOFT if soft else ENDINGS_HARD)}
 
 
+def _with_i_conjunction(forms):
+    """Return a set of i-conjunction variants of each form with ≥2 words.
+
+    Standard HR/RS/SI reads compound numerals with an optional `i` before the
+    final element: `pedeset dva` / `pedeset i dva`, `dvadeset prvi` /
+    `dvadeset i prvi`, `tisuću devetsto devedeset druga` /
+    `tisuću devetsto devedeset i druga`. We never stack a second `i`.
+    Single-word forms (`sto`, `jedanaest`) return nothing.
+    """
+    out = set()
+    for f in forms:
+        parts = f.split()
+        if len(parts) >= 2 and parts[-2] != "i":
+            out.add(" ".join(parts[:-1] + ["i", parts[-1]]))
+    return out
+
+
 def ordinal_forms_1_99(n: int) -> list:
     """MVP ordinal forms for n in 1..99. Returns a sorted list of strings."""
     if n <= 0 or n > 99:
@@ -123,8 +140,8 @@ def ordinal_forms_1_99(n: int) -> list:
         return []
     tens_cardinal = _hr_num(tens)
     ones_stem, ones_soft = ORDINAL_STEMS[ones]
-    return sorted({f"{tens_cardinal} {w}"
-                   for w in _stem_forms(ones_stem, ones_soft)})
+    base = {f"{tens_cardinal} {w}" for w in _stem_forms(ones_stem, ones_soft)}
+    return sorted(base | _with_i_conjunction(base))
 
 
 # ─────────────────────── HR cardinal data ───────────────────────
@@ -169,6 +186,7 @@ def cardinal_forms(n: int) -> list:
             head = " ".join(base.split()[:-1])
             for g in LAST_TWO:
                 out.add((head + " " + g).strip())
+    out |= _with_i_conjunction(out)
     return sorted(out)
 
 
@@ -281,7 +299,11 @@ def year_cardinal_forms(year: int) -> list:
         return []
     if rest == 0:
         return [head]
-    return [f"{head} {c}" for c in cardinal_forms(rest)]
+    # cardinal_forms() already includes i-conjunction forms for 2+-word rests;
+    # for 1-word rests (e.g. 2005 -> "pet"), prepending head gives "dvije tisuće
+    # pet", so apply i-conjunction once more at the year level.
+    joined = {f"{head} {c}" for c in cardinal_forms(rest)}
+    return sorted(joined | _with_i_conjunction(joined))
 
 
 def year_ordinal_forms(year: int) -> list:
@@ -292,7 +314,8 @@ def year_ordinal_forms(year: int) -> list:
     if rest == 0:
         # 1900/2000 ordinals are special and rarely spoken; skip for MVP.
         return []
-    return [f"{head} {o}" for o in ordinal_forms_1_99(rest)]
+    joined = {f"{head} {o}" for o in ordinal_forms_1_99(rest)}
+    return sorted(joined | _with_i_conjunction(joined))
 
 
 # Feminine-genitive-like endings most used with "godine":
