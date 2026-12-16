@@ -97,9 +97,18 @@ def load_metrics_jsonl(path):
 
 
 def load_analysis_csv(aligned_dir):
-    """key -> csv row dict (as str), plus guessed ll column name."""
+    """key -> csv row dict (as str), plus guessed ll column name.
+
+    Handles both <aligned>/alignment_analysis.csv (single-shot layout) and
+    <aligned>/<shard>/alignment_analysis.csv (legacy per-shard).
+    """
     metrics = {}
-    for csv_path in sorted(Path(aligned_dir).glob("*/alignment_analysis.csv")):
+    paths = []
+    top = Path(aligned_dir) / "alignment_analysis.csv"
+    if top.is_file():
+        paths.append(top)
+    paths.extend(sorted(Path(aligned_dir).glob("*/alignment_analysis.csv")))
+    for csv_path in paths:
         with csv_path.open() as f:
             reader = csv.DictReader(f)
             for row in reader:
@@ -132,14 +141,23 @@ def to_float(v):
         return None
 
 
-def tg_path(aligned_dir, shard, speaker, key):
-    p = Path(aligned_dir) / shard / speaker / f"{key}.TextGrid"
-    return p if p.exists() else None
+def build_file_index(root, suffix):
+    """key (basename w/o suffix) -> absolute Path. Walks root recursively."""
+    out = {}
+    root = Path(root)
+    if not root.is_dir():
+        return out
+    for p in root.rglob(f"*{suffix}"):
+        out[p.stem] = p
+    return out
 
 
-def wav_path(corpus_dir, shard, speaker, key):
-    p = Path(corpus_dir) / shard / speaker / f"{key}.wav"
-    return p if p.exists() else None
+def tg_path(index, shard, speaker, key):
+    return index.get(key)
+
+
+def wav_path(index, shard, speaker, key):
+    return index.get(key)
 
 
 def parse_quotas(spec, default, buckets):
@@ -194,11 +212,12 @@ def main():
             }
         print(f"      from CSV: {len(utt_metrics):,} rows; ll col={ll_col!r}", file=sys.stderr)
 
-    print(f"[3/5] filter to aligned keys", file=sys.stderr)
-    aligned = {}
-    for key, info in tokens.items():
-        if tg_path(aligned_dir, info["shard"], info["speaker"], key):
-            aligned[key] = info
+    print(f"[3/5] index TGs and wavs", file=sys.stderr)
+    tg_index = build_file_index(aligned_dir, ".TextGrid")
+    wav_index = build_file_index(corpus_dir, ".wav")
+    print(f"      tgs={len(tg_index):,} wavs={len(wav_index):,}", file=sys.stderr)
+
+    aligned = {k: info for k, info in tokens.items() if k in tg_index}
     print(f"      {len(aligned):,} aligned", file=sys.stderr)
 
     print(f"[4/5] build pools", file=sys.stderr)
@@ -253,8 +272,8 @@ def main():
     if a.dedup == "on":
         for key in pick_order:
             info = aligned[key]
-            tg = tg_path(aligned_dir, info["shard"], info["speaker"], key)
-            wav = wav_path(corpus_dir, info["shard"], info["speaker"], key)
+            tg = tg_path(tg_index, info["shard"], info["speaker"], key)
+            wav = wav_path(wav_index, info["shard"], info["speaker"], key)
             if not (tg and wav):
                 skipped += 1
                 continue
