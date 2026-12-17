@@ -1,23 +1,43 @@
 #!/usr/bin/env bash
-# Apply the SQLite WAL + busy_timeout patch to a local MFA install.
-# Idempotent: re-running after a successful apply is a no-op.
+# Apply all local MFA patches to one Python env's installed MFA package.
+# Idempotent: each patch is applied only if its sentinel is absent.
+#
+# Patches applied (in order):
+#   1. IJS-MFA-WAL-PATCH         (<env>/.../montreal_forced_aligner/db.py)
+#      Enables WAL + synchronous=NORMAL + busy_timeout=120000 on every
+#      SQLite connect. Fixes "database is locked" crashes in
+#      analyze_alignments / collect_phone_and_word_alignments at -j > ~16.
+#
+#   2. IJS-MFA-HAS-WORDS-GUARD   (<env>/.../montreal_forced_aligner/alignment/base.py)
+#      Guards the word_interval INSERT and DROP with `if has_words:`,
+#      mirroring the guard that upstream already uses on the preceding
+#      `.import` subprocess. Fixes "no such table: word_interval_temp"
+#      crashes at the end of SAT training when kalpy's extract_ctm
+#      silently returns zero CTM intervals from valid SAT first-pass ark
+#      files (observed Dec 2026 on kt-gpu2). Upstream kalpy empty-extract
+#      bug is not addressed here — the guard only prevents the downstream
+#      SQLite crash so the already-trained final.mdl gets packaged.
+#
+# Must be re-applied per Python env (one for local dev, one for the
+# cluster, one for any CI). Re-apply after `mamba update` or env rebuild
+# — site-packages gets clobbered silently.
 #
 # Usage:
 #   bash apply_mfa_wal_patch.sh                     # autodetect env on $PATH
 #   bash apply_mfa_wal_patch.sh /path/to/env/bin/python
 #   MFA_PY=/path/to/python bash apply_mfa_wal_patch.sh
 #
-# Revert:
+# Revert both patches (restores from backups; falls back to in-place strip
+# for the WAL patch if backup is missing):
 #   bash apply_mfa_wal_patch.sh --revert
 #
+# See ivan_dev/MFA_WAL_PATCH.md for background on both patches.
 set -euo pipefail
-
-SENTINEL_OPEN="# <IJS-MFA-WAL-PATCH>"
-SENTINEL_CLOSE="# </IJS-MFA-WAL-PATCH>"
 
 # --- resolve python interpreter for the MFA env ---
 PY="${1:-${MFA_PY:-}}"
-if [[ "${PY:-}" == "--revert" ]]; then MODE=revert; PY=""; else MODE=apply; fi
+MODE=apply
+if [[ "${PY:-}" == "--revert" ]]; then MODE=revert; PY=""; fi
 [[ "${2:-}" == "--revert" ]] && MODE=revert
 if [[ -z "${PY:-}" ]]; then
     if command -v mfa >/dev/null 2>&1; then
@@ -29,40 +49,55 @@ if [[ -z "${PY:-}" ]]; then
 fi
 [[ -x "$PY" ]] || { echo "ERROR: no usable python at '$PY'"; exit 1; }
 
-# --- find montreal_forced_aligner/db.py in that env ---
+# --- find the two module files in that env ---
 DB_PY="$("$PY" -c 'import montreal_forced_aligner.db as m; print(m.__file__)')"
-[[ -f "$DB_PY" ]] || { echo "ERROR: db.py not found at '$DB_PY'"; exit 1; }
-BAK="${DB_PY}.ijs_bak"
+BASE_PY="$("$PY" -c 'import montreal_forced_aligner.alignment.base as m; print(m.__file__)')"
+[[ -f "$DB_PY"   ]] || { echo "ERROR: db.py not found at '$DB_PY'";   exit 1; }
+[[ -f "$BASE_PY" ]] || { echo "ERROR: base.py not found at '$BASE_PY'"; exit 1; }
+DB_BAK="${DB_PY}.ijs_bak"
+BASE_BAK="${BASE_PY}.ijs_bak_has_words"
 
-echo "env python : $PY"
-echo "patch file : $DB_PY"
-echo "backup file: $BAK"
+echo "env python     : $PY"
+echo "db.py          : $DB_PY"
+echo "base.py        : $BASE_PY"
+echo
 
+# ─────────────────────────── revert mode ────────────────────────────
 if [[ "$MODE" == "revert" ]]; then
-    if [[ -f "$BAK" ]]; then
-        cp -p "$BAK" "$DB_PY"
-        echo "reverted from backup."
+    if [[ -f "$DB_BAK" ]]; then
+        cp -p "$DB_BAK" "$DB_PY"
+        echo "db.py:   reverted from $DB_BAK"
+    elif grep -q "IJS-MFA-WAL-PATCH" "$DB_PY"; then
+        sed -i '/# <IJS-MFA-WAL-PATCH>/,/# <\/IJS-MFA-WAL-PATCH>/d' "$DB_PY"
+        echo "db.py:   no backup; stripped sentinel block in-place"
     else
-        # no backup -> strip the sentinel block in-place
-        sed -i "/${SENTINEL_OPEN}/,/${SENTINEL_CLOSE}/d" "$DB_PY"
-        echo "no backup found; stripped sentinel block in-place."
+        echo "db.py:   nothing to revert"
+    fi
+    if [[ -f "$BASE_BAK" ]]; then
+        cp -p "$BASE_BAK" "$BASE_PY"
+        echo "base.py: reverted from $BASE_BAK"
+    elif grep -q "IJS-MFA-HAS-WORDS-GUARD" "$BASE_PY"; then
+        echo "base.py: WARN no backup and sentinel present — revert by hand (patch is a block-replace, not an insert)"
+    else
+        echo "base.py: nothing to revert"
     fi
     exit 0
 fi
 
-# --- apply ---
-if grep -qF "$SENTINEL_OPEN" "$DB_PY"; then
-    echo "already patched (sentinel present) -- nothing to do."
-    exit 0
-fi
+# ─────────────────── apply WAL patch (db.py) ───────────────────
+WAL_SENTINEL_OPEN="# <IJS-MFA-WAL-PATCH>"
 
-[[ -f "$BAK" ]] || cp -p "$DB_PY" "$BAK"
-
-# Insert the block right after the `logger = logging.getLogger("mfa")` line.
-ANCHOR='logger = logging.getLogger("mfa")'
-grep -qF "$ANCHOR" "$DB_PY" || { echo "ERROR: anchor line not found in $DB_PY"; exit 1; }
-
-PATCH_BLOCK=$(cat <<'PY'
+if grep -qF "$WAL_SENTINEL_OPEN" "$DB_PY"; then
+    echo "WAL patch:       already present (skipping)"
+else
+    echo "WAL patch:       applying..."
+    [[ -f "$DB_BAK" ]] || cp -p "$DB_PY" "$DB_BAK"
+    WAL_ANCHOR='logger = logging.getLogger("mfa")'
+    grep -qF "$WAL_ANCHOR" "$DB_PY" || {
+        echo "ERROR: WAL anchor '$WAL_ANCHOR' not found in $DB_PY — upstream drifted; patch by hand"
+        exit 1
+    }
+    WAL_PATCH=$(cat <<'PY'
 
 # <IJS-MFA-WAL-PATCH> -- local tweak, not upstream. See ivan_dev/MFA_WAL_PATCH.md.
 # Fixes "database is locked" crashes in analyze_alignments at high -j.
@@ -80,28 +115,102 @@ def _ijs_sqlite_pragmas(dbapi_conn, _):
 # </IJS-MFA-WAL-PATCH>
 PY
 )
+    TMP="$(mktemp)"
+    awk -v anchor="$WAL_ANCHOR" -v block="$WAL_PATCH" '
+        { print }
+        !done && index($0, anchor) { print block; done = 1 }
+        END { if (!done) { print "ERROR: WAL anchor not matched inside awk" > "/dev/stderr"; exit 1 } }
+    ' "$DB_PY" > "$TMP"
+    mv "$TMP" "$DB_PY"
+    echo "WAL patch:       applied"
+fi
 
-# atomically rewrite db.py with the block inserted after the anchor
-TMP="$(mktemp)"
-awk -v anchor="$ANCHOR" -v block="$PATCH_BLOCK" '
-    { print }
-    !done && index($0, anchor) { print block; done = 1 }
-    END { if (!done) { print "ERROR: anchor not matched inside awk" > "/dev/stderr"; exit 1 } }
-' "$DB_PY" > "$TMP"
-mv "$TMP" "$DB_PY"
+# ─────────────────── apply has_words guard (base.py) ───────────────────
+HAS_WORDS_SENTINEL="# <IJS-MFA-HAS-WORDS-GUARD>"
 
-# --- verify ---
+if grep -qF "$HAS_WORDS_SENTINEL" "$BASE_PY"; then
+    echo "has_words guard: already present (skipping)"
+else
+    echo "has_words guard: applying..."
+    [[ -f "$BASE_BAK" ]] || cp -p "$BASE_PY" "$BASE_BAK"
+    "$PY" - "$BASE_PY" <<'PY'
+import sys
+p = sys.argv[1]
+src = open(p).read()
+old = '''            if not config.USE_POSTGRES:
+                bulk_insert_begin = time.time()
+                session.execute(
+                    sqlalchemy.text("INSERT INTO word_interval SELECT * from word_interval_temp")
+                )
+                session.execute(
+                    sqlalchemy.text("INSERT INTO phone_interval SELECT * from phone_interval_temp")
+                )
+                session.commit()
+                logger.debug(f"Bulk insert took {time.time() - bulk_insert_begin:.3f} seconds")
+                drop_begin = time.time()
+                session.execute(sqlalchemy.text("DROP TABLE word_interval_temp"))
+                session.execute(sqlalchemy.text("DROP TABLE phone_interval_temp"))
+                session.commit()
+                logger.debug(f"Dropping temp tables took {time.time() - drop_begin:.3f} seconds")'''
+new = '''            if not config.USE_POSTGRES:
+                # <IJS-MFA-HAS-WORDS-GUARD> -- local tweak, not upstream. See ivan_dev/MFA_WAL_PATCH.md.
+                # Upstream guards the preceding `.import word_interval_temp` subprocess with
+                # `if has_words:` but leaves the INSERT/DROP below unguarded, so an empty-CTM
+                # extraction (kalpy returning zero intervals from valid SAT first-pass ark files,
+                # observed Dec 2026) crashes with "no such table: word_interval_temp". Mirror
+                # the guard here so an empty extraction yields an empty DB bookkeeping row set
+                # instead of a crash — the trained acoustic model (final.mdl) is already on
+                # disk and gets packaged into the output zip either way.
+                bulk_insert_begin = time.time()
+                if has_words:
+                    session.execute(
+                        sqlalchemy.text("INSERT INTO word_interval SELECT * from word_interval_temp")
+                    )
+                session.execute(
+                    sqlalchemy.text("INSERT INTO phone_interval SELECT * from phone_interval_temp")
+                )
+                session.commit()
+                logger.debug(f"Bulk insert took {time.time() - bulk_insert_begin:.3f} seconds")
+                drop_begin = time.time()
+                if has_words:
+                    session.execute(sqlalchemy.text("DROP TABLE word_interval_temp"))
+                session.execute(sqlalchemy.text("DROP TABLE phone_interval_temp"))
+                session.commit()
+                logger.debug(f"Dropping temp tables took {time.time() - drop_begin:.3f} seconds")
+                # </IJS-MFA-HAS-WORDS-GUARD>'''
+if old not in src:
+    sys.exit("ERROR: has_words anchor block not found in base.py — upstream drifted; patch by hand")
+open(p, "w").write(src.replace(old, new, 1))
+PY
+    echo "has_words guard: applied"
+fi
+
+# ─────────────────────────── verify ─────────────────────────────
+echo
 "$PY" - <<'PY'
-import montreal_forced_aligner.db  # triggers listener registration
-import sqlalchemy as sa, tempfile, os, sys
+import montreal_forced_aligner.db  # triggers WAL event-listener registration
+import montreal_forced_aligner.alignment.base as _base
+import sqlalchemy as sa, tempfile, os
+
+# WAL verify
 tmp = tempfile.NamedTemporaryFile(suffix=".db", delete=False).name
 with sa.create_engine(f"sqlite:///{tmp}").connect() as c:
     jm = c.exec_driver_sql("PRAGMA journal_mode").scalar()
     bt = c.exec_driver_sql("PRAGMA busy_timeout").scalar()
 os.unlink(tmp)
-print(f"journal_mode={jm}  busy_timeout={bt}")
-assert jm == "wal" and bt == 120000, "verify FAILED -- patch did not take effect"
+print(f"WAL:         journal_mode={jm}  busy_timeout={bt}")
+assert jm == "wal" and bt == 120000, "WAL verify FAILED -- patch did not take effect"
+
+# has_words verify
+src = open(_base.__file__).read()
+assert "IJS-MFA-HAS-WORDS-GUARD" in src, "has_words sentinel missing from base.py"
+assert (
+    'if has_words:\n                    session.execute(\n'
+    '                        sqlalchemy.text("INSERT INTO word_interval'
+) in src, "has_words INSERT guard structure not found — check patch body"
+print("has_words:   sentinel present, INSERT guarded by `if has_words:`")
+
 print("verify OK")
 PY
-
-echo "patch applied."
+echo
+echo "all patches present and verified."
