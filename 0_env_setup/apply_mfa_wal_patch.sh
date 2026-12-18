@@ -14,9 +14,24 @@
 #      `.import` subprocess. Fixes "no such table: word_interval_temp"
 #      crashes at the end of SAT training when kalpy's extract_ctm
 #      silently returns zero CTM intervals from valid SAT first-pass ark
-#      files (observed Dec 2026 on kt-gpu2). Upstream kalpy empty-extract
-#      bug is not addressed here — the guard only prevents the downstream
-#      SQLite crash so the already-trained final.mdl gets packaged.
+#      files (observed Dec 2026 on kt-gpu2). With patch #3 below also
+#      applied, the empty-extraction scenario should not arise, but the
+#      guard is defensive — keep it.
+#
+#   3. IJS-MFA-SAT-META-PATCH    (<env>/.../montreal_forced_aligner/acoustic_modeling/sat.py)
+#      Mirrors the trainer-side `self.uses_speaker_adaptation = True` in
+#      SatTrainer.finalize_training onto the worker so the exported SAT
+#      meta.json gets `features.uses_speaker_adaptation: true`. Upstream
+#      forgets to set the worker flag; the meta is read from the worker in
+#      base.py:572-583 at export time, so an unmirrored assignment produces
+#      a meta that falsely claims the SAT model doesn't use speaker
+#      adaptation. Downstream, both `acoustic_modeling/trainer.py:779` and
+#      `alignment/base.py:_align` gate the second fMLLR align pass on that
+#      meta flag — so the whole sat_ali and sat_2 flow silently runs without
+#      speaker adaptation, producing empty CTMs and crashing sat_2's
+#      `automatically_obtain_questions` with `All stats are NULL`.
+#      Novel bug (not covered by MFA PR #977 / issue #978). See the
+#      "Root cause chain" section of ivan_dev/MFA_WAL_PATCH.md.
 #
 # Must be re-applied per Python env (one for local dev, one for the
 # cluster, one for any CI). Re-apply after `mamba update` or env rebuild
@@ -49,17 +64,21 @@ if [[ -z "${PY:-}" ]]; then
 fi
 [[ -x "$PY" ]] || { echo "ERROR: no usable python at '$PY'"; exit 1; }
 
-# --- find the two module files in that env ---
+# --- find the three module files in that env ---
 DB_PY="$("$PY" -c 'import montreal_forced_aligner.db as m; print(m.__file__)')"
 BASE_PY="$("$PY" -c 'import montreal_forced_aligner.alignment.base as m; print(m.__file__)')"
-[[ -f "$DB_PY"   ]] || { echo "ERROR: db.py not found at '$DB_PY'";   exit 1; }
+SAT_PY="$("$PY" -c 'import montreal_forced_aligner.acoustic_modeling.sat as m; print(m.__file__)')"
+[[ -f "$DB_PY"   ]] || { echo "ERROR: db.py not found at '$DB_PY'";     exit 1; }
 [[ -f "$BASE_PY" ]] || { echo "ERROR: base.py not found at '$BASE_PY'"; exit 1; }
+[[ -f "$SAT_PY"  ]] || { echo "ERROR: sat.py not found at '$SAT_PY'";   exit 1; }
 DB_BAK="${DB_PY}.ijs_bak"
 BASE_BAK="${BASE_PY}.ijs_bak_has_words"
+SAT_BAK="${SAT_PY}.ijs_bak_sat_meta"
 
 echo "env python     : $PY"
 echo "db.py          : $DB_PY"
 echo "base.py        : $BASE_PY"
+echo "sat.py         : $SAT_PY"
 echo
 
 # ─────────────────────────── revert mode ────────────────────────────
@@ -80,6 +99,15 @@ if [[ "$MODE" == "revert" ]]; then
         echo "base.py: WARN no backup and sentinel present — revert by hand (patch is a block-replace, not an insert)"
     else
         echo "base.py: nothing to revert"
+    fi
+    if [[ -f "$SAT_BAK" ]]; then
+        cp -p "$SAT_BAK" "$SAT_PY"
+        echo "sat.py:  reverted from $SAT_BAK"
+    elif grep -q "IJS-MFA-SAT-META-PATCH" "$SAT_PY"; then
+        sed -i '/# <IJS-MFA-SAT-META-PATCH>/,/# <\/IJS-MFA-SAT-META-PATCH>/d' "$SAT_PY"
+        echo "sat.py:  no backup; stripped sentinel block in-place"
+    else
+        echo "sat.py:  nothing to revert"
     fi
     exit 0
 fi
@@ -185,11 +213,49 @@ PY
     echo "has_words guard: applied"
 fi
 
+# ─────────────────── apply SAT meta patch (sat.py) ───────────────────
+SAT_META_SENTINEL="# <IJS-MFA-SAT-META-PATCH>"
+
+if grep -qF "$SAT_META_SENTINEL" "$SAT_PY"; then
+    echo "SAT meta patch:  already present (skipping)"
+else
+    echo "SAT meta patch:  applying..."
+    [[ -f "$SAT_BAK" ]] || cp -p "$SAT_PY" "$SAT_BAK"
+    "$PY" - "$SAT_PY" <<'PY'
+import sys
+p = sys.argv[1]
+src = open(p).read()
+old = '''            self.create_align_model()
+            self.uses_speaker_adaptation = True
+            super().finalize_training()'''
+new = '''            self.create_align_model()
+            self.uses_speaker_adaptation = True
+            # <IJS-MFA-SAT-META-PATCH> -- local tweak, not upstream. See ivan_dev/MFA_WAL_PATCH.md.
+            # SatTrainer.finalize_training sets its own flag but not the worker's. super()
+            # .finalize_training() then calls export_model -> add_meta_file(self.worker),
+            # so the exported SAT meta.json reads the worker's flag — which is stale False
+            # from the preceding lda_ali `trainer.align()` call (trainer.py:769). Downstream,
+            # both `trainer.py:779` and `alignment/base.py:_align` gate the 2nd fMLLR pass
+            # on that meta flag, so a stale-False exported meta disables SAT across the
+            # entire pipeline, producing empty CTMs and eventually crashing sat_2's
+            # automatically_obtain_questions with KaldiFatalError: All stats are NULL.
+            # Mirror the assignment onto the worker so the exported meta is accurate.
+            self.worker.uses_speaker_adaptation = True
+            # </IJS-MFA-SAT-META-PATCH>
+            super().finalize_training()'''
+if old not in src:
+    sys.exit("ERROR: SAT meta anchor block not found in sat.py — upstream drifted; patch by hand")
+open(p, "w").write(src.replace(old, new, 1))
+PY
+    echo "SAT meta patch:  applied"
+fi
+
 # ─────────────────────────── verify ─────────────────────────────
 echo
 "$PY" - <<'PY'
 import montreal_forced_aligner.db  # triggers WAL event-listener registration
 import montreal_forced_aligner.alignment.base as _base
+import montreal_forced_aligner.acoustic_modeling.sat as _sat
 import sqlalchemy as sa, tempfile, os
 
 # WAL verify
@@ -209,6 +275,16 @@ assert (
     '                        sqlalchemy.text("INSERT INTO word_interval'
 ) in src, "has_words INSERT guard structure not found — check patch body"
 print("has_words:   sentinel present, INSERT guarded by `if has_words:`")
+
+# SAT meta verify
+sat_src = open(_sat.__file__).read()
+assert "IJS-MFA-SAT-META-PATCH" in sat_src, "SAT meta sentinel missing from sat.py"
+assert (
+    'self.uses_speaker_adaptation = True\n'
+    '            # <IJS-MFA-SAT-META-PATCH>'
+) in sat_src and 'self.worker.uses_speaker_adaptation = True' in sat_src, \
+    "SAT meta patch body structurally missing — check patch body"
+print("SAT meta:    sentinel present, worker.uses_speaker_adaptation mirrored in finalize_training")
 
 print("verify OK")
 PY
