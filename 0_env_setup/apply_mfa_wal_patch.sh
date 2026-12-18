@@ -241,6 +241,18 @@ new = '''            self.create_align_model()
             # automatically_obtain_questions with KaldiFatalError: All stats are NULL.
             # Mirror the assignment onto the worker so the exported meta is accurate.
             self.worker.uses_speaker_adaptation = True
+            # Dec 18 2026 extension: worker.meta reads from
+            # training_configs[final_identifier].meta. training_configs holds every
+            # registered stage trainer (monophone, triphone, lda, sat, sat_2, ...),
+            # each with its own uses_speaker_adaptation default-initialized to False
+            # by FeatureConfigMixin.__init__. Setting the flag only on self or
+            # self.worker leaves sibling configs at False, and the sat_ali align
+            # pass reads current_acoustic_model.meta which routes back through that
+            # dict. Set the flag on EVERY registered training config so no
+            # downstream lookup lands on a stale-False one.
+            if hasattr(self.worker, "training_configs"):
+                for _cfg in self.worker.training_configs.values():
+                    _cfg.uses_speaker_adaptation = True
             # </IJS-MFA-SAT-META-PATCH>
             super().finalize_training()'''
 if old not in src:
