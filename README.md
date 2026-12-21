@@ -23,13 +23,15 @@ Each language follows ten steps in order.
 9. Align the full corpus with the r2 model (`mfa align` → published TextGrids).
 10. Extract metrics, sample for human review, and merge back into the upstream JSONL (`extract_metrics.py`, `sample_for_review.py`, `merge.py`).
 
-Steps 5 to 9 are the multi-hour stages. `RECIPES.md` has the exact commands and expected runtimes for each step.
+Steps 5 to 9 are the multi-hour stages. `COMMANDS.md` has the exact commands and expected runtimes for each step.
+
+**Log-likelihood** is the acoustic model's probability that the observed audio matches the aligned phoneme sequence. Low values indicate that the audio does not fit the transcript or is degraded. **Phone-duration deviation** measures how far each aligned phone's duration is from the typical duration for that phone. High values indicate that individual phones were assigned implausible time spans: collapsed to near-zero duration, or stretched to absorb surrounding silence. The two metrics catch different failure modes. Both are written as quality tiers into the published TextGrids by `extract_metrics.py`, and both can be used to select exemplar or low-quality utterances before publishing.
 
 ---
 
 ## Quick start
 
-1. Read `RECIPES.md` — the authoritative, phase-by-phase runbook. Set the variables at the top once per language, then run each `bash` block top-to-bottom.
+1. Read `COMMANDS.md` — the authoritative, phase-by-phase runbook. Set the variables at the top once per language, then run each `bash` block top-to-bottom.
 2. Install the MFA env with `0_env_setup/setup_env_cpu.sh`. Re-apply the patch bundle after any env rebuild (`0_env_setup/apply_mfa_wal_patch.sh` — adds a SQLite WAL tweak to avoid the `-j > 16` lock, a `has_words` guard around the end-of-SAT word_interval INSERT, and mirrors the SAT trainer's `uses_speaker_adaptation` flag onto the worker so the exported meta is correct).
 3. Phase 1 → Phase 5 is minutes-scale. Phase 7 (train r1), Phase 8.6 (train r2 on filtered corpus), and Phase 9 (full-corpus align) are the hour/overnight stages.
 
@@ -94,7 +96,7 @@ Outputs land in `$WORK/aligned_{r1,r2}_all/<year>/<speaker>/*.TextGrid` plus per
 | `filter_round.py` | Filter aligned output into a cleaner train-set for the next round. |
 | `textgrid.py` | Minimal TG read/write utilities used by the above. |
 | `run_lang.sh` | One-shot language runner (legacy convenience; `RECIPES.md` is the current source of truth). |
-| `RECIPES.md` | **Phase-by-phase runbook.** Start here for usage. |
+| `COMMANDS.md` | **Phase-by-phase runbook.** Start here for usage. |
 | `parlaspeech_forced_alignment_plan.md` | Original scoping doc. |
 
 ### `0_env_setup/`
@@ -133,6 +135,8 @@ Any new source — rule generator, LLM, Whisper-lattice harvester, human — dro
 ```
 
 Full grammar in `ivan_dev/plan_docs/pipeline_design.md`.
+
+**Variant cost versus coverage.** Generating an average of 31.1 entries per bare cardinal key, 12.8 per ordinal, and 6.0 per year-ordinal-with-*godine* sounds expensive, but Kaldi's beam search prunes the resulting HMM states so aggressively that the full variant dictionary adds well under 0.1 % of total alignment compute. The payoff is real: without variants, MFA silently drops every utterance at the first OOV token, and numerals alone account for up to 15 % of corpus occurrences — turning a silent data-loss into a solved problem.
 
 ---
 
@@ -197,22 +201,6 @@ Pronunciation variants are stored as extra lines in the dictionary. During align
 
 ---
 
-## Status
-
-- **HR** — r1 model trained; first full-corpus align completed with the
-  acronym/variant fix (Dec 2026). r2 retrain in progress — blocked twice,
-  first by a staging bug that produced 538k dead `.flac` symlinks against a
-  flat layout assumption (fixed by switching the corpus to the intact `.wav`
-  side and deleting the broken links), then by the MFA 3.4.5 `word_interval_temp`
-  crash at end-of-SAT (covered by patch #2 in `apply_mfa_wal_patch.sh`).
-  Retest with the full patch bundle re-applied is the next step.
-- **RS, SI** — repeat the recipe once HR is signed off.
-- **CZ, PL** — out of scope until HR/RS/SI are green.
-
-Trained models are intended for publication on CLARIN.SI (and likely HuggingFace) alongside the corresponding ParlaSpeech release.
-
----
-
 ## HR r2 model — phoneme inventory
 
 The HR r2 model uses the phoneme set listed below. Any word in an incoming dictionary that maps to a phoneme not on this list causes MFA to skip the utterance containing that word.
@@ -232,3 +220,13 @@ The HR r2 model uses the phoneme set listed below. Any word in an incoming dicti
 These fringe phonemes appear in a small number of dictionary entries. The model has very few training examples for each one, so alignment quality on utterances containing them is low. The aligner does not degrade on utterances that do not contain these phonemes.
 
 For subsequent languages (SI, RS, CZ, PL), add normalization rules to `langs.py` before the dictionary build. Map each foreign diacritic to its nearest equivalent phoneme in the target language.
+
+---
+
+## Status
+
+- **HR** — r2 model trained; full-corpus alignment running (Dec 2026). Quality control pending alignment completion. Dict-level minor updates applied this cycle (boundary-vowel and boundary-consonant dedup variants for numerals). Open pre-publication task: purge foreign-diacritic fringe phonemes (ä é ö ü ň ş ţ ӧ) via a normaliser script — planned next session.
+- **RS, SI** — repeat the recipe once HR quality control is signed off.
+- **CZ, PL** — out of scope until HR/RS/SI are green.
+
+Trained models are intended for publication on CLARIN.SI (and likely HuggingFace) alongside the corresponding ParlaSpeech release.

@@ -62,6 +62,28 @@ _SR_TO_HR = {
 }
 _SR_WORD = re.compile(r"\b(" + "|".join(sorted(_SR_TO_HR, key=len, reverse=True)) + r")\b")
 
+_VOWELS = frozenset("aeiou")
+_CONSONANTS = frozenset("bcčćdđfghjklmnprsštuvzž")
+
+
+def _dedup_boundary(form: str, chars: frozenset) -> str | None:
+    """Return variant with one boundary-duplicate character removed, or None.
+
+    Fires when two adjacent words share the same boundary character and that
+    character is in `chars`.  Pass _VOWELS for vowel elision (e.g. 'dvjesto
+    osamdeset' → 'dvjesto samdeset') or _CONSONANTS for geminate reduction
+    (e.g. 'pet tisuća' → 'pet isuća').
+    """
+    words = form.split()
+    for i in range(len(words) - 1):
+        w1, w2 = words[i], words[i + 1]
+        if w1 and w2 and w1[-1] == w2[0] and w1[-1] in chars:
+            new_w2 = w2[1:]
+            if not new_w2:
+                continue
+            return " ".join(words[:i + 1] + [new_w2] + words[i + 2:])
+    return None
+
 
 def _hr_num(n: int) -> str:
     """num2words(n, lang='sr') post-processed into Ijekavian HR."""
@@ -356,7 +378,7 @@ def parse_num_key(key: str):
     return None
 
 
-def variants_for(key: str):
+def variants_for(key: str, dedup_vowels: bool = True, dedup_consonants: bool = True):
     """Return a list of spoken-form strings for a handleable key, else None."""
     info = parse_num_key(key)
     if info is None:
@@ -389,6 +411,11 @@ def variants_for(key: str):
             out.update(digit_pair_forms(digits))
 
     out.discard("")
+    orig = list(out)
+    if dedup_vowels:
+        out.update(d for f in orig if (d := _dedup_boundary(f, _VOWELS)) is not None)
+    if dedup_consonants:
+        out.update(d for f in orig if (d := _dedup_boundary(f, _CONSONANTS)) is not None)
     return sorted(out) if out else None
 
 

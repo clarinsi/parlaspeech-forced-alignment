@@ -37,6 +37,35 @@ ABBREV = {
     "pl": {"dr", "prof", "np", "itd", "tzw", "tj", "nr", "art", "ust", "pkt", "mln", "mld", "zł", "ok", "proc", "min", "r"},
 }
 
+# Foreign-diacritic → in-set grapheme substitution, applied in normalize_word
+# before split_units so the dict never carries an out-of-set phoneme label.
+# hr.json is the source of truth; this is the runtime copy. Other langs get
+# their own entry when they become active.
+CHAR_MAP: dict[str, dict[str, str]] = {
+    "hr": {
+        "ä": "a",  "à": "a",  "á": "a",  "â": "a",  "ã": "a",  "å": "a",
+        "é": "e",  "è": "e",  "ê": "e",  "ë": "e",  "ě": "e",
+        "ö": "o",  "ó": "o",  "ô": "o",  "õ": "o",  "ø": "o",  "ӧ": "o",
+        "ü": "u",  "ú": "u",  "ù": "u",  "û": "u",
+        "ï": "i",  "í": "i",  "ì": "i",  "î": "i",
+        "ň": "n",  "ñ": "n",  "ń": "n",
+        "ş": "s",  "ß": "s",  "ś": "s",
+        "ţ": "t",  "ť": "t",
+        "ł": "l",  "ľ": "l",
+        "ř": "r",
+        "ď": "d",
+        "ý": "y",
+        "ź": "z",  "ż": "z",
+    },
+    "rs": {},
+    "sr": {},
+    "si": {},
+    "sl": {},
+    "cz": {},
+    "cs": {},
+    "pl": {},
+}
+
 # Serbian Cyrillic -> Latin (only used if Cyrillic shows up)
 CYR = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
                ["a", "b", "v", "g", "d", "đ", "e", "ž", "z", "i", "j", "k", "l", "lj", "m", "n", "nj",
@@ -52,10 +81,12 @@ def normalize_word(core, core_offset, lang):
     Returns (norm_chars, orig_offsets): lowercase letters only, each with the
     original character offset it came from (hyphens, apostrophes etc. dropped)."""
     chars, offs = [], []
+    _map = CHAR_MAP.get(lang, {})
     for i, ch in enumerate(unicodedata.normalize("NFC", core)):
         if not ch.isalpha():
             continue
         low = ch.lower()
+        low = _map.get(low, low)
         if lang in ("rs", "sr") and low in CYR:
             low = CYR[low]
         for c in low:
