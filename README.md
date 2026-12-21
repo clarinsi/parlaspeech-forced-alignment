@@ -8,6 +8,25 @@ Built on **Montreal Forced Aligner 3.x** with a dictionary-variants pipeline for
 
 ---
 
+## Workflow overview
+
+Each language follows ten steps in order.
+
+1. Prepare the corpus and base dictionary from the upstream JSONL (`prepare.py`).
+2. Generate pronunciation variants for numerals, acronyms, abbreviations, and symbols (rule scripts, LLM batch, manual review).
+3. Merge all variant sources and rewrite the dictionary (`merge_variants.py`, then `prepare.py --variants`).
+4. Validate the dictionary and corpus against MFA (`mfa validate`).
+5. Train the first acoustic model on a training subset (`mfa train` → r1 model).
+6. Align the training subset with the r1 model (`mfa align`).
+7. Filter out low-quality utterances (`filter_round.py`). The script removes the bottom 5 % by log-likelihood and the top 5 % by phone-duration deviation.
+8. Train the second acoustic model on the filtered subset (`mfa train` → r2 model).
+9. Align the full corpus with the r2 model (`mfa align` → published TextGrids).
+10. Extract metrics, sample for human review, and merge back into the upstream JSONL (`extract_metrics.py`, `sample_for_review.py`, `merge.py`).
+
+Steps 5 to 9 are the multi-hour stages. `RECIPES.md` has the exact commands and expected runtimes for each step.
+
+---
+
 ## Quick start
 
 1. Read `RECIPES.md` — the authoritative, phase-by-phase runbook. Set the variables at the top once per language, then run each `bash` block top-to-bottom.
@@ -168,6 +187,16 @@ publication":
 
 ---
 
+## Dictionary and acoustic model
+
+The dictionary maps words to phoneme sequences. The acoustic model describes what each phoneme sounds like in audio. Training learns the acoustic model from paired audio and transcripts. Alignment uses both to place start and end times on each word and phoneme in new audio.
+
+The dictionary and the acoustic model have different update costs. Updating the dictionary changes only what the next alignment run sees. Adding new words, fixing pronunciations, and adding variants are all safe changes. The acoustic model is not affected and does not need to be retrained. Adding a phoneme the model has not seen is different: the acoustic model has no trained states for that phoneme, so a full retrain is required.
+
+Pronunciation variants are stored as extra lines in the dictionary. During alignment, the aligner picks the variant that best fits the audio.
+
+---
+
 ## Status
 
 - **HR** — r1 model trained; first full-corpus align completed with the
@@ -181,3 +210,25 @@ publication":
 - **CZ, PL** — out of scope until HR/RS/SI are green.
 
 Trained models are intended for publication on CLARIN.SI (and likely HuggingFace) alongside the corresponding ParlaSpeech release.
+
+---
+
+## HR r2 model — phoneme inventory
+
+The HR r2 model uses the phoneme set listed below. Any word in an incoming dictionary that maps to a phoneme not on this list causes MFA to skip the utterance containing that word.
+
+**Core Croatian phonemes (28):**
+`a b c d dž e f g h i j k l lj m n nj o p r s t u v z ć č đ š ž`
+
+**Intentional non-core entries:**
+- `fp` — filled-pause phone; the only dictionary entry is `filledpause fp`
+- `q w x y` — letter-name spellings introduced by foreign acronym expansion in the variant pipeline
+
+**Fringe entries that should have been normalized before training:**
+- `ä é ö ü` — German and French diacritics from foreign proper nouns in parliamentary speech
+- `ň ş ţ` — Czech, Slovak, and Turkish diacritics from cited names
+- `ӧ` — a Cyrillic character, almost certainly a single foreign name
+
+These fringe phonemes appear in a small number of dictionary entries. The model has very few training examples for each one, so alignment quality on utterances containing them is low. The aligner does not degrade on utterances that do not contain these phonemes.
+
+For subsequent languages (SI, RS, CZ, PL), add normalization rules to `langs.py` before the dictionary build. Map each foreign diacritic to its nearest equivalent phoneme in the target language.
