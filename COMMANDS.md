@@ -198,7 +198,7 @@ head -20 "$LLM_OUT/${LANG_CODE}_acr_llm.tsv"
 head -20 "$LLM_OUT/${LANG_CODE}_num_llm.tsv"
 ```
 
-### 2.4 — LLM full run (~$10–20 on Sonnet 4.6)
+### 2.4 — LLM full run (~$5–10 on Sonnet 5.6)
 
 ```bash
 mkdir -p "$WORK/logs"

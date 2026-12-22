@@ -165,7 +165,10 @@ def call_or(api_key, model, messages, max_retries=3, timeout=120):
             req = urllib.request.Request(
                 OPENROUTER_URL, data=data, method="POST",
                 headers={"Authorization": f"Bearer {api_key}",
-                         "Content-Type": "application/json"})
+                         "Content-Type": "application/json",
+                         # OpenRouter dashboard attribution — otherwise "app unknown".
+                         "X-Title": "parlaspeech-forced-alignment",
+                         "HTTP-Referer": "https://github.com/clarinsi/parlaspeech-forced-alignment"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 payload = json.load(r)
             msg = payload["choices"][0]["message"]["content"]
