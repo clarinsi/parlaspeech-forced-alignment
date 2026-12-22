@@ -207,7 +207,11 @@ def main():
     # either rule-handled already or pulled below from the unmatched.tsv with a
     # letter filter, so pure-digit num keys never reach the LLM.
     rows = []
-    for r in csv.DictReader(open(a.needs, encoding="utf-8"), delimiter="\t"):
+    # quoting=QUOTE_NONE: prepare.py writes raw `example` text — a stray `"`
+    # in a token (e.g. 'DUTB"') would otherwise make csv eat rows until the
+    # next `"` and splice them into a single field.
+    for r in csv.DictReader(open(a.needs, encoding="utf-8"),
+                             delimiter="\t", quoting=csv.QUOTE_NONE):
         kind = parse_key_kind(r["key"])
         if kind not in kinds_wanted or kind == "num":
             continue
@@ -221,7 +225,8 @@ def main():
     # comprehensive generator.
     HAS_LETTERS = re.compile(r"[A-Za-zčćžšđČĆŽŠĐ]")
     if a.unmatched and "num" in kinds_wanted and os.path.isfile(a.unmatched):
-        for r in csv.DictReader(open(a.unmatched, encoding="utf-8"), delimiter="\t"):
+        for r in csv.DictReader(open(a.unmatched, encoding="utf-8"),
+                                 delimiter="\t", quoting=csv.QUOTE_NONE):
             if not HAS_LETTERS.search(r.get("example", "")):
                 continue
             rows.append({"key": r["key"], "orig": r["example"], "kind": "num",

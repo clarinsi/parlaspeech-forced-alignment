@@ -476,7 +476,8 @@ def main():
         if a.out_variants_in:
             refuse_overwrite(a.out_variants_in, a.force)
 
-    rows = list(csv.DictReader(open(a.needs, encoding="utf-8"), delimiter="\t"))
+    rows = list(csv.DictReader(open(a.needs, encoding="utf-8"),
+                                delimiter="\t", quoting=csv.QUOTE_NONE))
     num_rows = [r for r in rows if r["key"].startswith("num_")]
     print(f"needs_variants: {len(rows)} keys total, {len(num_rows)} num_ keys")
 

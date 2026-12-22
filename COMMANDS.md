@@ -50,7 +50,7 @@ export JTRAIN=24     # keep low — MFA 3.x SQLite lock-contends above ~32
 export JALIGN=64     # align scales cleanly
 
 # ── LLM ─────────────────────────────────────────────────────────────────────
-export LLM_MODEL=anthropic/claude-sonnet-4.6
+export LLM_MODEL=anthropic/claude-sonnet-5.6
 export KEY_FILE=ivan_dev/secret/key.txt
 ```
 

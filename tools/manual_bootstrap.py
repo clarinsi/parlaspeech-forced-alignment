@@ -126,7 +126,8 @@ def main():
         sys.exit(f"refuse to overwrite {out_path}; pass --force "
                  "(this destroys prior manual edits)")
 
-    rows = list(csv.DictReader(open(needs_path, encoding="utf-8"), delimiter="\t"))
+    rows = list(csv.DictReader(open(needs_path, encoding="utf-8"),
+                                delimiter="\t", quoting=csv.QUOTE_NONE))
     # Guard against malformed rows and non-numeric counts.
     def _count(r):
         try:
