@@ -1,0 +1,397 @@
+{
+  "_readme": {
+    "purpose": "Single source of truth for what 10_download_data.py can fetch. Split out so it doesn't dominate the notebook.",
+    "sources": {
+      "clarin": "Direct HTTP from the CLARIN.SI repository. `files` lists individual archives, each with size_mb + is_large flag.",
+      "hf":     "Hugging Face Hub, via `huggingface_hub.snapshot_download`. `hf_repo` + `hf_repo_type`, plus optional `allow_patterns`/`ignore_patterns`. `size_mb`/`is_large` describe the whole snapshot."
+    },
+    "shorthands": "Expand to lists of registry keys — e.g. 'ParlaSpeech' → all four annotation sets.",
+    "how_to_extend": "Add a new entry under `datasets`. For CLARIN sources, copy an existing CLARIN block: set `source: \"clarin\"`, `handle`, `base_url`, `target_dir`, `unpack_dir`, and a `files` list with `{name, size_mb, is_large}` per archive. For HF sources, set `source: \"hf\"`, `hf_repo`, `hf_repo_type` (usually \"dataset\"), `target_dir`, plus `allow_patterns`/`ignore_patterns` to filter what snapshot_download grabs. Add the key to a shorthand under `shorthands` if it groups with others. Note that HF datasets consumed via `load_dataset` (not raw file snapshots) belong in the prep notebooks (see 11d/11e), not here."
+  },
+
+  "shorthands": {
+    "ParlaSpeech":            ["ParlaSpeech-HR-v4", "ParlaSpeech-RS-v4", "ParlaSpeech-PL-v4", "ParlaSpeech-CZ-v4", "ParlaSpeech-SI-v4"],
+    "ParlaSpeech-audio":      ["ParlaSpeech-HR-v4-audio", "ParlaSpeech-RS-v4-audio", "ParlaSpeech-PL-v4-audio", "ParlaSpeech-CZ-v4-audio", "ParlaSpeech-SI-v4-audio"],
+    "ParlaSpeech-v4":         ["ParlaSpeech-HR-v4", "ParlaSpeech-RS-v4", "ParlaSpeech-PL-v4", "ParlaSpeech-CZ-v4", "ParlaSpeech-SI-v4"],
+    "ParlaSpeech-v4-audio":   ["ParlaSpeech-HR-v4-audio", "ParlaSpeech-RS-v4-audio", "ParlaSpeech-PL-v4-audio", "ParlaSpeech-CZ-v4-audio", "ParlaSpeech-SI-v4-audio"],
+    "ParlaSpeech-v3":         ["ParlaSpeech-HR", "ParlaSpeech-RS", "ParlaSpeech-PL", "ParlaSpeech-CZ"],
+    "ParlaSpeech-v3-audio":   ["ParlaSpeech-HR-audio", "ParlaSpeech-RS-audio", "ParlaSpeech-PL-audio", "ParlaSpeech-CZ-audio"]
+  },
+
+  "datasets": {
+    "ROG-Dialog-v2": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/2637",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/2637",
+      "target_dir": "data/raw/ROG-Dialog-v2",
+      "unpack_dir": "data/unpacked/ROG-Dialog-v2",
+      "files": [
+        {"name": "ROG-Dialog-2.0-EXMARaLDA.zip", "size_mb": 1250, "is_large": true}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ROG-Dialog-2.0-DOC.zip",     "size_mb": 5,   "is_large": false, "_why_skipped": "PDF corpus docs + README + speaker metadata TSVs; not consumed by ssp"},
+        {"name": "ROG-Dialog-2.0-CONLLU.zip",  "size_mb": 10,  "is_large": false, "_why_skipped": "CoNLL-U token-level morph/syntax; ssp reads EXB"},
+        {"name": "ROG-Dialog-2.0-VERT.zip",    "size_mb": 10,  "is_large": false, "_why_skipped": "vertical-format mirror; ssp reads EXB"}
+      ],
+      "note": "Slovenian dialogue corpus v2.0 (2026 release, hdl 11356/2637) — 25 speakers, 5.17 h, 12 conversations. Retains ROG-Dialog v1.0 audio but adds revised dialogue-act annotations (hierarchical), new semantic-content and KROHOT humour layers, sentence IDs, transcription fixes. The EXMARaLDA.zip (~1.25 GB) bundles WAV + EXB + TRS + TXT + COMA together; only WAV + EXB are consumed downstream. Default ROG-dia source."
+    },
+
+    "ROG-Dialog": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/2073",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/2073",
+      "target_dir": "data/raw/ROG-Dialog",
+      "unpack_dir": "data/unpacked/ROG-Dialog",
+      "files": [
+        {"name": "ROG-Dialog.zip",       "size_mb": 5,    "is_large": true},
+        {"name": "ROG-Dialog_audio.zip", "size_mb": 1220, "is_large": true}
+      ],
+      "note": "LEGACY — ROG-Dialog v1.0 (hdl 11356/2073). Slovenian dialogue corpus — sentiment, dialogue-act, filled-pause. 25 speakers, 5.2 h, EXB/TRS/TXT. Superseded by ROG-Dialog-v2 (hdl 11356/2637); kept for backwards compatibility with earlier results."
+    },
+
+    "ROG": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/2062",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/2062",
+      "target_dir": "data/raw/ROG",
+      "unpack_dir": "data/unpacked/ROG",
+      "files": [
+        {"name": "ROG.zip",         "size_mb": 30,   "is_large": false},
+        {"name": "ROG-Art.wav.zip", "size_mb": 1400, "is_large": true}
+      ],
+      "note": "Slovenian read-speech + arts subcorpora. ROG-Art.wav.zip (~1.4 GB) is required for audio."
+    },
+
+    "GOS": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1863",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1863",
+      "target_dir": "data/raw/GOS",
+      "unpack_dir": "data/unpacked/GOS",
+      "files": [
+        {"name": "Gos.TEI.zip",  "size_mb": 60, "is_large": false},
+        {"name": "Gos.TRS.zip",  "size_mb": 50, "is_large": false},
+        {"name": "Gos.TXT.zip",  "size_mb": 10, "is_large": false},
+        {"name": "Gos.vert.zip", "size_mb": 30, "is_large": false}
+      ],
+      "note": "Slovenian spontaneous speech — transcriptions only. Audio is on restricted handle http://hdl.handle.net/11356/1973 and needs a manual step."
+    },
+
+    "ParlaSpeech-HR": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1833",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1833",
+      "target_dir": "data/raw/ParlaSpeech-HR",
+      "unpack_dir": "data/unpacked/ParlaSpeech-HR",
+      "files": [
+        {"name": "ParlaSpeech-HR.v3.0.jsonl.gz", "size_mb": 2580, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-HR.v3.0.vert.gz",      "size_mb": 260,  "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"},
+        {"name": "ParlaSpeech-HR.v3.0.textgrid.tgz", "size_mb": 4330, "is_large": true,  "_why_skipped": "TextGrid alignment files; set include_optional=True if needed"}
+      ],
+      "note": "Croatian parliamentary speech — v3.0 annotations (JSONL only; vert.gz and textgrid.tgz listed under _files_optional_not_downloaded). Pair with ParlaSpeech-HR-audio for the actual audio."
+    },
+
+    "ParlaSpeech-RS": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1833",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1833",
+      "target_dir": "data/raw/ParlaSpeech-RS",
+      "unpack_dir": "data/unpacked/ParlaSpeech-RS",
+      "files": [
+        {"name": "ParlaSpeech-RS.v3.0.jsonl.gz", "size_mb": 586, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-RS.v3.0.vert.gz",      "size_mb": 73,   "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"},
+        {"name": "ParlaSpeech-RS.v3.0.textgrid.tgz", "size_mb": 1270, "is_large": true,  "_why_skipped": "TextGrid alignment files; set include_optional=True if needed"}
+      ],
+      "note": "Serbian parliamentary speech — v3.0 annotations (JSONL only; vert.gz and textgrid.tgz listed under _files_optional_not_downloaded). Smallest of the four ParlaSpeech corpora. Pair with ParlaSpeech-RS-audio."
+    },
+
+    "ParlaSpeech-PL": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1833",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1833",
+      "target_dir": "data/raw/ParlaSpeech-PL",
+      "unpack_dir": "data/unpacked/ParlaSpeech-PL",
+      "files": [
+        {"name": "ParlaSpeech-PL.v3.0.jsonl.gz", "size_mb": 393, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-PL.v3.0.vert.gz", "size_mb": 103, "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"}
+      ],
+      "note": "Polish parliamentary speech — v3.0 annotations (JSONL only; vert.gz listed under _files_optional_not_downloaded). No TextGrid ships with this release. Pair with ParlaSpeech-PL-audio."
+    },
+
+    "ParlaSpeech-CZ": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1833",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1833",
+      "target_dir": "data/raw/ParlaSpeech-CZ",
+      "unpack_dir": "data/unpacked/ParlaSpeech-CZ",
+      "files": [
+        {"name": "ParlaSpeech-CZ.v3.0.jsonl.gz", "size_mb": 565, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-CZ.v3.0.vert.gz", "size_mb": 129, "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"}
+      ],
+      "note": "Czech parliamentary speech — v3.0 annotations (JSONL only; vert.gz listed under _files_optional_not_downloaded). No TextGrid. Pair with ParlaSpeech-CZ-audio."
+    },
+
+    "ParlaSpeech-HR-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1914",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1914",
+      "target_dir": "data/raw/ParlaSpeech-HR-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-HR-audio",
+      "files": [
+        {"name": "ParlaSpeech-HR.v2.0.part1.tgz", "size_mb": 30480, "is_large": true},
+        {"name": "ParlaSpeech-HR.v2.0.part2.tgz", "size_mb": 42370, "is_large": true},
+        {"name": "ParlaSpeech-HR.v2.0.part3.tgz", "size_mb": 37610, "is_large": true},
+        {"name": "ParlaSpeech-HR.v2.0.part4.tgz", "size_mb": 41480, "is_large": true},
+        {"name": "ParlaSpeech-HR.v2.0.part5.tgz", "size_mb": 50130, "is_large": true},
+        {"name": "ParlaSpeech-HR.v2.0.part6.tgz", "size_mb": 4910,  "is_large": true},
+        {"name": "README.txt",                    "size_mb": 1,     "is_large": false}
+      ],
+      "note": "Croatian FLAC audio — ~207 GB across 6 parts. Pair with ParlaSpeech-HR (v3.0 annotations)."
+    },
+
+    "ParlaSpeech-RS-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1834",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1834",
+      "target_dir": "data/raw/ParlaSpeech-RS-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-RS-audio",
+      "files": [
+        {"name": "ParlaSpeech-RS.v1.0.part1.tgz", "size_mb": 36410, "is_large": true},
+        {"name": "ParlaSpeech-RS.v1.0.part2.tgz", "size_mb": 26620, "is_large": true},
+        {"name": "README.txt",                    "size_mb": 1,     "is_large": false}
+      ],
+      "note": "Serbian FLAC audio — ~63 GB across 2 parts. Smallest full ParlaSpeech audio release. Pair with ParlaSpeech-RS."
+    },
+
+    "ParlaSpeech-PL-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1686",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1686",
+      "target_dir": "data/raw/ParlaSpeech-PL-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-PL-audio",
+      "files": [
+        {"name": "ParlaSpeech-PL.v1.0.part1.tgz", "size_mb": 27870, "is_large": true},
+        {"name": "ParlaSpeech-PL.v1.0.part2.tgz", "size_mb": 30740, "is_large": true},
+        {"name": "README.txt",                    "size_mb": 1,     "is_large": false}
+      ],
+      "note": "Polish FLAC audio — ~59 GB across 2 parts. Pair with ParlaSpeech-PL."
+    },
+
+    "ParlaSpeech-CZ-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1785",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1785",
+      "target_dir": "data/raw/ParlaSpeech-CZ-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-CZ-audio",
+      "files": [
+        {"name": "ParlaSpeech-CZ.v1.0.part1.tgz", "size_mb": 46330, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v1.0.part2.tgz", "size_mb": 40610, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v1.0.part3.tgz", "size_mb": 43620, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v1.0.part4.tgz", "size_mb": 22070, "is_large": true}
+      ],
+      "note": "Czech FLAC audio — ~153 GB across 4 parts. Pair with ParlaSpeech-CZ."
+    },
+
+    "ParlaSpeech-HR-v4": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1885",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1885",
+      "target_dir": "data/raw/ParlaSpeech-HR-v4",
+      "unpack_dir": "data/unpacked/ParlaSpeech-HR-v4",
+      "files": [
+        {"name": "ParlaSpeech-HR.v4.0.jsonl.gz", "size_mb": 2580, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-HR.v4.0.vert.tgz", "size_mb": 269, "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"}
+      ],
+      "note": "Croatian ParlaSpeech v4.0 transcripts (JSONL only; vert.tgz listed under _files_optional_not_downloaded for reference). 923k sentences, 3,110 h. Pair with ParlaSpeech-HR-v4-audio."
+    },
+
+    "ParlaSpeech-RS-v4": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1885",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1885",
+      "target_dir": "data/raw/ParlaSpeech-RS-v4",
+      "unpack_dir": "data/unpacked/ParlaSpeech-RS-v4",
+      "files": [
+        {"name": "ParlaSpeech-RS.v4.0.jsonl.gz", "size_mb": 599, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-RS.v4.0.vert.tgz", "size_mb": 76, "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"}
+      ],
+      "note": "Serbian ParlaSpeech v4.0 transcripts (JSONL only; vert.tgz listed under _files_optional_not_downloaded for reference). 291k sentences, 896 h. Pair with ParlaSpeech-RS-v4-audio."
+    },
+
+    "ParlaSpeech-PL-v4": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1885",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1885",
+      "target_dir": "data/raw/ParlaSpeech-PL-v4",
+      "unpack_dir": "data/unpacked/ParlaSpeech-PL-v4",
+      "files": [
+        {"name": "ParlaSpeech-PL.v4.0.jsonl.gz", "size_mb": 428, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-PL.v4.0.vert.tgz", "size_mb": 106, "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"}
+      ],
+      "note": "Polish ParlaSpeech v4.0 transcripts (JSONL only; vert.tgz listed under _files_optional_not_downloaded for reference). 535k sentences, 1,009 h. Pair with ParlaSpeech-PL-v4-audio."
+    },
+
+    "ParlaSpeech-CZ-v4": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1885",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1885",
+      "target_dir": "data/raw/ParlaSpeech-CZ-v4",
+      "unpack_dir": "data/unpacked/ParlaSpeech-CZ-v4",
+      "files": [
+        {"name": "ParlaSpeech-CZ.v4.0.jsonl.gz", "size_mb": 574, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-CZ.v4.0.vert.tgz", "size_mb": 134, "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"}
+      ],
+      "note": "Czech ParlaSpeech v4.0 transcripts (JSONL only; vert.tgz listed under _files_optional_not_downloaded for reference). 718k sentences, 1,218 h. Pair with ParlaSpeech-CZ-v4-audio."
+    },
+
+    "ParlaSpeech-SI-v4": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1885",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1885",
+      "target_dir": "data/raw/ParlaSpeech-SI-v4",
+      "unpack_dir": "data/unpacked/ParlaSpeech-SI-v4",
+      "files": [
+        {"name": "ParlaSpeech-SI.v4.0.jsonl.gz", "size_mb": 1280, "is_large": false}
+      ],
+      "_files_optional_not_downloaded": [
+        {"name": "ParlaSpeech-SI.v4.0.vert.tgz", "size_mb": 316, "is_large": false, "_why_skipped": "vertical-format mirror of the JSONL; ssp reads JSONL only"}
+      ],
+      "note": "Slovenian ParlaSpeech v4.0 transcripts (JSONL only; vert.tgz listed under _files_optional_not_downloaded for reference) — NEW in v4. 1.435M sentences, 4,080 h. Pair with ParlaSpeech-SI-v4-audio."
+    },
+
+    "ParlaSpeech-HR-v4-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1889",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1889",
+      "target_dir": "data/raw/ParlaSpeech-HR-v4-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-HR-v4-audio",
+      "files": [
+        {"name": "ParlaSpeech-HR.v4.0.flac1.tgz",  "size_mb": 12630, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac2.tgz",  "size_mb": 12630, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac3.tgz",  "size_mb": 12630, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac4.tgz",  "size_mb": 12600, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac5.tgz",  "size_mb": 12600, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac6.tgz",  "size_mb": 12610, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac7.tgz",  "size_mb": 12600, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac8.tgz",  "size_mb": 12610, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac9.tgz",  "size_mb": 12630, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac10.tgz", "size_mb": 12610, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac11.tgz", "size_mb": 12610, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac12.tgz", "size_mb": 12620, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac13.tgz", "size_mb": 12630, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac14.tgz", "size_mb": 12640, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac15.tgz", "size_mb": 12620, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac16.tgz", "size_mb": 12630, "is_large": true},
+        {"name": "ParlaSpeech-HR.v4.0.flac17.tgz", "size_mb": 4950,  "is_large": true}
+      ],
+      "note": "Croatian ParlaSpeech v4.0 FLAC audio — ~207 GB across 17 parts. Pair with ParlaSpeech-HR-v4."
+    },
+
+    "ParlaSpeech-RS-v4-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1889",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1889",
+      "target_dir": "data/raw/ParlaSpeech-RS-v4-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-RS-v4-audio",
+      "files": [
+        {"name": "ParlaSpeech-RS.v4.0.flac1.tgz", "size_mb": 12600, "is_large": true},
+        {"name": "ParlaSpeech-RS.v4.0.flac2.tgz", "size_mb": 12610, "is_large": true},
+        {"name": "ParlaSpeech-RS.v4.0.flac3.tgz", "size_mb": 12610, "is_large": true},
+        {"name": "ParlaSpeech-RS.v4.0.flac4.tgz", "size_mb": 12590, "is_large": true},
+        {"name": "ParlaSpeech-RS.v4.0.flac5.tgz", "size_mb": 12580, "is_large": true}
+      ],
+      "note": "Serbian ParlaSpeech v4.0 FLAC audio — ~63 GB across 5 parts. Pair with ParlaSpeech-RS-v4."
+    },
+
+    "ParlaSpeech-PL-v4-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1889",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1889",
+      "target_dir": "data/raw/ParlaSpeech-PL-v4-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-PL-v4-audio",
+      "files": [
+        {"name": "ParlaSpeech-PL.v4.0.flac1.tgz", "size_mb": 12190, "is_large": true},
+        {"name": "ParlaSpeech-PL.v4.0.flac2.tgz", "size_mb": 12220, "is_large": true},
+        {"name": "ParlaSpeech-PL.v4.0.flac3.tgz", "size_mb": 12210, "is_large": true},
+        {"name": "ParlaSpeech-PL.v4.0.flac4.tgz", "size_mb": 12190, "is_large": true},
+        {"name": "ParlaSpeech-PL.v4.0.flac5.tgz", "size_mb": 9750,  "is_large": true}
+      ],
+      "note": "Polish ParlaSpeech v4.0 FLAC audio — ~59 GB across 5 parts. Pair with ParlaSpeech-PL-v4."
+    },
+
+    "ParlaSpeech-CZ-v4-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1889",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1889",
+      "target_dir": "data/raw/ParlaSpeech-CZ-v4-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-CZ-v4-audio",
+      "files": [
+        {"name": "ParlaSpeech-CZ.v4.0.flac1.tgz",  "size_mb": 12560, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac2.tgz",  "size_mb": 12510, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac3.tgz",  "size_mb": 12500, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac4.tgz",  "size_mb": 12530, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac5.tgz",  "size_mb": 12680, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac6.tgz",  "size_mb": 12640, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac7.tgz",  "size_mb": 12700, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac8.tgz",  "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac9.tgz",  "size_mb": 12540, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac10.tgz", "size_mb": 12540, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac11.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac12.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-CZ.v4.0.flac13.tgz", "size_mb": 1690,  "is_large": true}
+      ],
+      "note": "Czech ParlaSpeech v4.0 FLAC audio — ~154 GB across 13 parts. Pair with ParlaSpeech-CZ-v4."
+    },
+
+    "ParlaSpeech-SI-v4-audio": {
+      "source":   "clarin",
+      "handle":   "http://hdl.handle.net/11356/1889",
+      "base_url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1889",
+      "target_dir": "data/raw/ParlaSpeech-SI-v4-audio",
+      "unpack_dir": "data/unpacked/ParlaSpeech-SI-v4-audio",
+      "files": [
+        {"name": "ParlaSpeech-SI.v4.0.flac1.tgz",  "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac2.tgz",  "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac3.tgz",  "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac4.tgz",  "size_mb": 12560, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac5.tgz",  "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac6.tgz",  "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac7.tgz",  "size_mb": 12590, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac8.tgz",  "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac9.tgz",  "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac10.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac11.tgz", "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac12.tgz", "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac13.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac14.tgz", "size_mb": 12560, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac15.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac16.tgz", "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac17.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac18.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac19.tgz", "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac20.tgz", "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac21.tgz", "size_mb": 12560, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac22.tgz", "size_mb": 12580, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac23.tgz", "size_mb": 12570, "is_large": true},
+        {"name": "ParlaSpeech-SI.v4.0.flac24.tgz", "size_mb": 9490,  "is_large": true}
+      ],
+      "note": "Slovenian ParlaSpeech v4.0 FLAC audio — NEW in v4. ~297 GB across 24 parts. Pair with ParlaSpeech-SI-v4."
+    }
+  }
+}

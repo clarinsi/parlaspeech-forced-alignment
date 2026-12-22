@@ -2,8 +2,8 @@
 # setup_env_cpu.sh — create the `mfa` CPU environment from the pinned YAML.
 #
 # Usage:
-#   bash 0_env_setup/setup_env_cpu.sh          # create the env if it doesn't exist
-#   bash 0_env_setup/setup_env_cpu.sh --force  # remove and recreate
+#   bash prereqs/0_env_setup/setup_env_cpu.sh          # create the env if it doesn't exist
+#   bash prereqs/0_env_setup/setup_env_cpu.sh --force  # remove and recreate
 #
 # The source of truth is `mfa_cpu.yaml` next to this script. MFA 3.x alignment
 # is CPU-only (HMM + Kaldi internals); parallelism is handled per-command via
@@ -54,7 +54,7 @@ if "${MAMBA_CMD}" env list | awk '{print $1}' | grep -qx "${ENV_NAME}"; then
         "${MAMBA_CMD}" env remove -n "${ENV_NAME}" -y
     else
         echo "Env '${ENV_NAME}' already exists."
-        echo "  To recreate: bash 0_env_setup/setup_env_cpu.sh --force"
+        echo "  To recreate: bash prereqs/0_env_setup/setup_env_cpu.sh --force"
         exit 1
     fi
 fi

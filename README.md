@@ -8,22 +8,56 @@ Built on **Montreal Forced Aligner 3.x** with a dictionary-variants pipeline for
 
 ---
 
+## ICM-structured workflow
+
+The repo follows an [ICM (Intent–Context–Mechanism) structure](https://github.com/RinDig/icm-architect).
+`COMMANDS.md` is the shared entry point for everyone working the pipeline —
+operators copy-paste numbered `### N.M` blocks; automated workflows read
+`AGENTS.md` first for routing and hard rules, then find the same blocks. Either
+way "run Phase 2.4" is unambiguous.
+
+| File | Role |
+|---|---|
+| `AGENTS.md` | Agent entry point — routing table and hard rules |
+| `BLUEPRINT.md` | Stable architecture and schema reference |
+| `LOG.md` | Append-only session journal |
+| `COMMANDS.md` | Phase-by-phase runbook (humans and agents) |
+
+---
+
 ## Workflow overview
 
 Each language follows ten steps in order.
 
 1. Prepare the corpus and base dictionary from the upstream JSONL (`prepare.py`).
+
+> `corpus_train/` · `corpus_all/` · `dict/<lang>.dict` · `needs_variants.tsv` · `tokens.jsonl`
+
 2. Generate pronunciation variants for numerals, acronyms, abbreviations, and symbols (rule scripts, LLM batch, manual review).
 3. Merge all variant sources and rewrite the dictionary (`merge_variants.py`, then `prepare.py --variants`).
+
+> `variants/<lang>.tsv` · `dict/<lang>.dict` (final, with all variants)
+
 4. Validate the dictionary and corpus against MFA (`mfa validate`).
 5. Train the first acoustic model on a training subset (`mfa train` → r1 model).
+
+> **r1 checkpoint** — `models/<lang>_r1.zip`. Phoneme inventory is locked here. Deployable immediately; not the published model, but useful for spot-checking coverage before the overnight r2 run.
+
 6. Align the training subset with the r1 model (`mfa align`).
 7. Filter out low-quality utterances (`filter_round.py`). The script removes the bottom 5 % by log-likelihood and the top 5 % by phone-duration deviation.
 8. Train the second acoustic model on the filtered subset (`mfa train` → r2 model).
+
+> **r2 checkpoint** — `models/<lang>_r2.zip`. The published acoustic model. Usable for alignment on any new audio that matches the phoneme inventory.
+
 9. Align the full corpus with the r2 model (`mfa align` → published TextGrids).
+
+> `aligned_r2_all/<year>/<speaker>/*.TextGrid` — the published per-utterance boundaries.
+
 10. Extract metrics, sample for human review, and merge back into the upstream JSONL (`extract_metrics.py`, `sample_for_review.py`, `merge.py`).
 
-Steps 5 to 9 are the multi-hour stages. `COMMANDS.md` has the exact commands and expected runtimes for each step.
+> `meta/metrics.jsonl` · metric tiers appended to every TextGrid · `out/<LANG>.mfa.jsonl` (enriched upstream JSONL)
+
+Steps 5, 8, and 9 are the overnight stages. `COMMANDS.md` has the exact commands and expected runtimes for each step.
 
 **Log-likelihood** is the acoustic model's probability that the observed audio matches the aligned phoneme sequence. Low values indicate that the audio does not fit the transcript or is degraded. **Phone-duration deviation** measures how far each aligned phone's duration is from the typical duration for that phone. High values indicate that individual phones were assigned implausible time spans: collapsed to near-zero duration, or stretched to absorb surrounding silence. The two metrics catch different failure modes. Both are written as quality tiers into the published TextGrids by `extract_metrics.py`, and both can be used to select exemplar or low-quality utterances before publishing.
 
@@ -31,9 +65,10 @@ Steps 5 to 9 are the multi-hour stages. `COMMANDS.md` has the exact commands and
 
 ## Quick start
 
+0. **Get the corpus.** Input data is ParlaSpeech v4 from [CLARIN.SI](https://www.clarin.si/repository/xmlui/handle/11356/1864). Standalone download and pre-preparation scripts (sourced from the SSP repo) live in `prereqs/1_corpus_prep/`. If you already have SSP checked out locally, point the scripts at your existing `data/` tree — no re-download needed.
 1. Read `COMMANDS.md` — the authoritative, phase-by-phase runbook. Set the variables at the top once per language, then run each `bash` block top-to-bottom.
-2. Install the MFA env with `0_env_setup/setup_env_cpu.sh`. Re-apply the patch bundle after any env rebuild (`0_env_setup/apply_mfa_wal_patch.sh` — adds a SQLite WAL tweak to avoid the `-j > 16` lock, a `has_words` guard around the end-of-SAT word_interval INSERT, and mirrors the SAT trainer's `uses_speaker_adaptation` flag onto the worker so the exported meta is correct).
-3. Phase 1 → Phase 5 is minutes-scale. Phase 7 (train r1), Phase 8.6 (train r2 on filtered corpus), and Phase 9 (full-corpus align) are the hour/overnight stages.
+2. Install the MFA env with `prereqs/0_env_setup/setup_env_cpu.sh`. Re-apply the patch bundle after any env rebuild (`prereqs/0_env_setup/apply_mfa_wal_patch.sh` — adds a SQLite WAL tweak to avoid the `-j > 16` lock, a `has_words` guard around the end-of-SAT word_interval INSERT, and mirrors the SAT trainer's `uses_speaker_adaptation` flag onto the worker so the exported meta is correct).
+3. Phases 1–4 are minutes-scale. Phase 5 (train r1), Phase 8 (train r2), and Phase 9 (full-corpus align) are the overnight stages.
 
 Outputs land in `$WORK/aligned_{r1,r2}_all/<year>/<speaker>/*.TextGrid` plus per-utterance and per-word metrics in `$WORK/meta/metrics.jsonl`.
 
@@ -99,8 +134,13 @@ Outputs land in `$WORK/aligned_{r1,r2}_all/<year>/<speaker>/*.TextGrid` plus per
 | `COMMANDS.md` | **Phase-by-phase runbook.** Start here for usage. |
 | `parlaspeech_forced_alignment_plan.md` | Original scoping doc. |
 
-### `0_env_setup/`
+### `prereqs/` — environment and corpus acquisition
+
+#### `prereqs/0_env_setup/`
 Conda env spec (`mfa_cpu.yaml`), installer (`setup_env_cpu.sh`), and the MFA WAL patch that unlocks `-j 24+` without SQLite contention.
+
+#### `prereqs/1_corpus_prep/`
+Download and pre-preparation scripts sourced verbatim from the SSP (slavic-speech-pipeline) repo. Covers the full ParlaSpeech v4 release (HR, RS, SI, CZ, PL); a ParlaSpeech-v4-only trim is a pending next-pass edit. `sync_from_ssp.sh` refreshes these files from the upstream SSP `1_data_prep/` folder.
 
 ### `tools/` — stage scripts the recipes call
 
@@ -230,3 +270,21 @@ For subsequent languages (SI, RS, CZ, PL), add normalization rules to `langs.py`
 - **CZ, PL** — out of scope until HR/RS/SI are green.
 
 Trained models are intended for publication on CLARIN.SI (and likely HuggingFace) alongside the corresponding ParlaSpeech release.
+
+---
+
+## Runtime log
+
+Approximate wall-clock times per pipeline stage per language. Fill in as runs
+complete; parse from `$WORK/logs/` timestamps. Total covers Phase 1 through end
+of Phase 9 (full-corpus align).
+
+| Stage | HR | RS | SI | CZ | PL |
+|---|---|---|---|---|---|
+| Phases 1–4 (data prep, variants, validate) | | | | | |
+| Phase 5 — train r1 | | | | | |
+| Phase 6 — align r1 (corpus_train) | | | | | |
+| Phase 7 — filter | | | | | |
+| Phase 8 — train r2 | | | | | |
+| Phase 9 — align r2 (corpus_all) | | | | | |
+| **Total (Phases 1–9)** | | | | | |

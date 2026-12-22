@@ -10,41 +10,110 @@ Overnight stages are marked ⏱.
 
 ---
 
-## Setup — edit these for the target language
+## Setup
+
+Two parts:
+
+1. **Common** — set once per shell, same for every language.
+2. **Per-language** — one small block per language; pick one and source it.
+
+Derived paths (`JSONL`, `AUDIO`, `WORK`, `MFA_TMP`) are computed from the two
+blocks and don't need to be edited.
+
+### Common vars — run once
 
 ```bash
-# Language + I/O
-#
+# ── Data root ────────────────────────────────────────────────────────────────
+# Where ParlaSpeech v4 data lives.
+#   non-empty → $SSP_DIR/data/...   (e.g. an existing slavic-speech-pipeline checkout)
+#   empty/"" → ./data/              (populated when prereqs/1_corpus_prep/ has been
+#                                    run inside this repo — same layout)
 # ParlaSpeech v4 inputs are produced by the slavic-speech-pipeline (SSP) repo.
 # Re-create them with the SSP pipeline (see that repo's README) if missing.
-# Two audio roots coexist per language — pick the right one for AUDIO + AUDIO_EXT:
-#   processed_audio/ParlaSpeech-HR-v4/        .wav   (default — faster to decode, MFA-friendly)
-#   unpacked/ParlaSpeech-HR-v4-audio/         .flac  (smaller, older runs used this)
-# Keep AUDIO + AUDIO_EXT consistent with each other and with the corpus tree
-# that already exists under $WORK/corpus_all/ (check with `readlink` on one entry).
-export LANG_CODE=hr
-export JSONL=/cache/ivanp/projects/slavic-speech-pipeline/data/unpacked/ParlaSpeech-HR-v4/ParlaSpeech-HR.v4.0/ParlaSpeech-HR.v4.0.jsonl
-export AUDIO=/cache/ivanp/projects/slavic-speech-pipeline/data/processed_audio/ParlaSpeech-HR-v4
+export SSP_DIR=/cache/ivanp/projects/slavic-speech-pipeline
+export DATA_ROOT="${SSP_DIR:+$SSP_DIR/}data"
+
+# Audio format inside $DATA_ROOT/processed_audio/ParlaSpeech-<LANG>-v4/.
+# Two audio roots coexist per language:
+#   processed_audio/ParlaSpeech-<LANG>-v4/   .wav   (default — faster, MFA-friendly)
+#   unpacked/ParlaSpeech-<LANG>-v4-audio/    .flac  (smaller, older runs used this)
+# Keep AUDIO_EXT consistent with the corpus tree already under $WORK/corpus_all/
+# (check with `readlink` on one entry).
 export AUDIO_EXT=.wav
 
-# Working directories
-export WORK=ivan_dev/scratch/HR_full
+# ── Working directories (common parts) ──────────────────────────────────────
 export SCRATCH=ivan_dev/scratch
 export LLM_OUT=$SCRATCH/llm_out
+
+# ── MFA concurrency ─────────────────────────────────────────────────────────
+export JTRAIN=24     # keep low — MFA 3.x SQLite lock-contends above ~32
+export JALIGN=64     # align scales cleanly
+
+# ── LLM ─────────────────────────────────────────────────────────────────────
+export LLM_MODEL=anthropic/claude-sonnet-4.6
+export KEY_FILE=ivan_dev/secret/key.txt
+```
+
+### Per-language — pick ONE block and run it
+
+Only `LANG_CODE` differs between blocks; everything else is derived.
+
+```bash
+## HR
+export LANG_CODE=hr
+```
+
+```bash
+## RS
+export LANG_CODE=rs
+```
+
+```bash
+## SI
+export LANG_CODE=si
+```
+
+### Derived — automatic, no edits needed
+
+```bash
+export LANG_UPPER=${LANG_CODE^^}
+export JSONL="$DATA_ROOT/unpacked/ParlaSpeech-$LANG_UPPER-v4/ParlaSpeech-$LANG_UPPER.v4.0/ParlaSpeech-$LANG_UPPER.v4.0.jsonl"
+export AUDIO="$DATA_ROOT/processed_audio/ParlaSpeech-$LANG_UPPER-v4"
+export WORK=ivan_dev/scratch/${LANG_UPPER}_full
 
 # MFA scratch dir — keeps the DB + temp artifacts inside the project tree
 # instead of in ~/Documents/MFA/. Pass this to every `mfa align/train/validate`
 # via `--temporary_directory "$MFA_TMP"` so extract_metrics.py can find the DB.
 export MFA_TMP=$WORK/_mfa_tmp
-
-# MFA concurrency
-export JTRAIN=24     # keep low — MFA 3.x SQLite lock-contends above ~32
-export JALIGN=64     # align scales cleanly
-
-# LLM
-export LLM_MODEL=anthropic/claude-sonnet-4.6
-export KEY_FILE=ivan_dev/secret/key.txt
 ```
+
+---
+
+## Phase 0 — Corpus validation (JSONL sanity + descriptives)
+
+Run once per language, before anything else. `validate_corpus.py` streams the
+raw JSONL, flags schema/field anomalies, reports descriptive stats (duration,
+speakers, parties, CAP topics, sentiment, utterance/word distributions, filled
+pauses), and audits every character in `text` against the phoneme CHAR_MAP so
+you can see what the dict build will fold before you commit to it. Writes
+`report.md` + `anomalies.jsonl` + `word_dist.json` + `char_dist.json` into
+`ivan_dev/logs/validate_<lang>_<YYYYMMDD>/`.
+
+Requires `tools/phonemes/$LANG_CODE.json` (the normalisation audit skips
+gracefully if missing). Pure stdlib — no env activation needed beyond `python3`.
+
+### 0.1 — Validate corpus — minutes
+
+```bash
+python3 tools/validate_corpus.py "$JSONL" \
+    --lang     "$LANG_CODE" \
+    --phonemes "tools/phonemes/${LANG_CODE}.json" \
+    --out      "ivan_dev/logs"
+```
+
+Review `ivan_dev/logs/validate_${LANG_CODE}_*/report.md` before moving on. Zero
+`parse_error` / `missing_field` / `range_error` entries is the bar; anything
+else is a judgement call documented in `LOG.md`.
 
 ---
 
@@ -238,7 +307,7 @@ is r2 — but r1's per-utterance alignment scores are what Phase 7 uses to filte
 outliers before retraining.
 
 The patch bundle (`WAL + has_words + SAT meta`, applied by
-`0_env_setup/apply_mfa_wal_patch.sh`) must be in place before this phase and
+`prereqs/0_env_setup/apply_mfa_wal_patch.sh`) must be in place before this phase and
 Phase 8.
 
 ### 5.1 — Train r1 — multi-hour, overnight ⏱
@@ -422,3 +491,7 @@ python3 merge.py \
     --out      "$WORK/out/${LANG_CODE^^}.mfa.jsonl" \
     --model    "${LANG_CODE}_r2" 2>&1 | tee "$WORK/logs/merge.log"
 ```
+
+---
+
+Ivan Porupski · CLASSLA Lab, Jožef Stefan Institute · 2026
