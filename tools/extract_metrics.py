@@ -29,6 +29,7 @@ import math
 import os
 import sqlite3
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -342,6 +343,14 @@ def rewrite_tg_with_metrics(tg_path, word_metrics, metric_names):
     textgrid.write(str(tg_path), xmax, all_tiers)
     return None
 
+# TODO: zero-crossing nudge tier — after writing metric tiers, optionally produce
+# copies of the words (and phones) tiers with each interval boundary snapped to the
+# nearest zero crossing in the audio (±5 ms window, never more than 5 ms shift).
+# Eliminates the click artifact at hard-cut interval boundaries in Praat playback.
+# Requires a new --audio-root arg; reads the wav via soundfile per utterance, finds
+# the nearest zero crossing within ±5 ms for each boundary, writes WordsZC / PhonesZC
+# tiers below the metric tiers. Gate with --enable-zc flag (off by default).
+
 
 def sha_of_inputs(aligned_root, dbs):
     h = hashlib.sha256()
@@ -381,6 +390,8 @@ def build_tg_index(aligned_root):
 
 def main():
     a = parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
     work = Path(a.work)
     aligned_root = work / a.aligned
     meta_dir = work / "meta"
@@ -411,7 +422,8 @@ def main():
     if sentinel.exists() and not a.force:
         prev = sentinel.read_text().strip()
         if prev == cur_sha:
-            print(f"[skip] sentinel matches ({sentinel.name}); use --force to rerun")
+            print(f"[skip] sentinel matches ({sentinel.name}); use --force to rerun "
+                  f"elapsed={time.monotonic()-t0:.0f}s")
             return
 
     tg_metrics = [m.strip() for m in a.tg_metrics.split(",") if m.strip()]
@@ -513,7 +525,7 @@ def main():
 
     sentinel.write_text(cur_sha + "\n")
     print(f"[done] utterances={total_utt} tgs_written={total_tg_written} "
-          f"tg_errors={total_tg_errors} -> {jsonl_path}")
+          f"tg_errors={total_tg_errors} elapsed={time.monotonic()-t0:.0f}s -> {jsonl_path}")
 
 
 if __name__ == "__main__":

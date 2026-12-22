@@ -15,7 +15,7 @@ Adds to every record:
   mfa_score, mfa_model
 `derived` = letter time was set by rule (part of a multi-letter unit, or silent).
 """
-import argparse, collections, csv, glob, json, os, re
+import argparse, collections, csv, glob, json, os, re, time
 import textgrid
 
 SIL = {"", "sil", "sp", "<eps>", "silence"}
@@ -115,6 +115,8 @@ def main():
     ap.add_argument("--model", default="")
     ap.add_argument("--analysis", nargs="*", help="glob(s) of alignment_analysis.csv")
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     tgs = {}
     for d in a.aligned:
@@ -144,6 +146,7 @@ def main():
     if stats["units"]:
         stats["share_units_at_30ms_floor"] = round(stats["units_at_floor"] / stats["units"], 4)
     print(json.dumps(dict(stats), indent=1))
+    print(f"[done] elapsed={time.monotonic()-t0:.0f}s")
 
 
 if __name__ == "__main__":

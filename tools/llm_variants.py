@@ -39,9 +39,12 @@ import urllib.request
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # $/M tokens, approximate — update when prices shift.
+# Unknown models fall back to (0, 0), so cost estimate silently shows $0.
 PRICING = {
+    "anthropic/claude-sonnet-5.6": (3.00, 15.00),
     "anthropic/claude-sonnet-4.6": (3.00, 15.00),
     "anthropic/claude-opus-4.7":   (15.00, 75.00),
+    "anthropic/claude-opus-4.6":   (15.00, 75.00),
     "anthropic/claude-haiku-4.5":  (0.80, 4.00),
     "google/gemini-2.5-flash":     (0.30, 2.50),
     "google/gemini-2.5-pro":       (1.25, 10.00),
@@ -202,6 +205,8 @@ def main():
                     help="print cost estimate + sample prompt, no API calls")
     ap.add_argument("--key-file", default="ivan_dev/secret/key.txt")
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     kinds_wanted = set(a.kinds.split(","))
     letter_map = load_letter_map(a.letter_map)
@@ -262,7 +267,7 @@ def main():
     if a.dry_run:
         print("\n--- SAMPLE PROMPT (first batch) ---")
         print(sample_text[:2500])
-        print("\nDRY RUN — no API calls, no files written")
+        print(f"\nDRY RUN — no API calls, no files written  elapsed={time.monotonic()-t0:.0f}s")
         return
 
     if not os.path.isfile(a.key_file):
@@ -328,7 +333,7 @@ def main():
     jsonl_fp.close()
 
     actual = total_in / 1e6 * p_in + total_out / 1e6 * p_out
-    print(f"\ndone. input {total_in:,}  output {total_out:,}  actual cost ${actual:.2f}")
+    print(f"\ndone. input {total_in:,}  output {total_out:,}  actual cost ${actual:.2f}  elapsed={time.monotonic()-t0:.0f}s")
     print(f"failed keys: {len(failed)} (sample: {failed[:10]})")
     print(f"wrote to {a.out_dir}/{a.lang}_{{acr,abr,sym,num}}_llm.tsv")
 

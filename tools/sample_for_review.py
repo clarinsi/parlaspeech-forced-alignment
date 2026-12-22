@@ -39,6 +39,7 @@ import random
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 KIND_BUCKETS = ["numeral", "acronym", "abbrev", "symbol", "fp", "annotation"]
@@ -180,6 +181,8 @@ def parse_quotas(spec, default, buckets):
 
 def main():
     a = parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}", file=sys.stderr)
     random.seed(a.seed)
     work = Path(a.work)
     aligned_dir = work / a.aligned
@@ -336,6 +339,7 @@ def main():
                         str(out_dir.parent), out_dir.name], check=True)
         size_mb = os.path.getsize(tar_path) / 1e6
         print(f"      tar -> {tar_path} ({size_mb:.1f} MB)", file=sys.stderr)
+    print(f"[done] elapsed={time.monotonic()-t0:.0f}s", file=sys.stderr)
 
 
 if __name__ == "__main__":

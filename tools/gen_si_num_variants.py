@@ -37,6 +37,7 @@ import csv
 import os
 import re
 import sys
+import time
 
 from num2words import num2words
 
@@ -402,6 +403,8 @@ def main():
     ap.add_argument("--force", action="store_true",
                     help="allow overwriting existing output files")
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     if not a.dry_run:
         refuse_overwrite(a.out_gen, a.force)
@@ -451,7 +454,7 @@ def main():
     print(f"merged: {len(merged)} lines ({added} new on top of existing)")
 
     if a.dry_run:
-        print("DRY RUN -- no files written")
+        print(f"DRY RUN -- no files written  elapsed={time.monotonic()-t0:.0f}s")
         return
 
     write_pairs(a.out_gen, gen)
@@ -472,7 +475,7 @@ def main():
             for k, s in sorted(set(gen)):
                 f.write(f"{k}\t{s}\n")
         msg += f", {a.out_variants_in}"
-    print(msg)
+    print(f"{msg}  elapsed={time.monotonic()-t0:.0f}s")
 
 
 if __name__ == "__main__":

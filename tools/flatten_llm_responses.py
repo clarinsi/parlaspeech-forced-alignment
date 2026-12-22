@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import time
 
 WORD_RE = re.compile(r"^[a-zščćžđ]+$")
 
@@ -36,6 +37,8 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     if not a.dry_run and os.path.exists(a.out) and not a.force:
         sys.exit(f"refuse to overwrite {a.out}; pass --force")
@@ -70,7 +73,7 @@ def main():
           f"skipped (non-alpha or empty): {n_skipped_variants}")
 
     if a.dry_run:
-        print("DRY RUN -- no file written")
+        print(f"DRY RUN -- no file written  elapsed={time.monotonic()-t0:.0f}s")
         return
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
@@ -78,7 +81,7 @@ def main():
         f.write(f"# Flattened from {os.path.abspath(a.inp)}\n")
         for k, s in sorted(pairs):
             f.write(f"{k}\t{s}\n")
-    print(f"wrote: {a.out}")
+    print(f"wrote: {a.out}  elapsed={time.monotonic()-t0:.0f}s")
 
 
 if __name__ == "__main__":

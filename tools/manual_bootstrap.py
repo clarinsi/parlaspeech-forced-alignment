@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import time
 from collections import defaultdict
 
 KEY_RE = re.compile(r"^[a-z]+_[A-Za-z0-9_.-]+$")
@@ -109,6 +110,8 @@ def main():
     ap.add_argument("--force", action="store_true",
                     help="overwrite existing output (destroys prior manual edits)")
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     here = os.path.dirname(os.path.abspath(__file__))
     src_dir = a.src_dir or os.path.join(here, "variants_in", a.lang)
@@ -155,13 +158,13 @@ def main():
     print(f"pre-fill coverage: {with_variants}/{len(top)} keys had existing variants")
 
     if a.dry_run:
-        print("DRY RUN -- no file written")
+        print(f"DRY RUN -- no file written  elapsed={time.monotonic()-t0:.0f}s")
         return
 
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out_lines) + "\n")
-    print(f"wrote: {out_path}")
+    print(f"wrote: {out_path}  elapsed={time.monotonic()-t0:.0f}s")
 
 
 if __name__ == "__main__":

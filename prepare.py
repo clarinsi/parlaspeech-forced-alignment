@@ -13,7 +13,7 @@ Creates:
   out/meta/train.list, exclude.tsv, needs_variants.tsv, stats.json
 Only the standard library is used.
 """
-import argparse, collections, json, os, re, sys, unicodedata
+import argparse, collections, json, os, re, sys, time, unicodedata
 from langs import ABBREV, normalize_word, split_units, safe_key
 
 FP_TOKEN, FP_UNIT = "filledpause", "fp"
@@ -119,6 +119,8 @@ def main():
     ap.add_argument("--audio-ext", default="",
                     help="override the audio extension from the JSONL (e.g. .wav)")
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
     if a.variants and not os.path.isfile(a.variants):
         sys.exit(f"--variants file not found: {a.variants}")
     lang = a.lang.lower()
@@ -225,6 +227,7 @@ def main():
     st["dict_entries"] = sum(len(v) for v in lex.values()); st["variant_lines"] = nvar
     json.dump(dict(st), open(f"{a.out}/meta/stats.json", "w"), indent=1)
     print(json.dumps(dict(st), indent=1))
+    print(f"[done] elapsed={time.monotonic()-t0:.0f}s")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ import json
 import re
 import statistics
 import sys
+import time
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -211,6 +212,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path("ivan_dev/logs"),
                     help="output root directory (default: ivan_dev/logs)")
     args = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     if not args.jsonl.exists():
         print(f"[error] file not found: {args.jsonl}", file=sys.stderr)
@@ -678,7 +681,7 @@ def main() -> int:
     # -----------------------------------------------------------------------
     print(f"\n[done]  {n_records:,} records · {total_h:.2f} h · "
           f"{len(all_anomalies):,} anomaly entries "
-          f"({n_anomaly_recs:,} records affected)")
+          f"({n_anomaly_recs:,} records affected)  elapsed={time.monotonic()-t0:.0f}s")
     print(f"        {out_dir}/")
     for f in ("report.md", "anomalies.jsonl", "word_dist.json", "char_dist.json"):
         print(f"          {f}")

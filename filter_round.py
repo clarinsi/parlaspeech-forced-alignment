@@ -10,7 +10,7 @@ Reads MFA's alignment_analysis.csv (written by `mfa align`), drops the lowest
 phone-duration deviation, then symlinks the kept segments into corpus_train2/.
 Column names are detected loosely, since they differ slightly between MFA versions.
 """
-import argparse, csv, glob, os
+import argparse, csv, glob, os, time
 
 
 def pick(cols, *cands):
@@ -32,6 +32,8 @@ def main():
     ap.add_argument("--drop-ll", type=float, default=0.05)
     ap.add_argument("--drop-dev", type=float, default=0.05)
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     rows = list(csv.DictReader(open(a.analysis, encoding="utf-8")))
     cols = list(rows[0].keys())
@@ -74,7 +76,7 @@ def main():
         n += 1
     open(f"{a.work}/meta/train_round2.list", "w").write("\n".join(keep) + "\n")
     open(f"{a.work}/meta/dropped_round1.list", "w").write("\n".join(sorted(bad)) + "\n")
-    print(f"train {len(train)}  aligned {len(aligned & set(train))}  dropped {len(bad)}  kept {n}")
+    print(f"train {len(train)}  aligned {len(aligned & set(train))}  dropped {len(bad)}  kept {n}  elapsed={time.monotonic()-t0:.0f}s")
 
 
 if __name__ == "__main__":

@@ -281,10 +281,11 @@ of Phase 9 (full-corpus align).
 
 | Stage | HR | RS | SI | CZ | PL |
 |---|---|---|---|---|---|
-| Phases 1–4 (data prep, variants, validate) | | | | | |
-| Phase 5 — train r1 | | | | | |
-| Phase 6 — align r1 (corpus_train) | | | | | |
-| Phase 7 — filter | | | | | |
-| Phase 8 — train r2 | | | | | |
-| Phase 9 — align r2 (corpus_all) | | | | | |
-| **Total (Phases 1–9)** | | | | | |
+| Phases 1–4 (data prep, variants, validate) | ~40 min | | | | |
+| — Phase 4.2 validate alone | | | 4,216 s (~70 min) | | |
+| Phase 5 — train r1 | 34.3 h | | | | |
+| Phase 6 — align r1 (corpus_train) | 21.8 h | | | | |
+| Phase 7 — filter | <1 min | | | | |
+| Phase 8 — train r2 | 27.0 h | | | | |
+| Phase 9 — align r2 (corpus_all) | in progress | | | | |
+| **Total (Phases 1–9)** | pending | | | | |

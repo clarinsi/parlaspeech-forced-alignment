@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 from collections import defaultdict
 
 KEY_RE = re.compile(r"^-?[a-z]+_[A-Za-z0-9_.-]+$")
@@ -115,6 +116,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
+    t0 = time.monotonic()
+    print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     here = os.path.dirname(os.path.abspath(__file__))
     repo = os.path.dirname(here)
@@ -184,14 +187,14 @@ def main():
     print(f"final: {n_keys} keys, {len(final)} variants")
 
     if a.dry_run:
-        print("DRY RUN -- no file written")
+        print(f"DRY RUN -- no file written  elapsed={time.monotonic()-t0:.0f}s")
         return
 
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         for k, s in final:
             f.write(f"{k}\t{s}\n")
-    print(f"wrote: {out_path}")
+    print(f"wrote: {out_path}  elapsed={time.monotonic()-t0:.0f}s")
 
 
 if __name__ == "__main__":

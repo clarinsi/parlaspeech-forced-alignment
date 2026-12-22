@@ -85,6 +85,9 @@ export WORK=ivan_dev/scratch/${LANG_UPPER}_full
 # instead of in ~/Documents/MFA/. Pass this to every `mfa align/train/validate`
 # via `--temporary_directory "$MFA_TMP"` so extract_metrics.py can find the DB.
 export MFA_TMP=$WORK/_mfa_tmp
+
+# Logs dir — every `tee` below writes here, so create it once.
+mkdir -p "$WORK/logs"
 ```
 
 ---
@@ -128,7 +131,6 @@ Generates `needs_variants.tsv`, dictionary without numeral/acronym fills, and
 the full symlink tree under `corpus_train/` and `corpus_all/<year>/`.
 
 ```bash
-mkdir -p "$WORK/logs"
 python3 prepare.py \
     --jsonl       "$JSONL" \
     --lang        "$LANG_CODE" \
@@ -153,7 +155,7 @@ Emits `tools/variants_in/$LANG_CODE/10_rule.tsv` (contract-shaped, consumed
 directly by the Phase 3 merger).
 
 ```bash
-mkdir -p "$WORK/logs" "tools/variants_in/$LANG_CODE"
+mkdir -p "tools/variants_in/$LANG_CODE"
 python3 tools/gen_${LANG_CODE}_num_variants.py \
     --needs            "$WORK/meta/needs_variants.tsv" \
     --out-gen          "$SCRATCH/${LANG_CODE}_num_generated.tsv" \
@@ -201,7 +203,6 @@ head -20 "$LLM_OUT/${LANG_CODE}_num_llm.tsv"
 ### 2.4 — LLM full run (~$5–10 on Sonnet 5.6)
 
 ```bash
-mkdir -p "$WORK/logs"
 python3 tools/llm_variants.py \
     --needs      "$WORK/meta/needs_variants.tsv" \
     --unmatched  "$SCRATCH/${LANG_CODE}_num_unmatched.tsv" \
@@ -230,8 +231,11 @@ Seeds `tools/variants_in/$LANG_CODE/30_manual.jsonl` from the top-100 keys in
 `needs_variants.tsv`, each pre-populated with the current rule+LLM merge so you
 review against a concrete baseline. Edit by hand, then proceed to Phase 3.
 
+Available flags: `--dry-run` (preview what would be seeded, no write);
+`--force` (re-seed an existing file — **clobbers prior manual edits**).
+
 ```bash
-python3 tools/manual_bootstrap.py --lang "$LANG_CODE" --work "$WORK" --dry-run
+python3 tools/manual_bootstrap.py --lang "$LANG_CODE" --work "$WORK"
 # Then edit tools/variants_in/$LANG_CODE/30_manual.jsonl if desired.
 ```
 
@@ -242,24 +246,26 @@ python3 tools/manual_bootstrap.py --lang "$LANG_CODE" --work "$WORK" --dry-run
 Unions all `tools/variants_in/$LANG_CODE/*.{tsv,jsonl}` with priority by
 filename prefix and honours `-key` suppress-lines. Then rewrites the dictionary.
 
-### 3.1 — Merge variants (dry-run)
+### 3.1 — Merge variants → `variants/$LANG_CODE.tsv`
+
+Same command, two flags:
+- `--dry-run` previews adds/removes per source, writes nothing.
+- bare command writes on first run; `--force` is only needed to overwrite an
+  existing `variants/$LANG_CODE.tsv`.
 
 ```bash
+# Preview (no write)
 python3 tools/merge_variants.py --lang "$LANG_CODE" --dry-run
-```
 
-### 3.2 — Merge variants (commit) → `variants/$LANG_CODE.tsv`
-
-```bash
+# Commit
 python3 tools/merge_variants.py --lang "$LANG_CODE" --force
 ```
 
-### 3.3 — Prepare pass 2 (with variants) — minutes
+### 3.2 — Prepare pass 2 (with variants) — minutes
 
 Rewrites the dictionary to include all merged variants.
 
 ```bash
-mkdir -p "$WORK/logs"
 python3 prepare.py \
     --jsonl       "$JSONL" \
     --lang        "$LANG_CODE" \
@@ -276,8 +282,10 @@ python3 prepare.py \
 
 ### 4.1 — Symlink preflight
 
-All three counts must be 0 before continuing. A non-zero count means dead
-symlinks — fix the audio root before training.
+Every printed count must be 0 before continuing. A non-zero count means dead
+symlinks — fix the audio root before training. The loop skips dirs that don't
+exist yet: first pass (before filter) reports `corpus_train` + `corpus_all`;
+`corpus_train2` only appears after Phase 7 and gets its own preflight at 7.2.
 
 ```bash
 for C in corpus_train corpus_train2 corpus_all; do
@@ -287,12 +295,11 @@ for C in corpus_train corpus_train2 corpus_all; do
 done
 ```
 
-### 4.2 — Validate — minutes (MFA also runs a short monophone sanity-train, ~30 min)
+### 4.2 — Validate — 40–90 min (MFA runs a monophone sanity-train; scales with corpus size: SI 1.1 M segs → ~70 min)
 
 A `Sound file read errors` line in the log means dead symlinks — see 4.1.
 
 ```bash
-mkdir -p "$WORK/logs"
 mfa validate "$WORK/corpus_train" "$WORK/dict/${LANG_CODE}.dict" \
     --temporary_directory "$MFA_TMP" \
     -j "$JTRAIN" --clean 2>&1 | tee "$WORK/logs/validate.log"
@@ -316,7 +323,6 @@ Phase 8.
 pass. If it still lock-dies, drop to `-j 16`.
 
 ```bash
-mkdir -p "$WORK/logs"
 mfa train "$WORK/corpus_train" "$WORK/dict/${LANG_CODE}.dict" \
     "$WORK/models/${LANG_CODE}_r1.zip" \
     --temporary_directory "$MFA_TMP" \
@@ -339,7 +345,6 @@ Aligns `corpus_train` with the r1 model. The resulting
 ### 6.1 — Align `corpus_train` with r1 — hours ⏱
 
 ```bash
-mkdir -p "$WORK/logs"
 mfa align "$WORK/corpus_train" "$WORK/dict/${LANG_CODE}.dict" \
     "$WORK/models/${LANG_CODE}_r1.zip" \
     "$WORK/aligned_r1" \
@@ -359,7 +364,6 @@ kept segments into `corpus_train2/` for retraining.
 ### 7.1 — Filter r1 alignments → `corpus_train2` — minutes
 
 ```bash
-mkdir -p "$WORK/logs"
 python3 filter_round.py \
     --work     "$WORK" \
     --analysis "$WORK/aligned_r1/alignment_analysis.csv" \
@@ -388,7 +392,6 @@ Same knobs as 5.1. Adds `--output_format long_textgrid` because `mfa train`
 emits intermediate alignments too.
 
 ```bash
-mkdir -p "$WORK/logs"
 mfa train "$WORK/corpus_train2" "$WORK/dict/${LANG_CODE}.dict" \
     "$WORK/models/${LANG_CODE}_r2.zip" \
     --temporary_directory "$MFA_TMP" \
@@ -415,7 +418,6 @@ HR-full r1 finished in ~21.8 h; r2 is similar.
 ### 9.1 — Align `corpus_all` with r2 — hours, the big one ⏱
 
 ```bash
-mkdir -p "$WORK/logs"
 mfa align "$WORK/corpus_all" "$WORK/dict/${LANG_CODE}.dict" \
     "$WORK/models/${LANG_CODE}_r2.zip" \
     "$WORK/aligned_r2_all" \
@@ -425,22 +427,22 @@ mfa align "$WORK/corpus_all" "$WORK/dict/${LANG_CODE}.dict" \
 ```
 
 If you only have r1, swap `_r2` → `_r1` and `aligned_r2_all` → `aligned_r1_all`
-throughout — 10.1–10.4 also key off those names, so swap consistently.
+throughout — 10.1–10.3 also key off those names, so swap consistently.
 
 ---
 
 ## Phase 10 — Postprocess & QA
 
-### 10.1 — Extract per-utterance and per-word metrics — minutes
+### 10.1 — Extract per-utterance and per-word metrics — 10–30 min (scales with corpus size)
 
 Pulls MFA's per-word log-likelihoods and duration deviations from the DB,
-writes `meta/metrics.jsonl`, and appends `_log_likelihood` +
-`_duration_deviation` tiers to every aligned TG for in-Praat triage.
+writes `meta/metrics.jsonl`, and appends `LogLikelihood` +
+`DurationDeviation` tiers to every aligned TG for in-Praat triage.
+Tier names are CamelCase — Praat renders anything after `_` as a subscript.
 Auto-discovers the DB at `$MFA_TMP/corpus_all/corpus_all.db`; override with
 `--mfa-db <path>` or `--corpus-name <name>` if needed.
 
 ```bash
-mkdir -p "$WORK/logs"
 python3 tools/extract_metrics.py \
     --work         "$WORK" \
     --aligned      aligned_r2_all \
@@ -448,22 +450,7 @@ python3 tools/extract_metrics.py \
     --force 2>&1 | tee "$WORK/logs/extract_metrics.log"
 ```
 
-### 10.2 — Rewrite TGs to 3-tier shape (legacy / optional)
-
-Superseded by 10.1: `extract_metrics.py` already appends metric tiers in-place
-(archiving each original to `<tg>.orig`). Keep as a fallback for the flat 3-tier
-layout.
-
-```bash
-mkdir -p "$WORK/logs"
-python3 tools/rewrite_tgs.py \
-    --tokens     "$WORK/meta/tokens.jsonl" \
-    --aligned-in "$WORK/aligned_r2_all" \
-    --out        "$WORK/aligned_r2_all_rewritten" \
-    --force 2>&1 | tee "$WORK/logs/rewrite_tgs.log"
-```
-
-### 10.3 — Smart sample for Praat review — minutes
+### 10.2 — Smart sample for Praat review — minutes
 
 Priority-fills buckets (worst, numeral, acronym, abbrev, symbol, annotation,
 best, fp) with one physical file per key and all applicable bucket tags in
@@ -474,13 +461,13 @@ per-utterance LL.
 python3 tools/sample_for_review.py \
     --work        "$WORK" \
     --aligned     aligned_r2_all \
-    --out         "$SCRATCH/review_sample_r2" \
+    --out         "$WORK/review_sample_r2" \
     --per-bucket  20 \
     --metrics     "$WORK/meta/metrics.jsonl" \
     --tarball
 ```
 
-### 10.4 — Merge back into enriched JSONL (optional)
+### 10.3 — Merge back into enriched JSONL (optional)
 
 ```bash
 python3 merge.py \
@@ -490,6 +477,35 @@ python3 merge.py \
     --analysis "$WORK/aligned_r2_all/alignment_analysis.csv" \
     --out      "$WORK/out/${LANG_CODE^^}.mfa.jsonl" \
     --model    "${LANG_CODE}_r2" 2>&1 | tee "$WORK/logs/merge.log"
+```
+
+### 10.4 — Trim `_mfa_tmp` fat — do after Phase 10.1 (default)
+
+MFA never purges `_mfa_tmp` after a run — `--clean` only wipes it at the
+**start** of the next one. After Phase 10.1 has written `meta/metrics.jsonl`,
+the MFCCs + alignment arks are no longer needed. Keep the SQLite DB in case
+extract_metrics has to re-run (e.g. the zero-crossing nudge tier — see
+`tools/extract_metrics.py` TODO).
+
+```bash
+find "$MFA_TMP" -mindepth 1 ! -name "*.db" -delete 2>/dev/null
+find "$MFA_TMP" -type d -empty -delete 2>/dev/null
+du -sh "$MFA_TMP"
+```
+
+### 10.5 — Full wipe `_mfa_tmp` — do at the very end, once all outputs are rescued
+
+Final cleanup for a language. Only after every published artifact is safely on
+disk (or uploaded elsewhere) and all training + alignment work is done:
+
+- `$WORK/models/${LANG_CODE}_r2.zip` — published acoustic model
+- `$WORK/aligned_r2_all/` — published TextGrids (incl. metric tiers)
+- `$WORK/out/${LANG_UPPER}.mfa.jsonl` — enriched JSONL (Phase 10.3)
+- `$WORK/meta/metrics.jsonl` — per-utterance metrics
+- `$WORK/dict/${LANG_CODE}.dict` — published dictionary
+
+```bash
+rm -rf "$MFA_TMP"
 ```
 
 ---
