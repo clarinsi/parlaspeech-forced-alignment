@@ -32,6 +32,34 @@ from scan_v3v4 import (  # noqa: E402
 )
 
 
+TIER_BOUNDS = [
+    ("fine",         50.0,   200.0),
+    ("coarse",      200.0,   500.0),
+    ("catastrophic", 500.0, float("inf")),
+]
+
+
+def tier_of(max_abs_ms):
+    for name, lo, hi in TIER_BOUNDS:
+        if lo <= max_abs_ms < hi:
+            return name
+    return TIER_BOUNDS[-1][0]
+
+
+def has_repeated_tokens(v3_wa):
+    """True if any (lowercased) word text appears >1 times in v3_wa.
+    Position-pairing collisions ride on this signal."""
+    seen = set()
+    for w in v3_wa or []:
+        t = (w.get("text") or "").lower()
+        if not t:
+            continue
+        if t in seen:
+            return True
+        seen.add(t)
+    return False
+
+
 def collect_needed_ids(map_path, min_delta_ms, require_exact):
     """Pass 1: stream the map, keep rows worth inspecting per-word.
 
@@ -196,12 +224,23 @@ def main():
                          "Also used to pre-filter whole utterances via "
                          "r2_vs_v3.max_start_s / max_end_s. Default 50.")
     ap.add_argument("--limit", type=int, default=500,
-                    help="cap output rows (0 = no cap). Default 500.")
+                    help="global cap on output rows (0 = no cap). "
+                         "Ignored when --per-tier is set. Default 500.")
+    ap.add_argument("--per-tier", type=int, default=None,
+                    help="cap per tier (fine 50-200ms, coarse 200-500ms, "
+                         "catastrophic 500ms+). When set, output is a "
+                         "balanced mix across tiers; --limit is ignored. "
+                         "Typical: 500 (-> 1500 total).")
     ap.add_argument("--sort-by", choices=("max_delta", "utterance_sum"),
                     default="max_delta",
-                    help="max_delta: rank word rows globally by max_abs. "
-                         "utterance_sum: rank utterances by cumulative "
-                         "max_abs then flatten in-utt by max_abs desc.")
+                    help="within each tier (or globally if --per-tier off): "
+                         "max_delta ranks word rows by max_abs; "
+                         "utterance_sum ranks utterances by cumulative "
+                         "max_abs then flattens in-utt by max_abs desc.")
+    ap.add_argument("--sidecar-repeated", type=Path, default=None,
+                    help="also write rows where the v3 text has repeated "
+                         "word tokens (position-pairing is unreliable there). "
+                         "Default: <out stem>.repeated.jsonl")
     ap.add_argument("--require-exact", action="store_true",
                     help="restrict to map entries with match_status=exact")
     ap.add_argument("--audio-ext", default="",
@@ -278,6 +317,7 @@ def main():
         text, dur, _ = v4_meta_by_id.get(v4_id, (None, None, None))
         full_r2_words = [[strip_prefix(l), round(float(s), 4), round(float(e), 4)]
                          for s, e, l in r2_words]
+        utt_repeated = has_repeated_tokens(v3_wa)
 
         for w in per_words:
             all_divs.append({
@@ -287,6 +327,8 @@ def main():
                 "parent": rec.get("parent", ""),
                 "word": w["word"],
                 "word_idx": w["word_idx"],
+                "tier": tier_of(w["deltas_ms"]["max_abs"]),
+                "utt_has_repeated_tokens": utt_repeated,
                 "v3": w["v3"],
                 "r1": w["r1"],
                 "r2": w["r2"],
@@ -306,32 +348,57 @@ def main():
     print(f"       pairing done: utts={n_utts_with_divs:,}  "
           f"divergent words={n_words:,}  missing r2 TG={n_no_tg:,}")
 
-    if a.sort_by == "max_delta":
-        all_divs.sort(key=lambda d: d["deltas_ms"]["max_abs"], reverse=True)
-    else:
+    def _rank_within(group):
+        if a.sort_by == "max_delta":
+            return sorted(group,
+                          key=lambda d: d["deltas_ms"]["max_abs"], reverse=True)
         by_utt = {}
-        for d in all_divs:
+        for d in group:
             by_utt.setdefault(d["utterance_id"], []).append(d)
-        ranked = sorted(
+        ranked_utts = sorted(
             by_utt.items(),
             key=lambda kv: sum(w["deltas_ms"]["max_abs"] for w in kv[1]),
             reverse=True,
         )
-        all_divs = []
-        for _, words in ranked:
+        out = []
+        for _, words in ranked_utts:
             words.sort(key=lambda d: d["deltas_ms"]["max_abs"], reverse=True)
-            all_divs.extend(words)
+            out.extend(words)
+        return out
 
-    out_rows = all_divs[:a.limit] if a.limit else all_divs
+    if a.per_tier:
+        out_rows = []
+        tier_stats = {}
+        for name, _, _ in TIER_BOUNDS:
+            group = [d for d in all_divs if d["tier"] == name]
+            ranked = _rank_within(group)
+            kept = ranked[:a.per_tier]
+            out_rows.extend(kept)
+            tier_stats[name] = (len(group), len(kept))
+        print("       per-tier slice (--per-tier={}):".format(a.per_tier))
+        for name, (pool, kept) in tier_stats.items():
+            print(f"         {name:<13} pool={pool:,}  kept={kept:,}")
+    else:
+        ranked = _rank_within(all_divs)
+        out_rows = ranked[:a.limit] if a.limit else ranked
 
     with out_path.open("w", encoding="utf-8") as f:
         for d in out_rows:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
+    sidecar_path = a.sidecar_repeated or out_path.with_suffix(
+        ".repeated" + out_path.suffix)
+    rep_rows = [d for d in out_rows if d.get("utt_has_repeated_tokens")]
+    with sidecar_path.open("w", encoding="utf-8") as f:
+        for d in rep_rows:
+            f.write(json.dumps(d, ensure_ascii=False) + "\n")
+
     utts_touched = len({d["utterance_id"] for d in out_rows})
     print(f"       -> {out_path}")
+    print(f"       -> {sidecar_path}  (repeated-token rows: {len(rep_rows):,})")
     print(f"[done] divergences_written={len(out_rows):,}/{len(all_divs):,}  "
           f"utts_touched={utts_touched:,}  "
+          f"repeated_tokens={len(rep_rows):,}  "
           f"elapsed={time.monotonic()-t0:.0f}s")
 
 
