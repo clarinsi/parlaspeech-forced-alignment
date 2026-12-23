@@ -162,6 +162,12 @@ Development notes, session log, and scratch artifacts live under `ivan_dev/` (gi
 
 ---
 
+## Dict key naming — why `acr_` / `num_` / `abr_` / `sym_` prefixes
+
+The dictionary and LAB files use prefixed keys — `acr_hdz`, `num_280`, `abr_dr`, `sym_percent` — to force disambiguation at the lookup level. MFA picks pronunciations by key, so without the prefix the acronym "MOST" (Croatian party) and the word "most" (bridge) would collide into a single dict entry and the aligner would guess per-occurrence. The prefix makes each category its own entry, and `prepare.py` writes the prefixed form into the LAB so MFA aligns the correct variant set.
+
+---
+
 ## The variant-input contract
 
 Any new source — rule generator, LLM, Whisper-lattice harvester, human — drops a file in `tools/variants_in/<lang>/<NN>_<source>.{tsv,jsonl}`. `NN` is a 2-digit priority (higher overrides lower on `suppress`). The merger handles both formats.
@@ -282,10 +288,10 @@ of Phase 9 (full-corpus align).
 | Stage | HR | RS | SI | CZ | PL |
 |---|---|---|---|---|---|
 | Phases 1–4 (data prep, variants, validate) | ~40 min | | | | |
-| — Phase 4.2 validate alone | | | 4,216 s (~70 min) | | |
+| — Phase 4.2 validate alone | | | ~70 min | | |
 | Phase 5 — train r1 | 34.3 h | | | | |
 | Phase 6 — align r1 (corpus_train) | 21.8 h | | | | |
 | Phase 7 — filter | <1 min | | | | |
 | Phase 8 — train r2 | 27.0 h | | | | |
-| Phase 9 — align r2 (corpus_all) | in progress | | | | |
-| **Total (Phases 1–9)** | pending | | | | |
+| Phase 9 — align r2 (corpus_all) | 20.3 h | | | | |
+| **Total (Phases 1–9)** | **~105 h** | | | | |

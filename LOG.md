@@ -10,6 +10,37 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-23 10:46 · scan_v3v4 sample packer — tiered by word count
+
+- **what:** `tools/scan_v3v4.py` sample selection now packs per-threshold
+  best+worst buckets instead of a single global 10+10. New `--word-thresholds`
+  (default `5 10`) filters the scored pool by `r2_vs_v3.n_mfa_words >= T`
+  before picking `--n-samples` (default 5) best and worst per tier. Default
+  output: 20 TGs total (`ge5_best`, `ge5_worst`, `ge10_best`, `ge10_worst`).
+  Manifest gains `n_mfa_words_r2` column.
+- **where:** `tools/scan_v3v4.py` (CLI, selection loop, manifest row, docstring).
+- **why:** previous `v3v4_samples.tar.gz` was dominated by 1-word utterances
+  and visually unreviewable. Tiered pack ensures every bucket has utterances
+  long enough to inspect in Praat.
+- **next:** re-run on HR map (remote; Ivan to launch). Review the pack; decide
+  whether to also add a `--only-tier` or export-contexts variant for the
+  disfluency failure-mode study (priority #2).
+
+---
+
+## 2026-12-22 · HR LLM variant run — actual cost on Sonnet 5.6
+
+- **what:** HR full-batch LLM variants run (acr+abr+sym, num via unmatched)
+  completed on `anthropic/claude-sonnet-5.6`. **Actual cost: $8.17.**
+- **why log:** script's up-front estimate was rough (uses first-batch token size
+  × n_batches), diverges from actual once response variance is factored in.
+  Recording the real number so we have calibration for RS/SI pricing budgets.
+- **next:** fold a sampled context block into the LLM prompt (40 words before +
+  token + 40 words after, ~10–20 contexts per key) — see today's planning
+  entry below.
+
+---
+
 ## 2026-12-21 · ICM adoption — COMMANDS.md restructure + scaffolding
 
 - **what:** renamed `RECIPES.md` → `COMMANDS.md`; restructured 11 flat phases
