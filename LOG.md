@@ -10,6 +10,31 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-23 16:56 · README fixes + align-QC tool handover drafted
+
+- **what:** (1) README dict-key section rewritten to acknowledge HR's
+  689 real acr_↔bare-word collisions (confirmed by grep against
+  `$WORK/dict/hr.dict`); earlier draft framed prefixes as "mostly
+  bookkeeping" which turned out wrong. (2) Added a "Filled-pause
+  handling — how `fp` reaches MFA" section explaining the dict entry
+  (`filledpause<TAB>fp`) + the timing-aware `insert_fps` injection
+  that places `filledpause` tokens between text tokens per fp midpoint
+  vs ASR-start of surrounding words. (3) Drafted `ivan_dev/handovers/
+  align_qc_handover.md` — self-contained prompt for a fresh Claude
+  session to build `tools/collect_divergences.py` (producer) +
+  `tools/align_qc.py` (curator loop, fp_qc.py-style terminal UI).
+  Tool is for building GOLD per-word intervals from biggest v3↔r2
+  disagreements; 50ms min delta, curator-only, single user.
+- **why:** sample-pack review surfaced that v3 Kaldi is ALSO forward-grabby
+  on cough/mic-hit→speech utterances — not ground truth. Need curated
+  gold set to properly evaluate r2 and drive the Path C failure-mode
+  study. Ivan prefers this done in a fresh session.
+- **next:** Ivan copies the handover into a new Claude instance to
+  implement. Once `divergences.jsonl` + `align_qc.py` exist, do a first
+  pass of ~100 word pairs to calibrate thresholds.
+
+---
+
 ## 2026-12-23 10:46 · scan_v3v4 sample packer — tiered by word count
 
 - **what:** `tools/scan_v3v4.py` sample selection now packs per-threshold

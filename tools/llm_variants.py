@@ -17,6 +17,13 @@ Inputs that feed this script:
 - `--needs`      needs_variants.tsv  (from prepare.py)
 - `--unmatched`  unmatched.tsv       (from gen_<lang>_num_variants.py, optional)
 - `--letter-map` tools/letters/<lang>.json  (used to build the acronym hint)
+- `--contexts`   contexts.jsonl      (from tools/collect_contexts.py, optional)
+                 per-key utterance windows that let the model see case/number
+                 usage. If missing a key, that key simply gets no contexts.
+- `--prior-variants` one or more TSVs of previously-emitted `key\tvariant`
+                 lines (rule-based output, earlier LLM runs, manual seeds).
+                 Shown to the model so it refines/extends rather than starts
+                 cold. Capped per key by --max-prior-variants.
 
 Outputs (in `--out-dir`):
 - `<lang>_acr_llm.tsv`,  `<lang>_abr_llm.tsv`,
@@ -105,6 +112,15 @@ def build_messages(entries, lang, letter_map):
         "    means this is not an acronym — treat as word/compound.\n"
         "Numerals with letters (e.g. COVID-19 → 'kovid devetnaest') are expected.\n"
         "\n"
+        "Extra signals (optional per target):\n"
+        "  - 'context:' lines show the target as used in real sentences, with the\n"
+        "    target wrapped in [brackets]. Use them to pick case/number forms that\n"
+        "    actually occur. Contexts are raw text and may contain typos — treat as\n"
+        "    informative, not authoritative.\n"
+        "  - 'prior:' lines are previously-generated variants for this key. Treat\n"
+        "    them as a starting proposal: keep what's correct, drop errors, add any\n"
+        "    missing natural forms. Do NOT just echo them back.\n"
+        "\n"
         "OUTPUT FORMAT, STRICT (no commentary, no extra lines):\n"
         "key=<target key>\n"
         "<variant 1>\n"
@@ -118,6 +134,14 @@ def build_messages(entries, lang, letter_map):
     for e in entries:
         hint = e["hint"] or "n/a"
         lines.append(f"key={e['key']}  orig={e['orig']!r}  hint={hint}")
+        for ctx in e.get("contexts") or ():
+            before = ctx.get("before", "")
+            token = ctx.get("token", e["orig"])
+            after = ctx.get("after", "")
+            snippet = " ".join(x for x in (before, f"[{token}]", after) if x)
+            lines.append(f"  context: {snippet}")
+        for v in e.get("prior") or ():
+            lines.append(f"  prior: {v}")
     user_msg = (
         "Produce pronunciations for the following targets, one target per key= block,\n"
         "separated by '---'. Lowercase letters (and ščćžđ) only, plus spaces between\n"
@@ -199,6 +223,15 @@ def main():
     ap.add_argument("--limit", type=int, default=0,
                     help="cap number of targets (sorted by count desc). 0 = all")
     ap.add_argument("--batch-size", type=int, default=15)
+    ap.add_argument("--contexts", default=None,
+                    help="contexts.jsonl from tools/collect_contexts.py "
+                         "(optional per-key utterance windows)")
+    ap.add_argument("--max-contexts", type=int, default=20,
+                    help="cap contexts shown per key (default: 20)")
+    ap.add_argument("--prior-variants", nargs="+", default=None,
+                    help="one or more TSVs of prior key\\tvariant lines")
+    ap.add_argument("--max-prior-variants", type=int, default=10,
+                    help="cap prior variants shown per key (default: 10)")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true",
@@ -247,6 +280,50 @@ def main():
     if not rows:
         print("nothing to do.")
         return
+
+    ctx_map = {}
+    if a.contexts:
+        with open(a.contexts, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                ctx_map[rec["key"]] = rec.get("contexts") or []
+        print(f"contexts loaded for {sum(1 for v in ctx_map.values() if v):,} "
+              f"keys (file has {len(ctx_map):,})")
+
+    prior_map = {}
+    if a.prior_variants:
+        for path in a.prior_variants:
+            if not os.path.isfile(path):
+                print(f"  prior-variants skipped (not found): {path}")
+                continue
+            n = 0
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    line = line.rstrip("\n")
+                    if not line or line.startswith("#") or "\t" not in line:
+                        continue
+                    k, v = line.split("\t", 1)
+                    prior_map.setdefault(k, []).append(v)
+                    n += 1
+            print(f"  prior-variants {path}: {n:,} lines")
+        for k in prior_map:
+            # Preserve first-seen order; dedupe.
+            seen, keep = set(), []
+            for v in prior_map[k]:
+                if v not in seen:
+                    seen.add(v)
+                    keep.append(v)
+            prior_map[k] = keep
+        print(f"  prior-variants cover {len(prior_map):,} keys")
+
+    for r in rows:
+        if ctx_map:
+            r["contexts"] = (ctx_map.get(r["key"]) or [])[:a.max_contexts]
+        if prior_map:
+            r["prior"] = (prior_map.get(r["key"]) or [])[:a.max_prior_variants]
 
     # Cost estimate (uses the first batch as a size proxy).
     first_batch = rows[:min(a.batch_size, len(rows))]
@@ -300,6 +377,8 @@ def main():
                 jsonl_fp.write(json.dumps({
                     "key": r["key"], "orig": r["orig"], "kind": r["kind"],
                     "hint": r["hint"], "count": r["count"], "variants": [],
+                    "n_contexts": len(r.get("contexts") or []),
+                    "n_prior": len(r.get("prior") or []),
                     "model": a.model, "lang": a.lang, "timestamp": ts,
                     "error": str(e),
                 }, ensure_ascii=False) + "\n")
@@ -314,6 +393,8 @@ def main():
             jsonl_fp.write(json.dumps({
                 "key": r["key"], "orig": r["orig"], "kind": r["kind"],
                 "hint": r["hint"], "count": r["count"], "variants": variants,
+                "n_contexts": len(r.get("contexts") or []),
+                "n_prior": len(r.get("prior") or []),
                 "model": a.model, "lang": a.lang, "timestamp": ts,
             }, ensure_ascii=False) + "\n")
             if not variants:

@@ -164,7 +164,25 @@ Development notes, session log, and scratch artifacts live under `ivan_dev/` (gi
 
 ## Dict key naming — why `acr_` / `num_` / `abr_` / `sym_` prefixes
 
-The dictionary and LAB files use prefixed keys — `acr_hdz`, `num_280`, `abr_dr`, `sym_percent` — to force disambiguation at the lookup level. MFA picks pronunciations by key, so without the prefix the acronym "MOST" (Croatian party) and the word "most" (bridge) would collide into a single dict entry and the aligner would guess per-occurrence. The prefix makes each category its own entry, and `prepare.py` writes the prefixed form into the LAB so MFA aligns the correct variant set.
+The dictionary and LAB files use prefixed keys — `acr_HDZ`, `num_280`, `abr_dr`, `sym_percent`. **MFA itself has no notion of the prefix**; the prefix is a surface-category routing tag inside the `prepare.py → dict → LAB` pipeline. `prepare.py tokens_of()` classifies each whitespace token by shape (uppercase 2+ letters → `acr_`, digit-containing → `num_`, period + known abbrev → `abr_`, symbol-containing → `sym_`, else bare word) and writes the prefixed key into the LAB. MFA then builds an FST per LAB token against *only* that key's pronunciations.
+
+What this buys:
+- **Isolation for homograph collisions** — if a letter-spelled acronym shares its lowercased form with a real word (e.g. a hypothetical "POT" acronym read "po te" colliding with the noun `pot`), the prefix keeps their pronunciations separate so MFA doesn't pick the wrong one per occurrence. The collision count is non-trivial in practice: HR has **689** acronym keys whose lowercased form is also a bare-word dict key — these are real routing decisions the prefix is making.
+- **Variant-generation scoping** — `llm_variants.py` sees `acr_HDZ` and knows to emit letter-spells + case endings, not generic word declensions.
+- **Audit clarity** — `grep ^acr_ dict/<lang>.dict` lists every acronym at a glance.
+
+For acronyms with no lowercase homograph (HDZ, SDP, HRT, OECD…) the prefix is just bookkeeping — there's no collision to protect against. But since the classifier runs on every token regardless, this is near-free; the 689 real collisions justify keeping the scheme.
+
+---
+
+## Filled-pause handling — how `fp` reaches MFA
+
+Filled pauses are propagated into both the dict and the LAB via a timing-aware injection in `prepare.py`.
+
+- **Dict side**: one entry, `filledpause<TAB>fp`. "filledpause" is a word with exactly one pronunciation, which is one phoneme named `fp`.
+- **LAB side**: for each utterance, `prepare.insert_fps()` walks the text tokens in order, computes each token's ASR start time from the overlapping ASR words in `e["words"]`, sorts the fps from `e["filled_pauses"]` by `time_s`, and inserts a `filledpause` token into the LAB **before** the first text token whose ASR start is ≥ the fp's midpoint. Trailing fps land at the end.
+
+The injection is **position-aware**: an fp whose midpoint falls between words A and B shows up between them in the LAB. MFA then aligns `filledpause` as a word of one phoneme and lets Viterbi settle its exact interval. Because training corpora include these injected fps, the `fp` phoneme accumulates statistics across the whole range of fillers that appear in parliamentary speech (`ovaj`, `ono`, `uh`, `eh`, schwa, breaths, sometimes cough-ish noise) — one acoustic cluster modeling a messy class. Empirically this makes r1/r2 more robust in surround-fp territory (observed on HR sample packs: r2 sometimes trims silence + fp placement neatly where v3 Kaldi doesn't).
 
 ---
 
