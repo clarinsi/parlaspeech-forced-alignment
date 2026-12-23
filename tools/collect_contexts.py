@@ -28,37 +28,74 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from prepare import tokens_of, ANN_RE  # noqa: E402
+from langs import safe_key  # noqa: E402
 
 HAS_LETTERS = re.compile(r"[A-Za-zčćžšđČĆŽŠĐ]")
 _WS_RE = re.compile(r"\S+")
+
+_KIND_PREFIXES = ("acr", "num", "abr", "sym")
+
+
+def _canonicalize_scope_key(k):
+    """Re-derive the canonical safe_key form of a needs_variants key.
+
+    Guards against hand-authored or legacy scope files whose key column kept
+    original casing / hyphens (e.g. `acr_HDZ-a` instead of `acr_hdz_a`),
+    which would silently never match what `tokens_of` emits downstream.
+
+    Returns (canonical_key, prefix) or (None, None) if the prefix is unknown.
+    Idempotent on already-canonical keys.
+    """
+    for p in _KIND_PREFIXES:
+        if not k.startswith(p + "_"):
+            continue
+        core = k[len(p) + 1:]
+        ordinal = (p == "num" and core.endswith("_o"))
+        if ordinal:
+            core = core[:-2]
+        canonical = safe_key(p + "_", core)
+        if ordinal:
+            canonical += "_o"
+        return canonical, p
+    return None, None
 
 
 def load_scope(needs_path, unmatched_path, kinds):
     """Return (scope_keys, meta) with meta[key] = {orig, count, kind}."""
     scope, meta = set(), {}
+    renames = []  # (raw_key, canonical_key)
+
+    def _register(raw_k, prefix, example, count):
+        canon, p = _canonicalize_scope_key(raw_k)
+        if canon is None or p != prefix:
+            return
+        if canon != raw_k:
+            renames.append((raw_k, canon))
+        scope.add(canon)
+        meta[canon] = {"orig": example, "count": count, "kind": prefix}
+
     with open(needs_path, encoding="utf-8") as f:
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
-            k = r["key"]
-            kind = None
-            for p in ("acr", "abr", "sym"):
-                if k.startswith(p + "_") and p in kinds:
-                    kind = p
-                    break
-            if kind is None:
+            raw_k = r["key"]
+            _, p = _canonicalize_scope_key(raw_k)
+            if p not in kinds or p == "num":
+                # num-kind entries come from unmatched.tsv, not here
                 continue
-            scope.add(k)
-            meta[k] = {"orig": r["example"], "count": int(r["count"]),
-                       "kind": kind}
+            _register(raw_k, p, r["example"], int(r["count"]))
+
     if unmatched_path and "num" in kinds and os.path.isfile(unmatched_path):
         with open(unmatched_path, encoding="utf-8") as f:
             for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
                 if not HAS_LETTERS.search(r.get("example", "")):
                     continue
-                k = r["key"]
-                scope.add(k)
-                meta[k] = {"orig": r["example"],
-                           "count": int(r.get("count", 0)),
-                           "kind": "num"}
+                _register(r["key"], "num", r["example"],
+                          int(r.get("count", 0)))
+
+    if renames:
+        sys.stderr.write(
+            f"[warn] canonicalized {len(renames)} scope key(s) via safe_key. "
+            f"Examples: " +
+            ", ".join(f"{a!r}->{b!r}" for a, b in renames[:5]) + "\n")
     return scope, meta
 
 

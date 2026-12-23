@@ -10,6 +10,25 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-23 23:20 · collect_contexts: canonicalize scope keys on load
+
+- **what:** `tools/collect_contexts.py` `load_scope` now runs every scope key through a re-derived `safe_key` (strip prefix → safe_key → re-add prefix; preserves ordinal `_o` suffix). Writes a stderr `[warn]` with the first 5 raw->canonical renames when anything changed. Also fixed `ivan_dev/scratch/ctx_smoke/{needs,unmatched}.tsv` to canonical form (`acr_hdz_a` / `num_covid_19` instead of `acr_HDZ-a` / `num_COVID-19`).
+- **why:** handover flagged that `acr_HDZ-a` and `num_COVID-19` smoke keys produced empty contexts. Root cause was not in collect_contexts itself — the real `needs_variants.tsv` from `prepare.py` always writes canonical keys (`acr_hdz_a`, `num_covid_19`) and the real pipeline matches fine. The hand-authored smoke fixtures broke the test by using raw casing + hyphens, which could never match what `tokens_of` emits. Canonicalization-on-load hardens the tool against hand-authored / legacy scope files without masking real bugs (the warning is loud).
+- **verified:** smoke re-run — all 3 keys now get contexts. Also confirmed a raw-form `needs.tsv` triggers the warning and still matches via the canonical form.
+- **next:** none — standalone fix. Does not block align-QC.
+
+
+- **what:** three tools landed in `tools/` for the v3↔r1↔r2 word-level gold curation loop the handover described.
+  - `tools/collect_divergences.py` — producer. Reads `v3v4_map.jsonl` + v3 JSONL + v4 JSONL + r1/r2 TGs, pairs words by position (same `strip_prefix + .lower()` rule as `scan_v3v4.compare_words`), emits per-word rows where max abs delta ≥ `--min-delta-ms` (default 50). Rows carry `tier` (fine 50-200ms / coarse 200-500 / catastrophic 500+), `utt_has_repeated_tokens` flag, three intervals, deltas block with max_abs, audio_path, full r2 word list for context. Sidecar `.repeated.jsonl` auto-written for position-pairing-unreliable utterances. `--per-tier N` for balanced sampling across tiers (defaults to 500 each → 1500 total).
+  - `tools/align_qc_spec.py` — stacked-subplot spec renderer. Librosa STFT spectrogram on row 0; three thin rows beneath for v3/r1/r2 interval bars, each in system color with dashed vlines extending through every row. No overlays colliding on the same axes (Ivan's design call). Standalone CLI + `render_png()` for align_qc.py import.
+  - `tools/align_qc.py` — curator TUI. Modeled on `fp_bootstrapper/04_qc/fp_qc.py`: ported `Player`, `getch`, `read_line_raw`, `load_clip`, simplified `pick_from_list`; stripped role/dataset/blind/IAA scaffolding. Keybinds: `1/2/3` v3/r1/r2 best · `4/5/6` v3/r1/r2 offender · `0/N` neither · `A` all · `X` discard · `W` note · `/` attach comment to last decision · `R` replay · `c/C` ±1s/±3s context · `S` refresh spec · `↑↓` nav · `J` jump · `Z` reshuffle · `Q`/Esc quit. Run files at `ivan_dev/scratch/align_qc_runs/<user>__curator__<stem>__run<N>.jsonl`, append-only, latest row per div_id wins (natural amend semantics). Shuffle by default, `--order max_delta` forces biggest-first.
+- **smoke:** `collect_divergences.py` ran on HR to `divergences_smoke.jsonl` (50 rows, `--require-exact`, 40 min). Found: 619k utterances pass pre-filter (max_delta ≥ 50ms), 608k have ≥1 divergent word, 2.67M divergent words total. Top-of-list is dominated by catastrophic systematic failures (17-34s deltas), driven by: (a) repeated-word tokens in text causing position-pairing to latch onto wrong occurrence; (b) silence-trim divergence between v3 and MFA; (c) forward-grab across long gaps. Motivated the tier-bucket add + repeated-token sidecar before the production run.
+- **production run queued:** without `--require-exact`, `--per-tier 500` — ~40 min, writes `$WORK/meta/divergences.jsonl` (+ `.repeated.jsonl` sidecar) + `$WORK/logs/collect_divergences.log`.
+- **why:** v3 is not gold — early samples showed v3 forward-grabby too. Need per-word gold intervals (plus antigold) + failure-mode taxonomy to do real r2 evaluation + drive Path C. Tier buckets map to fp_qc's type grouping so fine/coarse/catastrophic can be reviewed as cohorts, like V/N/VN.
+- **next:** Ivan launches the tiered producer, then runs `align_qc.py` on the resulting divergences.jsonl. First session should calibrate on the `fine` tier (adjudicable boundary calls) before descending into coarse + catastrophic.
+
+---
+
 ## 2026-12-23 16:56 · README fixes + align-QC tool handover drafted
 
 - **what:** (1) README dict-key section rewritten to acknowledge HR's
