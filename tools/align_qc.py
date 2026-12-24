@@ -314,6 +314,7 @@ class Item:
     div_id: str
     utterance_id: str
     word: str
+    word_idx: int
     tier: str
     max_abs_delta_ms: float
     audio_path: str | None
@@ -340,6 +341,7 @@ def load_divergences(path):
                 div_id=r["div_id"],
                 utterance_id=r.get("utterance_id", ""),
                 word=r.get("word", ""),
+                word_idx=int(r.get("word_idx", 0)),
                 tier=r.get("tier", "catastrophic"),
                 max_abs_delta_ms=r.get("deltas_ms", {}).get("max_abs", 0.0),
                 audio_path=r.get("audio_path"),
