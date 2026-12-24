@@ -77,6 +77,7 @@ CR = {"\r", "\n"}
 
 DEFAULT_OUT_DIR = Path("ivan_dev/scratch/align_qc_runs")
 DEFAULT_SPEC_PNG = Path("/tmp/align_qc_spec.png")
+DEFAULT_CLIP_WAV = Path("/tmp/align_qc_clip.wav")
 
 DECISION_KEYS = {
     "1": "v3_best", "2": "r1_best", "3": "r2_best",
@@ -128,27 +129,30 @@ def _menu_write(s):
 # ─── audio ────────────────────────────────────────────────────────────────
 
 class Player:
-    """Async aplay via tempfile. Lifted from fp_qc.py (same rationale:
-    pipe-to-stdin stalls on clips above the pipe buffer)."""
+    """Writes each clip to a stable path (so VSCode's media preview stays open
+    on it and auto-refreshes between items) and also spawns `aplay` for anyone
+    running locally with speakers. On a remote session aplay silent-fails —
+    VSCode's audio preview is the intended path."""
 
-    def __init__(self, sr=16000):
+    def __init__(self, sr=16000, clip_path=DEFAULT_CLIP_WAV):
         self.sr = sr
+        self.clip_path = Path(clip_path)
         self._proc = None
-        self._tmp = None
 
     def play(self, clip):
         self.stop()
-        import tempfile
-        tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        self.clip_path.parent.mkdir(parents=True, exist_ok=True)
+        # Write as 16-bit PCM — VSCode's built-in audio preview reads PCM
+        # reliably; float WAV sometimes doesn't play in the preview.
+        sf.write(str(self.clip_path), clip, self.sr,
+                 format="WAV", subtype="PCM_16")
         try:
-            sf.write(tmp.name, clip, self.sr, format="WAV", subtype="FLOAT")
-        finally:
-            tmp.close()
-        self._tmp = Path(tmp.name)
-        self._proc = subprocess.Popen(
-            ["aplay", "-q", str(self._tmp)],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
+            self._proc = subprocess.Popen(
+                ["aplay", "-q", str(self.clip_path)],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except FileNotFoundError:
+            self._proc = None
 
     def stop(self):
         if self._proc and self._proc.poll() is None:
@@ -161,12 +165,6 @@ class Player:
                 except Exception:
                     pass
         self._proc = None
-        if self._tmp is not None:
-            try:
-                self._tmp.unlink()
-            except Exception:
-                pass
-            self._tmp = None
 
 
 def load_clip(path, start_s, end_s, pad_s):
@@ -437,14 +435,11 @@ def _tier_tag(tier):
 
 
 def render_item_header(it, idx, total, n_done, remaining, ctx_words,
-                       resolved_path, spec_png, audio_only):
+                       resolved_path, spec_png, clip_wav, audio_only):
     rep = c("  ⚠ repeated-tokens", 220, bold=True) if it.utt_has_repeated_tokens else ""
-    audio_tag = (c(" · audio ok", 108)
-                 if resolved_path is not None
-                 else c(" · AUDIO MISSING", 196, bold=True))
     print()
     print(b(f"── item {idx+1}/{total}  decided:{n_done}  remaining:{remaining} ──")
-          + audio_tag + rep)
+          + rep)
     print(f"  {_tier_tag(it.tier)}  max {c(f'{it.max_abs_delta_ms:.0f}ms', 196, bold=True)}  "
           f"{dim(it.div_id)}")
     utt_r2 = it.raw.get("utt_r2_words") or []
@@ -453,8 +448,17 @@ def render_item_header(it, idx, total, n_done, remaining, ctx_words,
           f"{c('r1:', COLOR_R1)} {_fmt_interval(it.r1, COLOR_R1)}   "
           f"{c('r2:', COLOR_R2)} {_fmt_interval(it.r2, COLOR_R2)}")
     print("  " + _fmt_deltas(it.raw.get("deltas_ms", {})))
-    if not audio_only and resolved_path is not None:
-        print(dim(f"  spec → {spec_png}"))
+    if resolved_path is None:
+        stored_tail = "/".join((it.audio_path or "").split("/")[-3:]) or "(none)"
+        print(c(f"  audio: MISSING  (stored: {stored_tail})", 196, bold=True))
+    else:
+        live = resolved_path.exists()
+        tag = c("ok", 108) if live else c("resolved but vanished", 196, bold=True)
+        src = "stored" if str(resolved_path) == (it.audio_path or "") else "fallback"
+        print(dim(f"  audio: {resolved_path}  [{tag}, {src}]"))
+        if not audio_only:
+            print(dim(f"  spec:  {spec_png}"))
+        print(dim(f"  clip:  {clip_wav}"))
 
 
 def print_statusbar():
@@ -615,6 +619,10 @@ def main():
                     help="C keybind context pad (default 3.0s)")
     ap.add_argument("--spec-png", type=Path, default=DEFAULT_SPEC_PNG,
                     help=f"spec PNG path (default: {DEFAULT_SPEC_PNG})")
+    ap.add_argument("--clip-wav", type=Path, default=DEFAULT_CLIP_WAV,
+                    help=f"stable WAV path for the current clip; open once in "
+                         f"VSCode's audio preview and it auto-refreshes "
+                         f"(default: {DEFAULT_CLIP_WAV})")
     ap.add_argument("--audio-root", type=Path, default=None,
                     help="fallback root for audio when the stored path is a "
                          "dead symlink (tries progressive path suffixes + "
@@ -687,7 +695,7 @@ def main():
     print_statusbar()
 
     log_f = run_path.open("a", encoding="utf-8")
-    player = Player(sr=16000)
+    player = Player(sr=16000, clip_path=a.clip_wav)
     prev_sigint = signal.getsignal(signal.SIGINT)
     signal.signal(signal.SIGINT, signal.SIG_IGN)
 
@@ -708,7 +716,7 @@ def main():
 
             render_item_header(it, idx, len(queue), len(decided), remaining,
                                a.ctx_words, resolved_path, a.spec_png,
-                               a.audio_only)
+                               a.clip_wav, a.audio_only)
             if it.div_id in decided:
                 print(c("  ✓ decided: " + decided[it.div_id].get("decision", "?"),
                         108))
