@@ -10,6 +10,33 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-24 22:45 · SI r1 training complete — 52.2 h wall-time
+
+- **what:** `mfa train "$WORK/corpus_train" … si_r1.zip` on SI (1,105,371 utts) finished. Total: **187,913.885 s ≈ 52.2 h wall-time** (3,131 min). No crashes; model saved to `ivan_dev/scratch/SI_full/models/si_r1.zip`. Patch bundle (WAL + has_words + SAT meta v2) in place throughout. Progress profile from the tee log: monophone 25 min, transition-stats accumulation 82 min, SAT ali+lat collection ~2 h 20 m, final alignment-quality analysis ~7 h 20 m — tail stages (ark→DB→quality) dominate as usual on big corpora.
+- **comparison:** HR r1 was 34.3 h on 587k utts → 212 segs/min; SI r1 is 52.2 h on 1.105M utts → 353 segs/min. SI's larger corpus ate more wall time but throughput actually improved (fewer OOV drops, cleaner dict).
+- **next:** 5.2 verify (`ls -la "$WORK/models/si_r1.zip"`) then Phase 6.1 — `mfa align corpus_train` with r1. Command matches COMMANDS.md § 6.1 verbatim; Ivan reports back on completion.
+
+---
+
+## 2026-12-24 22:30 · align_qc QoL round + collect_divergences full/subset split
+
+Batch of UX fixes across two curator sessions. Pattern folded back into the portable workflow reference.
+
+- **`collect_divergences.py` — output split.** Always writes the complete ranked `divergences.jsonl` unconditionally. `--per-tier N` and `--limit N` now control an **alongside** subset file (`divergences_pt{N}.jsonl` / `divergences_lim{N}.jsonl`), never gate whether the full file exists. Full = "pick a different subset later" artifact; subset = what the curator opens. `[done]` prints both counts.
+- **`align_qc.py` — run picker.** If any prior runs exist, pick-list of `[ new run{N+1} ]` + every existing run, cursor defaults to the **latest existing run** (not "new"). Picking an existing run appends to it; all prior runs' decisions still union-load as `decided`.
+- **`align_qc.py` — queue ordering.** `_choose_order` rewritten: **decided items come first**, undecided second. Within each half, words from the same `utterance_id` cluster together and sort by `word_idx` (chronological inside the utterance). Random order shuffles utterances, not words; `max_delta` ranks utterances by worst-word delta. Opening position jumps to first undecided → continuing a run with 9 decided now shows `[10/1497]` instead of `[1/1497]`.
+- **`align_qc.py` — MP4 banner.** After help panel at startup, bold-yellow `OPEN MP4 IN NEW TAB — CLICK TO OPEN: /tmp/align_qc_clip.mp4` with blank lines around it.
+- **`align_qc.py` — nav skip-render.** UP/DOWN sets a `_came_from_nav` flag; next header draw skips `_render_if` / `_mp4_if`, so UP/DOWN is instant. Press S to force re-render on the current item.
+- **`align_qc.py` — D = disfluency toggle, no advance.** Reverted earlier "D auto-advances" behavior. D is metadata about the audio clip: toggles `disfluency` flag on the current item (True↔False), works with or without a prior decision, stays on item. Row carries forward other flags via `base_prev` if present.
+- **`align_qc.py` — R/c/C split, S regens PNG+MP4.** R triggers `aplay` only (speaker); when `--aplay` is off R is removed from the status bar. `c/C` write a wider-pad clip WAV (VSCode preview refreshes). `S` re-renders spec AND rebuilds the MP4 in one shot.
+- **`align_qc.py` — `[done]` no elapsed.** Removed `elapsed=…s` from the final TUI line; interactive-tool time is a hidden metric and showing it shames the curator.
+- **`align_qc_spec.py` — spec bottom padding.** Added a 5th empty gridspec row (ratio 1.5, grey = figure background) and bumped FIGSIZE to `(12, 6.1)` so the VSCode media-player bar overlays the pad row instead of the r2 interval bar.
+- **Reference-pack foldback:** new "Pipeline script patterns" section in the portable workflow guide codifying six recurring frictions (full-vs-subset outputs, run picker, MP4 banner, spec bottom pad, nav skip-render, D-key semantics, elapsed in `[done]`).
+
+**Next:** Ivan continues curation runs on the current divergences; pipeline-side next milestone is SI Phase 6.1 (see entry above).
+
+---
+
 ## 2026-12-24 15:12 · align-QC context tiers + phone notches + syll-bucket sampling
 
 Four-way change so the curator can see **what phrase** they're judging and **where phone boundaries fall**, not just the isolated target word.
