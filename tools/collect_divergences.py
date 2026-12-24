@@ -498,9 +498,19 @@ def main():
             out.extend(words)
         return out
 
+    # Always write the full ranked set unconditionally.
+    full_ranked = _rank_within(all_divs)
+
+    with out_path.open("w", encoding="utf-8") as f:
+        for d in full_ranked:
+            f.write(json.dumps(d, ensure_ascii=False) + "\n")
+    utts_touched_full = len({d["utterance_id"] for d in full_ranked})
+    print(f"       -> {out_path}  ({len(full_ranked):,} rows, {utts_touched_full:,} utts)  [full]")
+
+    # Optional stratified / capped subset written alongside the main file.
+    subset_rows = None
+    subset_path = None
     if a.per_tier:
-        # Stratify each tier further across syllable buckets 1 / 2-3 / 4+
-        # (approx per_tier/3 per cell). Keeps total size ≈ per_tier × #tiers.
         n_syll = len(SYLL_BUCKETS)
         base = a.per_tier // n_syll
         extra = a.per_tier - base * n_syll   # give any remainder to syll1
@@ -516,8 +526,8 @@ def main():
             cells = []
             for sname, _, _ in SYLL_BUCKETS:
                 cell = [d for d in tier_group if d["syll_bucket"] == sname]
-                ranked = _rank_within(cell)
-                kept = ranked[:per_cell[sname]]
+                ranked_cell = _rank_within(cell)
+                kept = ranked_cell[:per_cell[sname]]
                 out_rows.extend(kept)
                 kept_total += len(kept)
                 cells.append((sname, len(cell), len(kept)))
@@ -526,18 +536,25 @@ def main():
             print(f"         {tname:<13} pool={pool:,}  kept={kept:,}")
             for sname, p, k in cells:
                 print(f"           {sname:<7} pool={p:,}  kept={k:,}")
-    else:
-        ranked = _rank_within(all_divs)
-        out_rows = ranked[:a.limit] if a.limit else ranked
+        subset_rows = out_rows
+        subset_path = (out_path.parent /
+                       (out_path.stem + f"_pt{a.per_tier}" + out_path.suffix))
+    elif a.limit:
+        subset_rows = full_ranked[:a.limit]
+        subset_path = (out_path.parent /
+                       (out_path.stem + f"_lim{a.limit}" + out_path.suffix))
 
-    with out_path.open("w", encoding="utf-8") as f:
-        for d in out_rows:
-            f.write(json.dumps(d, ensure_ascii=False) + "\n")
+    if subset_rows is not None:
+        with subset_path.open("w", encoding="utf-8") as f:
+            for d in subset_rows:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+        utts_touched_sub = len({d["utterance_id"] for d in subset_rows})
+        print(f"       -> {subset_path}  ({len(subset_rows):,} rows, "
+              f"{utts_touched_sub:,} utts)  [subset]")
 
-    utts_touched = len({d["utterance_id"] for d in out_rows})
-    print(f"       -> {out_path}")
-    print(f"[done] divergences_written={len(out_rows):,}/{len(all_divs):,}  "
-          f"utts_touched={utts_touched:,}  "
+    subset_n = len(subset_rows) if subset_rows is not None else None
+    subset_label = f"  subset={subset_n:,}" if subset_n is not None else ""
+    print(f"[done] full={len(full_ranked):,}{subset_label}  "
           f"elapsed={time.monotonic()-t0:.0f}s")
 
 

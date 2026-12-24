@@ -78,7 +78,7 @@ COL_R1  = "#1f77b4"   # blue
 COL_R2  = "#2ca02c"   # green
 COL_SYS = {"v3": COL_V3, "r1": COL_R1, "r2": COL_R2}
 
-FIGSIZE = (12, 5.2)
+FIGSIZE = (12, 6.1)
 DPI     = 120
 
 
@@ -318,11 +318,17 @@ def render_png(out_path, audio_path, word, v3, r1, r2,
     # match the DPI savefig writes at — otherwise cursor bbox and saved PNG
     # disagree (fig.canvas default dpi=100, savefig dpi=120 → 20% mismatch).
     fig = plt.figure(figsize=FIGSIZE, dpi=DPI, constrained_layout=True)
-    gs = fig.add_gridspec(4, 1, height_ratios=[7, 1, 1, 1], hspace=0.05)
+    gs = fig.add_gridspec(5, 1, height_ratios=[7, 1, 1, 1, 1.5], hspace=0.05)
     ax_spec = fig.add_subplot(gs[0])
     ax_v3 = fig.add_subplot(gs[1], sharex=ax_spec)
     ax_r1 = fig.add_subplot(gs[2], sharex=ax_spec)
     ax_r2 = fig.add_subplot(gs[3], sharex=ax_spec)
+    ax_pad = fig.add_subplot(gs[4])
+    ax_pad.set_facecolor(fig_fc)
+    ax_pad.set_xticks([])
+    ax_pad.set_yticks([])
+    for spine in ax_pad.spines.values():
+        spine.set_visible(False)
 
     fig.patch.set_facecolor(fig_fc)
     ax_spec.set_facecolor(axes_fc)

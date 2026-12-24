@@ -782,7 +782,29 @@ def main():
               f"last_ts={r['last_ts']}  ({r['path'].name})")
 
     next_n = (prev_runs[0]["n"] + 1) if prev_runs else 1
-    run_path = a.out_dir / f"{user}__curator__{dataset}__run{next_n}.jsonl"
+    if prev_runs:
+        new_label = f"[ new run{next_n} ]"
+        choices = [new_label] + [
+            f"run{r['n']}  —  {r['decided_count']} decided  "
+            f"last={r['last_ts'][:16]}  {r['path'].name}"
+            for r in prev_runs
+        ]
+        picked = pick_from_list("pick a run to open", choices)
+        if picked is None:
+            print("cancelled.")
+            sys.exit(0)
+        if picked == new_label:
+            chosen_n = next_n
+            run_path = a.out_dir / f"{user}__curator__{dataset}__run{chosen_n}.jsonl"
+        else:
+            m = re.match(r"run(\d+)", picked)
+            chosen_n = int(m.group(1))
+            run_path = next(r["path"] for r in prev_runs if r["n"] == chosen_n)
+    else:
+        chosen_n = next_n
+        run_path = a.out_dir / f"{user}__curator__{dataset}__run{chosen_n}.jsonl"
+    next_n = chosen_n
+
     decided = load_decisions_union([r["path"] for r in prev_runs])
     print(f"       opening run{next_n} → {run_path.name}  "
           f"({len(decided):,} already decided across prior runs)")
@@ -802,6 +824,9 @@ def main():
         print(dim("  (ffmpeg not found — MP4 cursor disabled; use VSCode "
                   "audio preview on --clip-wav instead)"))
     print(make_help_panel())
+    print()
+    print(c(f"  OPEN MP4 IN NEW TAB — CLICK TO OPEN: {a.clip_mp4}", 220, bold=True))
+    print()
 
     log_f = run_path.open("a", encoding="utf-8")
     player = Player(sr=16000, clip_path=a.clip_wav, use_aplay=a.aplay)
@@ -817,6 +842,7 @@ def main():
 
     try:
         last_div_id_written = None
+        _came_from_nav = False
         while 0 <= idx < len(queue):
             it = queue[idx]
             resolved_path = _resolve(it)
@@ -832,7 +858,7 @@ def main():
             actions_log = []
             span = _span_bounds(it.v3, it.r1, it.r2)
             axis_bbox_px = None
-            if not a.audio_only:
+            if not a.audio_only and not _came_from_nav:
                 axis_bbox_px = _render_if(it, resolved_path, a.spec_png, a.pad_s)
             played = False
             if autoplay:
@@ -840,6 +866,7 @@ def main():
                                   actions_log, "auto")
             if played and axis_bbox_px is not None and not a.no_mp4:
                 _mp4_if(a.spec_png, a.clip_wav, a.clip_mp4, axis_bbox_px)
+            _came_from_nav = False
             t_item = time.monotonic()
 
             consumed = False
@@ -851,10 +878,12 @@ def main():
                     raise KeyboardInterrupt
                 if ch == "UP":
                     idx = max(0, idx - 1)
+                    _came_from_nav = True
                     consumed = True
                     break
                 if ch == "DOWN":
                     idx = min(len(queue) - 1, idx + 1)
+                    _came_from_nav = True
                     consumed = True
                     break
                 if ch in ("J", "j"):
@@ -912,17 +941,25 @@ def main():
                         print(c("  ✓ comment attached", DONE_COLOR, bold=True))
                     continue
                 if ch in ("D", "d"):
-                    if last_div_id_written != it.div_id:
-                        print(dim("  no recent decision on this item to flag disfluency."))
+                    if it.div_id not in decided:
+                        print(dim("  no decision on this item to flag disfluency."))
                         continue
-                    prev = decided[it.div_id]
-                    row = _build_row(it, prev.get("shortcut", "D"), None,
+                    prev_dec = decided[it.div_id]
+                    row = _build_row(it, prev_dec.get("shortcut", "D"), None,
                                      next_n, actions_log, t_item,
-                                     base_prev=prev, disfluency=True)
+                                     base_prev=prev_dec, disfluency=True)
                     _append(log_f, row)
                     decided[it.div_id] = row
+                    last_div_id_written = it.div_id
                     print(c("  ✓ disfluency flagged", DISFL_COLOR, bold=True))
-                    continue
+                    nxt = _next_undecided(queue, idx + 1, decided)
+                    if nxt is None:
+                        print()
+                        print(b("all items decided."))
+                        raise KeyboardInterrupt
+                    idx = nxt
+                    consumed = True
+                    break
                 if ch in DECISION_SHORTCUTS:
                     flags, label = DECISION_SHORTCUTS[ch]
                     row = _build_row(it, ch, None, next_n, actions_log, t_item,
@@ -954,9 +991,7 @@ def main():
 
     n_done_final = sum(1 for it in items if it.div_id in decided)
     print()
-    print(f"[done] decided {n_done_final:,}/{len(items):,}  "
-          f"run{next_n} → {run_path}  "
-          f"elapsed={time.monotonic()-t0:.0f}s")
+    print(f"[done] decided {n_done_final:,}/{len(items):,}  run{next_n} → {run_path}")
 
 
 def _next_undecided(queue, start, decided):

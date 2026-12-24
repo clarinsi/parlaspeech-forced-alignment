@@ -313,3 +313,11 @@ of Phase 9 (full-corpus align).
 | Phase 8 — train r2 | 27.0 h | | | | |
 | Phase 9 — align r2 (corpus_all) | 20.3 h | | | | |
 | **Total (Phases 1–9)** | **~105 h** | | | | |
+
+## Author
+
+[Ivan Porupski](https://porupski.github.io/cv/) — [Jožef Stefan Institute](https://www.ijs.si/ijsw/JSI), December 2026.
+
+## License
+
+TODO. See [`LICENSE`](LICENSE).
