@@ -367,19 +367,38 @@ def make_mp4(spec_png, clip_wav, mp4_path, axis_bbox_px,
     dur = max(0.01, t_end - t_start)
     ax_w = max(1, ax_right - ax_left)
     cur_h = max(1, y_bot - y_top)
-    # x=L + W*t/dur    draws a 2-px vertical bar starting at the axis left
-    # at t=0 and reaching the axis right at t=dur (= end of audio clip).
-    drawbox = (f"drawbox="
-               f"x='{ax_left}+{ax_w}*t/{dur:.4f}':"
-               f"y={y_top}:w={cursor_width}:h={cur_h}:"
-               f"color={cursor_color}:t=fill")
+
+    # Render the cursor as a solid-color PNG and composite it with overlay.
+    # ffmpeg 6.x drawbox evaluates x/y/w/h only once at filter-init, so a
+    # time-varying x expression stays fixed at t=0 and the box never moves.
+    # overlay re-evaluates with eval=frame, so the cursor actually slides.
+    try:
+        from PIL import Image, ImageColor
+    except ImportError:
+        return None
+    color_name = cursor_color.split("@", 1)[0]
+    try:
+        rgb = ImageColor.getrgb(color_name)[:3]
+    except ValueError:
+        rgb = (139, 0, 0)
+    import os
+    import tempfile
+    fd, cursor_path_str = tempfile.mkstemp(suffix=".png",
+                                           prefix="align_qc_cursor_")
+    os.close(fd)
+    cursor_png = Path(cursor_path_str)
+    Image.new("RGB", (max(1, cursor_width), cur_h), rgb).save(cursor_png)
+
+    overlay_x = f"{ax_left}+{ax_w}*t/{dur:.4f}"
     mp4_path.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-loop", "1", "-framerate", str(framerate), "-i", str(spec_png),
+        "-loop", "1", "-framerate", str(framerate), "-i", str(cursor_png),
         "-i", str(clip_wav),
-        "-filter_complex", f"[0:v]{drawbox}[v]",
-        "-map", "[v]", "-map", "1:a",
+        "-filter_complex",
+        f"[0:v][1:v]overlay=x='{overlay_x}':y={y_top}:eval=frame[v]",
+        "-map", "[v]", "-map", "2:a",
         "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
         "-c:a", "libmp3lame", "-b:a", "128k",
         "-shortest",
@@ -393,6 +412,11 @@ def make_mp4(spec_png, clip_wav, mp4_path, axis_bbox_px,
             f"[warn] ffmpeg failed: {ex.returncode}\n"
             f"       stderr: {ex.stderr.decode('utf-8', 'replace')[:400]}\n")
         return None
+    finally:
+        try:
+            cursor_png.unlink()
+        except OSError:
+            pass
     return mp4_path
 
 

@@ -10,17 +10,18 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
-## 2026-12-24 14:00 · align-QC MP4 playback fixes (codec, cursor visibility, dpi)
+## 2026-12-24 14:00 · align-QC MP4 playback fixes (codec, cursor render, dpi)
 
-Round-3 MP4 output had three issues surfaced by first in-anger use. All three land in `tools/align_qc_spec.py`:
+Round-3 MP4 output had several issues surfaced by first in-anger use. All land in `tools/align_qc_spec.py`:
 
-- **Audio codec: AAC → libmp3lame.** VSCode's Chromium-backed media preview couldn't decode the AAC-in-MP4 (video played, audio dead). Swapped `-c:a aac -b:a 160k` → `-c:a libmp3lame -b:a 128k` in `make_mp4`. libmp3lame is maximally compatible and already in the mfa env's ffmpeg build.
-- **Cursor defaults: yellow 2px → darkred 10px.** 2 px is visually imperceptible at this figure size, and thin yellow features get eaten by yuv420p chroma subsampling. New defaults: `cursor_color="darkred@0.9"`, `cursor_width=10`.
-- **DPI alignment for axis bbox.** `fig.canvas.get_width_height()` + `ax.get_window_extent()` return pixels at `fig.dpi` (matplotlib default 100), but `savefig(dpi=120)` writes the PNG at 120 — so the cursor x-range was in a 1200-wide coord system while the actual PNG was 1440 wide. Cursor swept only the left ~80 % of the real axis. Fix: construct the figure with `dpi=DPI` up front, so the bbox and the saved PNG agree.
+- **Audio codec: AAC → libmp3lame.** VSCode's Chromium-backed media preview couldn't decode the AAC-in-MP4 (video played, audio dead). Swapped `-c:a aac -b:a 160k` → `-c:a libmp3lame -b:a 128k`. libmp3lame is maximally compatible and already in the mfa env's ffmpeg build.
+- **Cursor defaults: yellow 2px → darkred 10px.** 2 px is visually imperceptible at this figure size, and thin yellow gets eaten by yuv420p chroma subsampling. New defaults: `cursor_color="darkred@0.9"`, `cursor_width=10`.
+- **DPI alignment for axis bbox.** `fig.canvas.get_width_height()` + `ax.get_window_extent()` return pixels at `fig.dpi` (matplotlib default 100), while `savefig(dpi=120)` writes the PNG at 120 — so the cursor x-range was in a 1200-wide coord system vs a 1440-wide PNG. Cursor swept only the left ~80 % of the real axis. Fix: construct the figure with `dpi=DPI` up front, so bbox and saved PNG agree.
+- **drawbox → overlay for moving cursor.** Root cause of invisible cursor: **ffmpeg 6.x `drawbox` evaluates its `x/y/w/h` expressions only once at filter-init**, so the time-varying `x='L+W*t/dur'` stayed pinned at `t=0` forever. Despite the filter advertising timeline support (`T` flag), that only applies to the `enable` option, not the geometry expressions. Switched to the `overlay` filter with `eval=frame` and a dynamically-generated solid-color cursor PNG (PIL) — overlay *does* re-evaluate per frame, so the cursor actually slides. Cursor PNG written to a `tempfile.mkstemp()` path and unlinked after ffmpeg returns.
 
-Verified via synthetic 3-s sine smoke test (code snippet in the handover doc). ffprobe confirms h264 1440×624 + mp3 16 kHz; bbox now reports (60, 1380, 25, 599, 1440, 624) — full-width sweep.
+Verified via synthetic 3-s sine smoke test + per-frame pixel scan (`PIL`). ffprobe: h264 1440×624 + mp3 16 kHz. Cursor x at t=0.5/1.0/1.5s → 440/793/1174 pixels, matches `60 + 1320*t/1.8` to ~1 %.
 
-**Next:** Ivan opens `/tmp/_test_out.mp4` (and subsequent `align_qc.py` runs) in VSCode to confirm audio + visible cursor sweep on real content.
+**Next:** Ivan opens `/tmp/_test_out.mp4` (and subsequent `align_qc.py` runs) in VSCode to confirm the cursor sweeps left→right and the player bar scrubs cleanly.
 
 ---
 
