@@ -503,22 +503,23 @@ def make_help_panel():
         f"│  {k('1')} v3 only · {k('2')} r1 only · {k('3')} r2 only                        │\n"
         f"│  {k('4')} v3 bad  · {k('5')} r1 bad  · {k('6')} r2 bad                        │\n"
         f"│  {k('A')} all ok  · {k('0')}/{k('N')} none ok (antigold) · {k('X')} discard systematic   │\n"
-        f"│  {k('D')} amend last with disfluency flag                                 │\n"
+        f"│  {k('D')} toggle disfluency on current item (stays; works any time)    │\n"
         f"│  {k('W')} freeform note    {k('/')} attach comment to last decision         │\n"
-        f"│  {k('R')} replay clip     {k('c')}/{k('C')} wider pad  {k('S')} refresh spec           │\n"
+        f"│  {k('R')} aplay (speaker)  {k('c')}/{k('C')} wider-pad clip  {k('S')} regen spec+mp4   │\n"
         f"│  {k('↑/↓')} navigate  {k('J')} jump #N  {k('Z')} reshuffle undecided  {k('Q')} save+quit │\n"
         f"│  {c('[✓]', DONE_COLOR)} = already decided — revisit at will; latest row wins       │\n"
         f"└────────────────────────────────────────────────────────────────────────┘\n"
     )
 
 
-def make_status_bar():
+def make_status_bar(show_replay=True):
     k = lambda s: b("[" + s + "]")
+    replay = f"{k('R')}eplay " if show_replay else ""
     return (
         f"  {k('1')}v3 {k('2')}r1 {k('3')}r2  {k('4')}¬v3 {k('5')}¬r1 {k('6')}¬r2  "
         f"{k('A')}all {k('0')}none {k('X')}disc {k('D')}disfl  "
         f"{k('W')}note {k('/')}attach  |  "
-        f"{k('R')}eplay {k('c/C')}tx {k('S')}pec  {k('↑↓')}nav {k('J')}ump {k('Q')}uit"
+        f"{replay}{k('c/C')}tx {k('S')}pec  {k('↑↓')}nav {k('J')}ump {k('Q')}uit"
     )
 
 
@@ -536,18 +537,41 @@ def _derive_dataset_tag(div_path):
 
 
 def _choose_order(items, order, decided, seed):
-    """Return the queue of Item objects in the requested order, decided ones last.
+    """Return the queue with decided items first, then undecided.
 
-    Undecided come first (in order); decided appended after (same order).
+    Within each half, items from the same utterance are grouped together
+    and sorted by word_idx. Utterances are either randomly shuffled or
+    ranked by their max delta descending.
     """
     undec = [it for it in items if it.div_id not in decided]
     dec = [it for it in items if it.div_id in decided]
+
+    def _cluster(group, utt_order):
+        utt_to_items = {}
+        for it in group:
+            utt_to_items.setdefault(it.utterance_id, []).append(it)
+        for v in utt_to_items.values():
+            v.sort(key=lambda it: it.word_idx)
+        result = []
+        for uid in utt_order:
+            if uid in utt_to_items:
+                result.extend(utt_to_items[uid])
+        return result
+
+    undec_utts = list(dict.fromkeys(it.utterance_id for it in undec))
+    dec_utts = list(dict.fromkeys(it.utterance_id for it in dec))
+
     if order == "random":
         rng = random.Random(seed)
-        rng.shuffle(undec)
-    else:  # max_delta
-        undec.sort(key=lambda it: it.max_abs_delta_ms, reverse=True)
-    return undec + dec
+        rng.shuffle(undec_utts)
+    else:  # max_delta — rank utterances by their worst word delta
+        utt_max = {}
+        for it in undec:
+            utt_max[it.utterance_id] = max(utt_max.get(it.utterance_id, 0),
+                                           it.max_abs_delta_ms)
+        undec_utts.sort(key=lambda uid: utt_max.get(uid, 0), reverse=True)
+
+    return _cluster(dec, dec_utts) + _cluster(undec, undec_utts)
 
 
 def resolve_audio(stored_path, root=None, exts=(".wav", ".flac")):
@@ -789,7 +813,7 @@ def main():
             f"last={r['last_ts'][:16]}  {r['path'].name}"
             for r in prev_runs
         ]
-        picked = pick_from_list("pick a run to open", choices)
+        picked = pick_from_list("pick a run to open", choices, default_idx=1)
         if picked is None:
             print("cancelled.")
             sys.exit(0)
@@ -853,7 +877,7 @@ def main():
             render_item_header(it, idx, len(queue), len(decided), remaining,
                                a.ctx_words, resolved_path, a.spec_png,
                                a.clip_wav, a.clip_mp4, a.audio_only, prev)
-            print(make_status_bar())
+            print(make_status_bar(a.aplay))
 
             actions_log = []
             span = _span_bounds(it.v3, it.r1, it.r2)
@@ -903,18 +927,23 @@ def main():
                                 if qit.div_id not in decided), 0)
                     consumed = True
                     break
-                if ch in ("R", "r", "c", "C"):
-                    pad = {"R": a.pad_s, "r": a.pad_s,
-                           "c": a.ctx_small_s, "C": a.ctx_large_s}[ch]
-                    played = _play_if(player, resolved_path, span, pad,
-                                      actions_log, ch)
-                    if played and axis_bbox_px is not None and not a.no_mp4:
-                        _mp4_if(a.spec_png, a.clip_wav, a.clip_mp4, axis_bbox_px)
+                if ch in ("R", "r"):
+                    if a.aplay:
+                        _play_if(player, resolved_path, span, a.pad_s,
+                                 actions_log, "R")
+                    continue
+                if ch in ("c", "C"):
+                    pad = a.ctx_small_s if ch == "c" else a.ctx_large_s
+                    _play_if(player, resolved_path, span, pad, actions_log, ch)
                     continue
                 if ch in ("S", "s"):
                     axis_bbox_px = _render_if(it, resolved_path, a.spec_png, a.pad_s)
                     actions_log.append("S")
-                    print(dim(f"  spec re-rendered → {a.spec_png}"))
+                    if axis_bbox_px is not None and not a.no_mp4:
+                        _mp4_if(a.spec_png, a.clip_wav, a.clip_mp4, axis_bbox_px)
+                        print(dim(f"  spec+mp4 re-rendered → {a.clip_mp4}"))
+                    else:
+                        print(dim(f"  spec re-rendered → {a.spec_png}"))
                     continue
                 if ch in ("W", "w"):
                     note = read_line_raw(b("note → "))
@@ -941,25 +970,19 @@ def main():
                         print(c("  ✓ comment attached", DONE_COLOR, bold=True))
                     continue
                 if ch in ("D", "d"):
-                    if it.div_id not in decided:
-                        print(dim("  no decision on this item to flag disfluency."))
-                        continue
-                    prev_dec = decided[it.div_id]
-                    row = _build_row(it, prev_dec.get("shortcut", "D"), None,
-                                     next_n, actions_log, t_item,
-                                     base_prev=prev_dec, disfluency=True)
+                    cur_disfl = decided.get(it.div_id, {}).get("disfluency", False)
+                    new_disfl = not cur_disfl
+                    base_d = decided.get(it.div_id)
+                    row = _build_row(it, "D", None, next_n, actions_log, t_item,
+                                     base_prev=base_d, disfluency=new_disfl)
                     _append(log_f, row)
                     decided[it.div_id] = row
                     last_div_id_written = it.div_id
-                    print(c("  ✓ disfluency flagged", DISFL_COLOR, bold=True))
-                    nxt = _next_undecided(queue, idx + 1, decided)
-                    if nxt is None:
-                        print()
-                        print(b("all items decided."))
-                        raise KeyboardInterrupt
-                    idx = nxt
-                    consumed = True
-                    break
+                    if new_disfl:
+                        print(c("  ✓ disfluency flagged", DISFL_COLOR, bold=True))
+                    else:
+                        print(dim("  ✓ disfluency cleared"))
+                    continue
                 if ch in DECISION_SHORTCUTS:
                     flags, label = DECISION_SHORTCUTS[ch]
                     row = _build_row(it, ch, None, next_n, actions_log, t_item,
