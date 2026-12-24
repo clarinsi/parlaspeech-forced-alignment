@@ -3,11 +3,23 @@
 
 Reads `v3v4_map.jsonl` from scan_v3v4.py + the v3 ParlaSpeech JSONL
 (for `words_align`) + the v4 JSONL (for utt text + duration) + the r1/r2
-MFA TextGrids under `$WORK/aligned_r{1,2}_all/`. For each v4 utterance
-where r2 was compared and the utt-level max delta already crosses the
-threshold, we pair words by position (same rule as scan_v3v4.compare_words)
-and emit one row per word where max(start, end) delta over the three systems
-exceeds --min-delta-ms.
+MFA TextGrids under `$WORK/aligned_r{1,2}_all/`.
+
+For each v4 utterance where r2 was compared and the utt-level max delta
+already crosses the threshold, we **globally align** (Needleman-Wunsch)
+the v3 words_align text sequence against the r2 TextGrid text sequence
+(normalized: prefix-stripped + lowercased) and emit one row per MATCHED
+pair where max(start, end) delta over the three systems >= --min-delta-ms.
+
+Why alignment instead of position? Both v3 Kaldi and r2 MFA can drop or
+insert words independently of each other (v3 skips tokens it couldn't
+score; r2 emits filled-pause / annotation tokens; prefix-stripped forms
+that don't match v3's text). Position pairing drifts the moment either
+side inserts or deletes anything, producing cascading false-positive
+divergences — most visible on utterances with repeated words
+("...tiče...tiče..." where the two aligners latch onto different
+occurrences). Sequence alignment handles repeats naturally: the DP anchors
+each occurrence against its neighbors.
 
 Output feeds `tools/align_qc.py` (curator loop).
 
@@ -46,18 +58,50 @@ def tier_of(max_abs_ms):
     return TIER_BOUNDS[-1][0]
 
 
-def has_repeated_tokens(v3_wa):
-    """True if any (lowercased) word text appears >1 times in v3_wa.
-    Position-pairing collisions ride on this signal."""
-    seen = set()
-    for w in v3_wa or []:
-        t = (w.get("text") or "").lower()
-        if not t:
+def nw_align(a_tokens, b_tokens, match=2, mismatch=-1, gap=-1):
+    """Needleman-Wunsch global alignment on two token sequences.
+
+    Returns a list of (a_idx or None, b_idx or None, is_match) triples, in
+    sequence order. is_match is True only when both indices are set AND their
+    tokens are equal.
+
+    O(n·m) time + memory — fine for the <~200-word utterances we see here.
+    """
+    n, m = len(a_tokens), len(b_tokens)
+    if n == 0 or m == 0:
+        return []
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        dp[i][0] = dp[i - 1][0] + gap
+    for j in range(1, m + 1):
+        dp[0][j] = dp[0][j - 1] + gap
+    for i in range(1, n + 1):
+        ai = a_tokens[i - 1]
+        row_prev = dp[i - 1]
+        row_cur = dp[i]
+        for j in range(1, m + 1):
+            sc = match if ai == b_tokens[j - 1] else mismatch
+            row_cur[j] = max(row_prev[j - 1] + sc,
+                             row_prev[j] + gap,
+                             row_cur[j - 1] + gap)
+    pairs = []
+    i, j = n, m
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            sc = match if a_tokens[i - 1] == b_tokens[j - 1] else mismatch
+            if dp[i][j] == dp[i - 1][j - 1] + sc:
+                pairs.append((i - 1, j - 1, sc == match))
+                i -= 1
+                j -= 1
+                continue
+        if i > 0 and dp[i][j] == dp[i - 1][j] + gap:
+            pairs.append((i - 1, None, False))
+            i -= 1
             continue
-        if t in seen:
-            return True
-        seen.add(t)
-    return False
+        pairs.append((None, j - 1, False))
+        j -= 1
+    pairs.reverse()
+    return pairs
 
 
 def collect_needed_ids(map_path, min_delta_ms, require_exact):
@@ -136,39 +180,48 @@ def load_v4_meta(v4_path, needed_ids):
 
 
 def per_word_deltas(v3_wa, r1_words, r2_words, min_delta_ms):
-    """Pair v3/r1/r2 words by position. Keep positions where v3 text ==
-    r2 normalized text (prefix stripped + lower) AND max abs delta (ms)
-    across any pair in {v3,r1,r2} is >= min_delta_ms.
+    """Pair v3/r1/r2 words via Needleman-Wunsch global alignment on normalized
+    text (prefix-stripped + lowercased). Emit divergences only for *matched*
+    v3↔r2 pairs. r1 is paired independently against v3 and joined where both
+    aligned to the same v3 index.
 
-    r1 is optional per-position: included when its normalized text matches
-    v3's; otherwise None (we still keep the row if v3-vs-r2 clears the bar).
+    word_idx in the emitted row is the position in r2_words (so the consumer
+    can index back into utt_r2_words for local context display).
     """
     if not v3_wa or not r2_words:
         return []
+
+    v3_text = [(w.get("text") or "").lower() for w in v3_wa]
     r2_norm = [(float(s), float(e), strip_prefix(l).lower()) for s, e, l in r2_words]
+    r2_text = [t[2] for t in r2_norm]
+
     r1_norm = None
+    v3_to_r1 = {}
     if r1_words:
         r1_norm = [(float(s), float(e), strip_prefix(l).lower()) for s, e, l in r1_words]
-    n = min(len(v3_wa), len(r2_norm))
+        r1_pairs = nw_align(v3_text, [t[2] for t in r1_norm])
+        for (vi, ri, is_match) in r1_pairs:
+            if is_match and vi is not None and ri is not None:
+                v3_to_r1[vi] = ri
+
+    pairs = nw_align(v3_text, r2_text)
     out = []
-    for i in range(n):
-        v = v3_wa[i]
-        vs, ve, vt = v.get("time_s"), v.get("time_e"), (v.get("text") or "").lower()
-        if vs is None or ve is None or not vt:
+    for (vi, ri2, is_match) in pairs:
+        if not is_match or vi is None or ri2 is None:
             continue
-        rs2, re2, rt2 = r2_norm[i]
-        if vt != rt2:
+        v = v3_wa[vi]
+        vs, ve = v.get("time_s"), v.get("time_e")
+        if vs is None or ve is None:
             continue
-        vs = float(vs)
-        ve = float(ve)
+        vs, ve = float(vs), float(ve)
+        rs2, re2, vt = r2_norm[ri2]
 
         r1_blk = None
         r1_vals = None
-        if r1_norm and i < len(r1_norm):
-            rs1, re1, rt1 = r1_norm[i]
-            if rt1 == vt:
-                r1_blk = {"start": round(rs1, 4), "end": round(re1, 4)}
-                r1_vals = (rs1, re1)
+        if r1_norm and vi in v3_to_r1:
+            rs1, re1, _ = r1_norm[v3_to_r1[vi]]
+            r1_blk = {"start": round(rs1, 4), "end": round(re1, 4)}
+            r1_vals = (rs1, re1)
 
         d_v3_r2_s = abs(vs - rs2) * 1000
         d_v3_r2_e = abs(ve - re2) * 1000
@@ -197,7 +250,7 @@ def per_word_deltas(v3_wa, r1_words, r2_words, min_delta_ms):
 
         deltas["max_abs"] = round(max_abs, 1)
         out.append({
-            "word_idx": i,
+            "word_idx": ri2,  # position in r2_words → matches utt_r2_words
             "word": vt,
             "v3": {"start": round(vs, 4), "end": round(ve, 4)},
             "r1": r1_blk,
@@ -237,10 +290,6 @@ def main():
                          "max_delta ranks word rows by max_abs; "
                          "utterance_sum ranks utterances by cumulative "
                          "max_abs then flattens in-utt by max_abs desc.")
-    ap.add_argument("--sidecar-repeated", type=Path, default=None,
-                    help="also write rows where the v3 text has repeated "
-                         "word tokens (position-pairing is unreliable there). "
-                         "Default: <out stem>.repeated.jsonl")
     ap.add_argument("--require-exact", action="store_true",
                     help="restrict to map entries with match_status=exact")
     ap.add_argument("--audio-ext", default="",
@@ -317,7 +366,6 @@ def main():
         text, dur, _ = v4_meta_by_id.get(v4_id, (None, None, None))
         full_r2_words = [[strip_prefix(l), round(float(s), 4), round(float(e), 4)]
                          for s, e, l in r2_words]
-        utt_repeated = has_repeated_tokens(v3_wa)
 
         for w in per_words:
             all_divs.append({
@@ -328,7 +376,6 @@ def main():
                 "word": w["word"],
                 "word_idx": w["word_idx"],
                 "tier": tier_of(w["deltas_ms"]["max_abs"]),
-                "utt_has_repeated_tokens": utt_repeated,
                 "v3": w["v3"],
                 "r1": w["r1"],
                 "r2": w["r2"],
@@ -386,19 +433,10 @@ def main():
         for d in out_rows:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
-    sidecar_path = a.sidecar_repeated or out_path.with_suffix(
-        ".repeated" + out_path.suffix)
-    rep_rows = [d for d in out_rows if d.get("utt_has_repeated_tokens")]
-    with sidecar_path.open("w", encoding="utf-8") as f:
-        for d in rep_rows:
-            f.write(json.dumps(d, ensure_ascii=False) + "\n")
-
     utts_touched = len({d["utterance_id"] for d in out_rows})
     print(f"       -> {out_path}")
-    print(f"       -> {sidecar_path}  (repeated-token rows: {len(rep_rows):,})")
     print(f"[done] divergences_written={len(out_rows):,}/{len(all_divs):,}  "
           f"utts_touched={utts_touched:,}  "
-          f"repeated_tokens={len(rep_rows):,}  "
           f"elapsed={time.monotonic()-t0:.0f}s")
 
 

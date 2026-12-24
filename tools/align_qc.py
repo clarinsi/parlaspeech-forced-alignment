@@ -3,40 +3,44 @@
 
 Consumes `divergences.jsonl` from `tools/collect_divergences.py` and lets a
 single curator cast per-word votes on which of (v3 Kaldi, r1 MFA, r2 MFA)
-placed the word correctly — or that none did, or that all three are
-acceptable, or that the row is unusable (systematic mangle).
+placed the word correctly. Decision rows carry independent `v3_ok`,
+`r1_ok`, `r2_ok` flags plus `disfluency` and `discard` so the schema is
+one-hot-friendly for downstream training.
 
 Patterns cribbed from fp_bootstrapper/04_qc/fp_qc.py (same Ivan, same DNA).
 
-Keybinds
-    1 / 2 / 3     v3 / r1 / r2 is the best placement
-    4 / 5 / 6     v3 / r1 / r2 is the offender (other two acceptable)
-    0 / N         neither is correct  (antigold)
-    A             all three acceptable
-    X             unusable (systematic mangle — discard from gold)
-    W             standalone freeform note
-    /             (after a decision) attach a comment to the just-written row
-    R             replay the word clip (narrow)
-    c / C         play ±1s / ±3s context around the word
-    S             re-render the spectrogram PNG
-    ↑ / ↓         prev / next undecided item (wraps)
-    J             jump to item # (1-indexed within current queue)
-    Z             reshuffle the remaining undecided items
-    Q / Esc       save and quit
+Keybinds (shortcut → flag combo on the decision row)
+    1    v3 only:   v3_ok=1 r1_ok=0 r2_ok=0
+    2    r1 only:   0 1 0
+    3    r2 only:   0 0 1
+    4    v3 bad:    0 1 1  (others acceptable)
+    5    r1 bad:    1 0 1
+    6    r2 bad:    1 1 0
+    A    all ok:    1 1 1
+    0/N  none ok:   0 0 0  (antigold)
+    X    discard:   discard=1  (systematic mangle; keep in log, drop from gold)
+    D    disfluency amend: re-emit last decision with disfluency=1
+    W    standalone freeform note
+    /    (after a decision) attach a comment to the just-written row
+    R    replay the clip (writes to --clip-wav / --clip-mp4)
+    c/C  wider pad (default 2s / 5s) around the same v3/r1/r2 span
+    S    re-render spec + MP4
+    ↑/↓  prev / next item (navigates freely, skips decided on advance)
+    J    jump to item #N
+    Z    reshuffle remaining undecided items
+    Q    save and quit
 
-Decision JSONL schema — one row written per keystroke:
+Decision JSONL schema — one row per keystroke:
     {
-      "div_id": "...", "ts": "2026-12-23T14:02:11+01:00",
-      "run_id": 1,
-      "decision": "v3_best"|"r1_best"|"r2_best"
-                 |"v3_bad"|"r1_bad"|"r2_bad"
-                 |"neither"|"all"|"discard"|"comment",
+      "div_id": "...", "ts": "2026-...", "run_id": 1,
+      "shortcut": "3" | "D" | "X" | ...,
+      "v3_ok":  true/false, "r1_ok": true/false, "r2_ok": true/false,
+      "disfluency": false, "discard": false,
       "comment": "optional freeform",
       "decision_time_s": 4.3,
       "played_contexts": ["R", "c"],
       "max_abs_delta_ms": 176,
-      "tier": "fine"|"coarse"|"catastrophic",
-      "utt_has_repeated_tokens": true
+      "tier": "fine" | "coarse" | "catastrophic"
     }
 
 On reload, the LATEST row per div_id wins (append-only amend semantics).
@@ -66,7 +70,11 @@ import soundfile as sf
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
-from align_qc_spec import render_png as _render_png  # noqa: E402
+from align_qc_spec import (  # noqa: E402
+    render_png as _render_png,
+    make_mp4 as _make_mp4,
+    have_ffmpeg,
+)
 
 
 # ─── constants ────────────────────────────────────────────────────────────
@@ -78,28 +86,33 @@ CR = {"\r", "\n"}
 DEFAULT_OUT_DIR = Path("ivan_dev/scratch/align_qc_runs")
 DEFAULT_SPEC_PNG = Path("/tmp/align_qc_spec.png")
 DEFAULT_CLIP_WAV = Path("/tmp/align_qc_clip.wav")
+DEFAULT_CLIP_MP4 = Path("/tmp/align_qc_clip.mp4")
 
-DECISION_KEYS = {
-    "1": "v3_best", "2": "r1_best", "3": "r2_best",
-    "4": "v3_bad",  "5": "r1_bad",  "6": "r2_bad",
-    "0": "neither", "n": "neither", "N": "neither",
-    "a": "all",     "A": "all",
-    "x": "discard", "X": "discard",
+# shortcut char → {flag: value, ...} plus a short human label for echo.
+# v3_ok/r1_ok/r2_ok are the per-system judgments; discard is orthogonal and
+# only set by X. disfluency is NEVER set by a direct shortcut — it's an
+# amend-only flag toggled by D on top of the previous decision.
+DECISION_SHORTCUTS = {
+    "1": ({"v3_ok": True,  "r1_ok": False, "r2_ok": False}, "v3 only"),
+    "2": ({"v3_ok": False, "r1_ok": True,  "r2_ok": False}, "r1 only"),
+    "3": ({"v3_ok": False, "r1_ok": False, "r2_ok": True},  "r2 only"),
+    "4": ({"v3_ok": False, "r1_ok": True,  "r2_ok": True},  "v3 bad (r1+r2 ok)"),
+    "5": ({"v3_ok": True,  "r1_ok": False, "r2_ok": True},  "r1 bad (v3+r2 ok)"),
+    "6": ({"v3_ok": True,  "r1_ok": True,  "r2_ok": False}, "r2 bad (v3+r1 ok)"),
+    "A": ({"v3_ok": True,  "r1_ok": True,  "r2_ok": True},  "all acceptable"),
+    "a": ({"v3_ok": True,  "r1_ok": True,  "r2_ok": True},  "all acceptable"),
+    "0": ({"v3_ok": False, "r1_ok": False, "r2_ok": False}, "none (antigold)"),
+    "N": ({"v3_ok": False, "r1_ok": False, "r2_ok": False}, "none (antigold)"),
+    "n": ({"v3_ok": False, "r1_ok": False, "r2_ok": False}, "none (antigold)"),
+    "X": ({"v3_ok": None,  "r1_ok": None,  "r2_ok": None, "discard": True}, "discard (systematic)"),
+    "x": ({"v3_ok": None,  "r1_ok": None,  "r2_ok": None, "discard": True}, "discard (systematic)"),
 }
-DECISION_LABEL = {
-    "v3_best": "v3 best",
-    "r1_best": "r1 best",
-    "r2_best": "r2 best",
-    "v3_bad":  "v3 bad (r1+r2 ok)",
-    "r1_bad":  "r1 bad (v3+r2 ok)",
-    "r2_bad":  "r2 bad (v3+r1 ok)",
-    "neither": "neither",
-    "all":     "all acceptable",
-    "discard": "discard (systematic)",
-    "comment": "comment",
-}
+
 COLOR_V3, COLOR_R1, COLOR_R2 = 203, 39, 77   # red-ish, blue-ish, green-ish
 TIER_COLORS = {"fine": 108, "coarse": 214, "catastrophic": 196}
+DONE_COLOR = 108
+DISFL_COLOR = 220
+DISCARD_COLOR = 196
 
 
 # ─── pretty-print helpers ─────────────────────────────────────────────────
@@ -321,7 +334,6 @@ class Item:
     r1: dict | None
     r2: dict | None
     utt_text: str
-    utt_has_repeated_tokens: bool
     raw: dict
 
 
@@ -348,7 +360,6 @@ def load_divergences(path):
                 r1=r.get("r1"),
                 r2=r.get("r2"),
                 utt_text=r.get("utt_text", ""),
-                utt_has_repeated_tokens=r.get("utt_has_repeated_tokens", False),
                 raw=r,
             ))
     return items
@@ -436,40 +447,79 @@ def _tier_tag(tier):
 
 
 def render_item_header(it, idx, total, n_done, remaining, ctx_words,
-                       resolved_path, spec_png, clip_wav, audio_only):
-    rep = c("  ⚠ repeated-tokens", 220, bold=True) if it.utt_has_repeated_tokens else ""
+                       resolved_path, spec_png, clip_wav, clip_mp4,
+                       audio_only, prev_decision):
     print()
-    print(b(f"── item {idx+1}/{total}  decided:{n_done}  remaining:{remaining} ──")
-          + rep)
-    print(f"  {_tier_tag(it.tier)}  max {c(f'{it.max_abs_delta_ms:.0f}ms', 196, bold=True)}  "
-          f"{dim(it.div_id)}")
+    tier = _tier_tag(it.tier)
+    counter = c(f"[{idx+1}/{total}  decided:{n_done}  todo:{remaining}]", 244, bold=True)
+    print(f"{counter} {tier}  {dim(it.div_id)}")
     utt_r2 = it.raw.get("utt_r2_words") or []
-    print("  " + b("ctx: ") + fmt_local_ctx(utt_r2, it.word_idx, ctx_words, it.word))
+    print("  " + dim("ctx:") + "  " + fmt_local_ctx(utt_r2, it.word_idx, ctx_words, it.word))
     print(f"  {c('v3:', COLOR_V3)} {_fmt_interval(it.v3, COLOR_V3)}   "
           f"{c('r1:', COLOR_R1)} {_fmt_interval(it.r1, COLOR_R1)}   "
           f"{c('r2:', COLOR_R2)} {_fmt_interval(it.r2, COLOR_R2)}")
-    print("  " + _fmt_deltas(it.raw.get("deltas_ms", {})))
+    print("  " + dim("deltas:") + "  " + _fmt_deltas(it.raw.get("deltas_ms", {})))
     if resolved_path is None:
         stored_tail = "/".join((it.audio_path or "").split("/")[-3:]) or "(none)"
         print(c(f"  audio: MISSING  (stored: {stored_tail})", 196, bold=True))
     else:
         live = resolved_path.exists()
-        tag = c("ok", 108) if live else c("resolved but vanished", 196, bold=True)
+        tag = c("ok", DONE_COLOR) if live else c("vanished", 196, bold=True)
         src = "stored" if str(resolved_path) == (it.audio_path or "") else "fallback"
         print(dim(f"  audio: {resolved_path}  [{tag}, {src}]"))
         if not audio_only:
-            print(dim(f"  spec:  {spec_png}"))
-        print(dim(f"  clip:  {clip_wav}"))
+            print(dim(f"  video: {clip_mp4}")
+                  + dim(f"   ·  spec: {spec_png}  ·  clip: {clip_wav}"))
+    if prev_decision:
+        print("  " + _fmt_prev(prev_decision))
 
 
-def print_statusbar():
-    print()
-    print("  " + b("1/2/3") + " best  " + b("4/5/6") + " offender  "
-          + b("0/N") + " none  " + b("A") + " all  " + b("X") + " discard  "
-          + b("W") + " note  " + b("/") + " attach")
-    print("  " + b("R") + " replay  " + b("c/C") + " ctx 1s/3s  "
-          + b("S") + " spec  " + b("↑/↓") + " nav  " + b("J") + " jump  "
-          + b("Z") + " reshuffle  " + b("Q") + " quit")
+def _fmt_prev(row):
+    """Compact one-line echo of the most recent decision for this div_id."""
+    parts = []
+    if row.get("discard"):
+        parts.append(c("discard", DISCARD_COLOR, bold=True))
+    else:
+        for key, color in (("v3_ok", COLOR_V3), ("r1_ok", COLOR_R1), ("r2_ok", COLOR_R2)):
+            v = row.get(key)
+            if v is None:
+                continue
+            tag = key[:2] + ("+" if v else "–")
+            parts.append(c(tag, color, bold=bool(v)))
+    if row.get("disfluency"):
+        parts.append(c("disfl", DISFL_COLOR, bold=True))
+    if row.get("comment"):
+        parts.append(dim("note=" + json.dumps(row["comment"])[:40]))
+    tag = c("[✓ prev]", DONE_COLOR, bold=True)
+    return tag + "  " + "  ".join(parts) if parts else tag
+
+
+def make_help_panel():
+    bK = b
+    k = lambda s: bK("[" + s + "]")
+    return (
+        "\n"
+        f"┌─ keys ─────────────────────────────────────────────────────────────────┐\n"
+        f"│  {k('1')} v3 only · {k('2')} r1 only · {k('3')} r2 only                        │\n"
+        f"│  {k('4')} v3 bad  · {k('5')} r1 bad  · {k('6')} r2 bad                        │\n"
+        f"│  {k('A')} all ok  · {k('0')}/{k('N')} none ok (antigold) · {k('X')} discard systematic   │\n"
+        f"│  {k('D')} amend last with disfluency flag                                 │\n"
+        f"│  {k('W')} freeform note    {k('/')} attach comment to last decision         │\n"
+        f"│  {k('R')} replay clip     {k('c')}/{k('C')} wider pad  {k('S')} refresh spec           │\n"
+        f"│  {k('↑/↓')} navigate  {k('J')} jump #N  {k('Z')} reshuffle undecided  {k('Q')} save+quit │\n"
+        f"│  {c('[✓]', DONE_COLOR)} = already decided — revisit at will; latest row wins       │\n"
+        f"└────────────────────────────────────────────────────────────────────────┘\n"
+    )
+
+
+def make_status_bar():
+    k = lambda s: b("[" + s + "]")
+    return (
+        f"  {k('1')}v3 {k('2')}r1 {k('3')}r2  {k('4')}¬v3 {k('5')}¬r1 {k('6')}¬r2  "
+        f"{k('A')}all {k('0')}none {k('X')}disc {k('D')}disfl  "
+        f"{k('W')}note {k('/')}attach  |  "
+        f"{k('R')}eplay {k('c/C')}tx {k('S')}pec  {k('↑↓')}nav {k('J')}ump {k('Q')}uit"
+    )
 
 
 # ─── main loop ────────────────────────────────────────────────────────────
@@ -562,33 +612,52 @@ def _span_bounds(v3, r1, r2):
 
 
 def _play_if(player, resolved_path, iv, pad_s, actions_log, action_tag):
+    """Writes a clip to --clip-wav. Returns True on success (so the caller can
+    conditionally make an MP4 afterwards)."""
     if resolved_path is None or iv is None:
-        return
+        return False
     try:
         clip = load_clip(resolved_path, iv["start"], iv["end"], pad_s)
         player.play(clip)
         actions_log.append(action_tag)
+        return True
     except FileNotFoundError:
         print(dim(f"  (audio missing: {resolved_path})"))
     except Exception as ex:
         print(dim(f"  (playback error: {ex})"))
+    return False
 
 
 def _render_if(it, resolved_path, spec_png, pad_s):
-    """Trigger a spec PNG render for the current item. Silently skip on errors.
-    The spec window matches what _play_if uses: [min_start - pad_s, max_end + pad_s]."""
+    """Render the spec PNG for this item. Returns the axis bbox px tuple on
+    success (needed by the MP4 cursor writer), or None on skip/failure."""
     if resolved_path is None or it.v3 is None or it.r2 is None:
-        return
+        return None
     try:
-        _render_png(
+        result = _render_png(
             out_path=spec_png,
             audio_path=resolved_path,
             word=it.word,
             v3=it.v3, r1=it.r1, r2=it.r2,
             pad_s=pad_s,
         )
+        if result is None:
+            return None
+        if isinstance(result, tuple):
+            return result[1]  # axis_bbox_px
+        return None
     except Exception as ex:
         print(dim(f"  (spec render skipped: {ex})"))
+        return None
+
+
+def _mp4_if(spec_png, clip_wav, mp4_path, axis_bbox_px):
+    if axis_bbox_px is None:
+        return
+    try:
+        _make_mp4(spec_png, clip_wav, mp4_path, axis_bbox_px)
+    except Exception as ex:
+        print(dim(f"  (mp4 build skipped: {ex})"))
 
 
 def fmt_local_ctx(utt_r2_words, word_idx, radius, target):
@@ -637,9 +706,16 @@ def main():
     ap.add_argument("--spec-png", type=Path, default=DEFAULT_SPEC_PNG,
                     help=f"spec PNG path (default: {DEFAULT_SPEC_PNG})")
     ap.add_argument("--clip-wav", type=Path, default=DEFAULT_CLIP_WAV,
-                    help=f"stable WAV path for the current clip; open once in "
-                         f"VSCode's audio preview and it auto-refreshes "
-                         f"(default: {DEFAULT_CLIP_WAV})")
+                    help=f"stable WAV path for the current clip (default: "
+                         f"{DEFAULT_CLIP_WAV})")
+    ap.add_argument("--clip-mp4", type=Path, default=DEFAULT_CLIP_MP4,
+                    help=f"stable MP4 path: spec + audio + sliding cursor. "
+                         f"Open once in VSCode's media preview; VSCode plays "
+                         f"the video and the yellow cursor tracks playback "
+                         f"across the spectrogram (default: {DEFAULT_CLIP_MP4})")
+    ap.add_argument("--no-mp4", action="store_true",
+                    help="skip the MP4 build step (keep PNG + WAV only). "
+                         "Useful if ffmpeg render time hurts your pace.")
     ap.add_argument("--audio-root", type=Path, default=None,
                     help="fallback root for audio when the stored path is a "
                          "dead symlink (tries progressive path suffixes + "
@@ -715,7 +791,10 @@ def main():
 
     print(f"[4/4] start curator loop — {len(queue) - len(decided):,} undecided  "
           f"→ {run_path}")
-    print_statusbar()
+    if not have_ffmpeg() and not a.no_mp4:
+        print(dim("  (ffmpeg not found — MP4 cursor disabled; use VSCode "
+                  "audio preview on --clip-wav instead)"))
+    print(make_help_panel())
 
     log_f = run_path.open("a", encoding="utf-8")
     player = Player(sr=16000, clip_path=a.clip_wav, use_aplay=a.aplay)
@@ -737,20 +816,23 @@ def main():
             remaining = sum(1 for qit in queue if qit.div_id not in decided)
             autoplay = (not a.no_autoplay) and (it.div_id not in decided)
 
+            prev = decided.get(it.div_id)
             render_item_header(it, idx, len(queue), len(decided), remaining,
                                a.ctx_words, resolved_path, a.spec_png,
-                               a.clip_wav, a.audio_only)
-            if it.div_id in decided:
-                print(c("  ✓ decided: " + decided[it.div_id].get("decision", "?"),
-                        108))
+                               a.clip_wav, a.clip_mp4, a.audio_only, prev)
+            print(make_status_bar())
 
             actions_log = []
             span = _span_bounds(it.v3, it.r1, it.r2)
+            axis_bbox_px = None
             if not a.audio_only:
-                _render_if(it, resolved_path, a.spec_png, a.pad_s)
+                axis_bbox_px = _render_if(it, resolved_path, a.spec_png, a.pad_s)
+            played = False
             if autoplay:
-                _play_if(player, resolved_path, span, a.pad_s,
-                         actions_log, "auto")
+                played = _play_if(player, resolved_path, span, a.pad_s,
+                                  actions_log, "auto")
+            if played and axis_bbox_px is not None and not a.no_mp4:
+                _mp4_if(a.spec_png, a.clip_wav, a.clip_mp4, axis_bbox_px)
             t_item = time.monotonic()
 
             consumed = False
@@ -785,32 +867,28 @@ def main():
                                 if qit.div_id not in decided), 0)
                     consumed = True
                     break
-                if ch in ("R", "r"):
-                    _play_if(player, resolved_path, span, a.pad_s,
-                             actions_log, "R")
-                    continue
-                if ch == "c":
-                    _play_if(player, resolved_path, span, a.ctx_small_s,
-                             actions_log, "c")
-                    continue
-                if ch == "C":
-                    _play_if(player, resolved_path, span, a.ctx_large_s,
-                             actions_log, "C")
+                if ch in ("R", "r", "c", "C"):
+                    pad = {"R": a.pad_s, "r": a.pad_s,
+                           "c": a.ctx_small_s, "C": a.ctx_large_s}[ch]
+                    played = _play_if(player, resolved_path, span, pad,
+                                      actions_log, ch)
+                    if played and axis_bbox_px is not None and not a.no_mp4:
+                        _mp4_if(a.spec_png, a.clip_wav, a.clip_mp4, axis_bbox_px)
                     continue
                 if ch in ("S", "s"):
-                    _render_if(it, resolved_path, a.spec_png, a.pad_s)
+                    axis_bbox_px = _render_if(it, resolved_path, a.spec_png, a.pad_s)
                     actions_log.append("S")
                     print(dim(f"  spec re-rendered → {a.spec_png}"))
                     continue
                 if ch in ("W", "w"):
                     note = read_line_raw(b("note → "))
                     if note:
-                        row = _build_row(it, "comment", note,
-                                         next_n, actions_log, t_item)
+                        row = _build_row(it, "W", note, next_n, actions_log, t_item,
+                                         base_prev=None)
                         _append(log_f, row)
                         decided[it.div_id] = row
                         last_div_id_written = it.div_id
-                        print(c("  ✓ note saved", 108))
+                        print(c("  ✓ note saved", DONE_COLOR, bold=True))
                     continue
                 if ch == "/":
                     if last_div_id_written != it.div_id:
@@ -819,20 +897,34 @@ def main():
                     note = read_line_raw(b("attach comment → "))
                     if note:
                         prev = decided[it.div_id]
-                        row = _build_row(it, prev.get("decision", "comment"),
-                                         note, next_n, actions_log, t_item)
+                        row = _build_row(it, prev.get("shortcut", "/"), None,
+                                         next_n, actions_log, t_item,
+                                         base_prev=prev, comment=note)
                         _append(log_f, row)
                         decided[it.div_id] = row
-                        print(c("  ✓ comment attached", 108))
+                        print(c("  ✓ comment attached", DONE_COLOR, bold=True))
                     continue
-                if ch in DECISION_KEYS:
-                    dec = DECISION_KEYS[ch]
-                    row = _build_row(it, dec, None, next_n, actions_log, t_item)
+                if ch in ("D", "d"):
+                    if last_div_id_written != it.div_id:
+                        print(dim("  no recent decision on this item to flag disfluency."))
+                        continue
+                    prev = decided[it.div_id]
+                    row = _build_row(it, prev.get("shortcut", "D"), None,
+                                     next_n, actions_log, t_item,
+                                     base_prev=prev, disfluency=True)
+                    _append(log_f, row)
+                    decided[it.div_id] = row
+                    print(c("  ✓ disfluency flagged", DISFL_COLOR, bold=True))
+                    continue
+                if ch in DECISION_SHORTCUTS:
+                    flags, label = DECISION_SHORTCUTS[ch]
+                    row = _build_row(it, ch, None, next_n, actions_log, t_item,
+                                     flags=flags)
                     _append(log_f, row)
                     decided[it.div_id] = row
                     last_div_id_written = it.div_id
-                    print(c(f"  ✓ {DECISION_LABEL[dec]}", 108, bold=True))
-                    # advance to next undecided
+                    tier_col = TIER_COLORS.get(it.tier, DONE_COLOR)
+                    print(c(f"  ✓ {label}", tier_col, bold=True))
                     nxt = _next_undecided(queue, idx + 1, decided)
                     if nxt is None:
                         print()
@@ -870,19 +962,46 @@ def _next_undecided(queue, start, decided):
     return None
 
 
-def _build_row(it, decision, comment, run_n, actions_log, t_item):
+def _build_row(it, shortcut, note, run_n, actions_log, t_item,
+               flags=None, base_prev=None, disfluency=None, comment=None):
+    """Compose a decision JSONL row.
+
+    * flags: {v3_ok, r1_ok, r2_ok, discard?} dict from DECISION_SHORTCUTS.
+      When given, these override the base.
+    * base_prev: if set, carry its flag values forward (amend semantics).
+    * disfluency: True toggles the disfluency flag on this row.
+    * comment: string attached to this row.
+
+    If only `note` is given (standalone W), flags stay None; the row is a
+    comment-only record.
+    """
     row = {
         "div_id": it.div_id,
         "ts": _iso_now(),
         "run_id": run_n,
-        "decision": decision,
-        "comment": comment,
+        "shortcut": shortcut,
+        "v3_ok": None, "r1_ok": None, "r2_ok": None,
+        "disfluency": False,
+        "discard": False,
+        "comment": None,
         "decision_time_s": round(time.monotonic() - t_item, 2),
         "played_contexts": list(actions_log),
         "max_abs_delta_ms": it.max_abs_delta_ms,
         "tier": it.tier,
-        "utt_has_repeated_tokens": it.utt_has_repeated_tokens,
     }
+    if base_prev is not None:
+        for k in ("v3_ok", "r1_ok", "r2_ok", "disfluency", "discard", "comment"):
+            if k in base_prev:
+                row[k] = base_prev[k]
+    if flags is not None:
+        for k, v in flags.items():
+            row[k] = v
+    if disfluency is not None:
+        row["disfluency"] = bool(disfluency)
+    if comment is not None:
+        row["comment"] = comment
+    if note is not None:
+        row["comment"] = note
     return row
 
 

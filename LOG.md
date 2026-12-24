@@ -10,6 +10,21 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-24 02:50 · align-QC round 3: NW pairing, MP4 cursor, multi-flag schema
+
+Three structural fixes based on first-pass curation feedback:
+
+- **Producer pairing — Needleman-Wunsch.** Position-based v3↔r2 pairing was generating cascading false positives (both aligners can drop/insert words independently; one filled-pause or skipped Kaldi token shifts all subsequent indices). `tools/collect_divergences.py` now does global sequence alignment on normalized text (`strip_prefix + .lower()`), emits divergences only for match cells. r1 is aligned independently against v3 and joined where both have a match. Word_idx on emitted rows is the r2 word index (so `fmt_local_ctx` keeps resolving to the right context word). Dropped `utt_has_repeated_tokens` flag and `.repeated.jsonl` sidecar — obsolete with NW. **Requires producer rerun** (~40 min).
+- **MP4 playback with sliding cursor.** Static PNG + separately-played WAV left no way to tell what part of the audio was playing. `tools/align_qc_spec.py` now captures the spectrogram's axis bbox in PNG pixel coords after savefig and builds `/tmp/align_qc_clip.mp4` via ffmpeg's `drawbox` filter with a time-expression `x=L+W*t/dur`. Yellow 2px vertical line spans the full stacked figure, synced to audio playback. VSCode's media preview plays MP4 directly. Falls back silently to PNG+WAV if ffmpeg missing. Build time ~0.5–1s per item. `--no-mp4` opts out.
+- **Decision schema — multi-flag + disfluency.** Rewrote the decision row to carry independent `v3_ok`, `r1_ok`, `r2_ok`, `disfluency`, `discard` fields instead of a single enum. Shortcut keys (1-6/A/N/X) set flag combos; `D` after any decision amends with `disfluency=true`; `/` attaches a comment; `W` writes a standalone note-only row. `shortcut` field preserves the keystroke for audit. Append-only: latest row per div_id wins on reload. Downstream one-hot is trivial.
+- **TUI port.** `make_help_panel()` boxed startup panel + `make_status_bar()` one-liner under each item, both styled after `fp_bootstrapper/04_qc/fp_qc.py`. Prev-decision echo line shows a compact color-coded summary (`v3+ r1– r2+ disfl`) when revisiting an already-decided item.
+
+All sat on top of the audio fallback + `--audio-root` fix from round 2. `--aplay` still off by default (remote server stays silent).
+
+**Next:** Ivan reruns the producer with NW pairing, then reruns `align_qc.py` against the new divergences.jsonl. Open `/tmp/align_qc_clip.mp4` in VSCode's media preview once per session.
+
+---
+
 ## 2026-12-24 01:30 · align-QC round 2: audio fallback, word-centered ctx, Praat spec port
 
 - **what:**

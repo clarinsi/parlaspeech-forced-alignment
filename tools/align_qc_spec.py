@@ -27,6 +27,8 @@ Standalone smoke-test:
 from __future__ import annotations
 
 import argparse
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -315,9 +317,80 @@ def render_png(out_path, audio_path, word, v3, r1, r2,
     ax_r2.tick_params(axis="x", labelbottom=True, colors=txt_col, labelsize=7)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    # Trigger layout so ax bboxes are stable before savefig + bbox query.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    bbox_spec = ax_spec.get_window_extent(renderer)
+    bbox_r2 = ax_r2.get_window_extent(renderer)
+    fig_w_px, fig_h_px = fig.canvas.get_width_height()
+    # matplotlib origin is bottom-left; PNG is top-left — flip y.
+    ax_left_px   = int(bbox_spec.x0)
+    ax_right_px  = int(bbox_spec.x1)
+    cursor_top_px = max(0, fig_h_px - int(bbox_spec.y1))
+    cursor_bot_px = min(fig_h_px, fig_h_px - int(bbox_r2.y0))
+    axis_bbox_px = (ax_left_px, ax_right_px,
+                    cursor_top_px, cursor_bot_px,
+                    fig_w_px, fig_h_px,
+                    t0, t1)
+
     fig.savefig(str(out_path), dpi=DPI, facecolor=fig.get_facecolor())
     plt.close(fig)
-    return out_path
+    return out_path, axis_bbox_px
+
+
+def have_ffmpeg():
+    return shutil.which("ffmpeg") is not None
+
+
+def make_mp4(spec_png, clip_wav, mp4_path, axis_bbox_px,
+             cursor_color="yellow@0.9", cursor_width=2, framerate=25):
+    """Combine spec PNG + clip WAV into an MP4 with a vertical cursor line
+    sliding across the time axis in sync with audio playback.
+
+    axis_bbox_px: tuple returned by render_png — (ax_left_px, ax_right_px,
+    cursor_top_px, cursor_bot_px, fig_w_px, fig_h_px, t_start_s, t_end_s).
+
+    Returns the output path on success, or None on failure (ffmpeg missing,
+    missing inputs, nonzero exit).
+    """
+    spec_png = Path(spec_png)
+    clip_wav = Path(clip_wav)
+    mp4_path = Path(mp4_path)
+    if not spec_png.exists() or not clip_wav.exists():
+        return None
+    if not have_ffmpeg():
+        return None
+    ax_left, ax_right, y_top, y_bot, _fw, _fh, t_start, t_end = axis_bbox_px
+    dur = max(0.01, t_end - t_start)
+    ax_w = max(1, ax_right - ax_left)
+    cur_h = max(1, y_bot - y_top)
+    # x=L + W*t/dur    draws a 2-px vertical bar starting at the axis left
+    # at t=0 and reaching the axis right at t=dur (= end of audio clip).
+    drawbox = (f"drawbox="
+               f"x='{ax_left}+{ax_w}*t/{dur:.4f}':"
+               f"y={y_top}:w={cursor_width}:h={cur_h}:"
+               f"color={cursor_color}:t=fill")
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-loop", "1", "-framerate", str(framerate), "-i", str(spec_png),
+        "-i", str(clip_wav),
+        "-filter_complex", f"[0:v]{drawbox}[v]",
+        "-map", "[v]", "-map", "1:a",
+        "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "160k",
+        "-shortest",
+        "-movflags", "+faststart",
+        str(mp4_path),
+    ]
+    try:
+        subprocess.run(cmd, check=True, capture_output=True)
+    except subprocess.CalledProcessError as ex:
+        sys.stderr.write(
+            f"[warn] ffmpeg failed: {ex.returncode}\n"
+            f"       stderr: {ex.stderr.decode('utf-8', 'replace')[:400]}\n")
+        return None
+    return mp4_path
 
 
 def _cli():
@@ -338,8 +411,9 @@ def _cli():
     v3 = {"start": a.v3_s, "end": a.v3_e}
     r2 = {"start": a.r2_s, "end": a.r2_e}
     r1 = {"start": a.r1[0], "end": a.r1[1]} if a.r1 else None
-    out = render_png(a.out, a.audio, a.word, v3, r1, r2,
-                     pad_s=a.pad, dark_bg=a.dark)
+    result = render_png(a.out, a.audio, a.word, v3, r1, r2,
+                        pad_s=a.pad, dark_bg=a.dark)
+    out = result[0] if isinstance(result, tuple) else result
     if not out:
         print("render failed (audio missing or no bounds)", file=sys.stderr)
         sys.exit(1)
