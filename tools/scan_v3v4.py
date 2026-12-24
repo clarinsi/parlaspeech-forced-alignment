@@ -168,6 +168,16 @@ def read_tg_words(tg_path):
             if (lab or "").strip() and (lab or "").strip().lower() not in SIL]
 
 
+def read_tg_phones(tg_path):
+    try:
+        tiers = textgrid.read(str(tg_path))
+        phones = textgrid.tier(tiers, "phones")
+    except Exception:
+        return None
+    return [(s, e, lab) for s, e, lab in phones
+            if (lab or "").strip() and (lab or "").strip().lower() not in SIL]
+
+
 def build_file_index(root, suffixes):
     """Recursively index files under root by stem. First-wins per stem."""
     idx = {}

@@ -39,9 +39,44 @@ import textgrid  # noqa: E402,F401  (used indirectly via scan_v3v4.read_tg_words
 from scan_v3v4 import (  # noqa: E402
     build_file_index,
     clean_key,
+    read_tg_phones,
     read_tg_words,
     strip_prefix,
 )
+
+
+VOWELS = set("aeiou")
+
+
+def count_syll(word):
+    """Syllable count for a (prefix-stripped, lowercase) word.
+    Nuclei: a/e/i/o/u always; syllabic r counts only when NEITHER neighbour
+    is a vowel (South-Slavic "prst", "vrh", "trg"). ASCII-only — upstream
+    already lowercases + strips diacritics via strip_prefix / normalise.
+    """
+    if not word:
+        return 0
+    n = 0
+    L = len(word)
+    for i, ch in enumerate(word):
+        if ch in VOWELS:
+            n += 1
+        elif ch == "r":
+            prev_v = i > 0 and word[i - 1] in VOWELS
+            next_v = i < L - 1 and word[i + 1] in VOWELS
+            if not prev_v and not next_v:
+                n += 1
+    return n
+
+
+SYLL_BUCKETS = [("syll1", 1, 1), ("syll23", 2, 3), ("syll4p", 4, 10**9)]
+
+
+def syll_bucket_of(syll_n):
+    for name, lo, hi in SYLL_BUCKETS:
+        if lo <= syll_n <= hi:
+            return name
+    return SYLL_BUCKETS[0][0]
 
 
 TIER_BOUNDS = [
@@ -152,6 +187,8 @@ def collect_needed_ids(map_path, min_delta_ms, require_exact):
 
 
 def load_v3_words_align(v3_path, needed_ids):
+    """Return {id: (words_align, chars_align)}. chars_align is the v3
+    phone-level timing source (list-of-lists; one inner list per word)."""
     out = {}
     with v3_path.open(encoding="utf-8") as f:
         for line in f:
@@ -161,7 +198,26 @@ def load_v3_words_align(v3_path, needed_ids):
                 continue
             rid = r.get("id")
             if rid in needed_ids:
-                out[rid] = r.get("words_align")
+                out[rid] = (r.get("words_align"), r.get("chars_align"))
+    return out
+
+
+def v3_phones_from_chars(chars_align):
+    """Flatten v3 chars_align → [[text, start, end], ...]. One entry per
+    character (= phone-equivalent). Preserves time order."""
+    if not chars_align:
+        return []
+    out = []
+    for word_chars in chars_align:
+        if not word_chars:
+            continue
+        for c in word_chars:
+            t = (c.get("text") or "").strip()
+            s = c.get("time_s")
+            e = c.get("time_e")
+            if not t or s is None or e is None:
+                continue
+            out.append([t, round(float(s), 4), round(float(e), 4)])
     return out
 
 
@@ -341,7 +397,10 @@ def main():
     for i, rec in enumerate(kept_map):
         v4_id = rec["v4_id"]
         v3_id = rec["v3_id"]
-        v3_wa = v3_wa_by_id.get(v3_id)
+        v3_entry = v3_wa_by_id.get(v3_id)
+        if not v3_entry:
+            continue
+        v3_wa, v3_chars = v3_entry
         if not v3_wa:
             continue
         key = clean_key(v4_id)
@@ -352,8 +411,10 @@ def main():
         r2_words = read_tg_words(r2_tg)
         if not r2_words:
             continue
+        r2_phones = read_tg_phones(r2_tg) or []
         r1_tg = r1_idx.get(key)
         r1_words = read_tg_words(r1_tg) if r1_tg else None
+        r1_phones = read_tg_phones(r1_tg) if r1_tg else []
 
         per_words = per_word_deltas(v3_wa, r1_words, r2_words, a.min_delta_ms)
         if not per_words:
@@ -366,8 +427,25 @@ def main():
         text, dur, _ = v4_meta_by_id.get(v4_id, (None, None, None))
         full_r2_words = [[strip_prefix(l), round(float(s), 4), round(float(e), 4)]
                          for s, e, l in r2_words]
+        full_r1_words = (
+            [[strip_prefix(l), round(float(s), 4), round(float(e), 4)]
+             for s, e, l in r1_words] if r1_words else []
+        )
+        full_v3_words = [
+            [(w.get("text") or ""),
+             round(float(w.get("time_s") or 0.0), 4),
+             round(float(w.get("time_e") or 0.0), 4)]
+            for w in v3_wa
+            if w.get("time_s") is not None and w.get("time_e") is not None
+        ]
+        full_r2_phones = [[strip_prefix(l), round(float(s), 4), round(float(e), 4)]
+                          for s, e, l in r2_phones]
+        full_r1_phones = [[strip_prefix(l), round(float(s), 4), round(float(e), 4)]
+                          for s, e, l in r1_phones]
+        full_v3_phones = v3_phones_from_chars(v3_chars)
 
         for w in per_words:
+            syll_n = count_syll(w["word"])
             all_divs.append({
                 "div_id": f"{v4_id}__w{w['word_idx']:03d}",
                 "utterance_id": v4_id,
@@ -375,6 +453,8 @@ def main():
                 "parent": rec.get("parent", ""),
                 "word": w["word"],
                 "word_idx": w["word_idx"],
+                "syll_n": syll_n,
+                "syll_bucket": syll_bucket_of(syll_n),
                 "tier": tier_of(w["deltas_ms"]["max_abs"]),
                 "v3": w["v3"],
                 "r1": w["r1"],
@@ -383,7 +463,12 @@ def main():
                 "audio_path": audio_path,
                 "audio_dur_s": round(float(dur), 3) if dur else None,
                 "utt_text": text,
+                "utt_v3_words": full_v3_words,
+                "utt_r1_words": full_r1_words,
                 "utt_r2_words": full_r2_words,
+                "utt_v3_phones": full_v3_phones,
+                "utt_r1_phones": full_r1_phones,
+                "utt_r2_phones": full_r2_phones,
             })
 
         if (i + 1) % report_every == 0:
@@ -414,17 +499,33 @@ def main():
         return out
 
     if a.per_tier:
+        # Stratify each tier further across syllable buckets 1 / 2-3 / 4+
+        # (approx per_tier/3 per cell). Keeps total size ≈ per_tier × #tiers.
+        n_syll = len(SYLL_BUCKETS)
+        base = a.per_tier // n_syll
+        extra = a.per_tier - base * n_syll   # give any remainder to syll1
+        per_cell = {name: (base + (1 if i == 0 and extra else 0))
+                    for i, (name, _, _) in enumerate(SYLL_BUCKETS)}
         out_rows = []
         tier_stats = {}
-        for name, _, _ in TIER_BOUNDS:
-            group = [d for d in all_divs if d["tier"] == name]
-            ranked = _rank_within(group)
-            kept = ranked[:a.per_tier]
-            out_rows.extend(kept)
-            tier_stats[name] = (len(group), len(kept))
-        print("       per-tier slice (--per-tier={}):".format(a.per_tier))
-        for name, (pool, kept) in tier_stats.items():
-            print(f"         {name:<13} pool={pool:,}  kept={kept:,}")
+        print("       per-tier slice (--per-tier={}, syll buckets {}):".format(
+            a.per_tier, "/".join(n for n, _, _ in SYLL_BUCKETS)))
+        for tname, _, _ in TIER_BOUNDS:
+            tier_group = [d for d in all_divs if d["tier"] == tname]
+            kept_total = 0
+            cells = []
+            for sname, _, _ in SYLL_BUCKETS:
+                cell = [d for d in tier_group if d["syll_bucket"] == sname]
+                ranked = _rank_within(cell)
+                kept = ranked[:per_cell[sname]]
+                out_rows.extend(kept)
+                kept_total += len(kept)
+                cells.append((sname, len(cell), len(kept)))
+            tier_stats[tname] = (len(tier_group), kept_total, cells)
+        for tname, (pool, kept, cells) in tier_stats.items():
+            print(f"         {tname:<13} pool={pool:,}  kept={kept:,}")
+            for sname, p, k in cells:
+                print(f"           {sname:<7} pool={p:,}  kept={k:,}")
     else:
         ranked = _rank_within(all_divs)
         out_rows = ranked[:a.limit] if a.limit else ranked

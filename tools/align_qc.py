@@ -634,12 +634,19 @@ def _render_if(it, resolved_path, spec_png, pad_s):
     if resolved_path is None or it.v3 is None or it.r2 is None:
         return None
     try:
+        raw = it.raw or {}
         result = _render_png(
             out_path=spec_png,
             audio_path=resolved_path,
             word=it.word,
             v3=it.v3, r1=it.r1, r2=it.r2,
             pad_s=pad_s,
+            ctx_v3=raw.get("utt_v3_words") or None,
+            ctx_r1=raw.get("utt_r1_words") or None,
+            ctx_r2=raw.get("utt_r2_words") or None,
+            phones_v3=raw.get("utt_v3_phones") or None,
+            phones_r1=raw.get("utt_r1_phones") or None,
+            phones_r2=raw.get("utt_r2_phones") or None,
         )
         if result is None:
             return None

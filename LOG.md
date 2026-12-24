@@ -10,6 +10,30 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-24 15:12 · align-QC context tiers + phone notches + syll-bucket sampling
+
+Four-way change so the curator can see **what phrase** they're judging and **where phone boundaries fall**, not just the isolated target word.
+
+- **Producer schema extended** (`collect_divergences.py`):
+  - `load_v3_words_align` now returns `(words_align, chars_align)` per id. V3 phone timings come from `chars_align` (char-level, Kaldi MFA).
+  - New `scan_v3v4.read_tg_phones` mirrors `read_tg_words` on the "phones" tier.
+  - Added `count_syll(word)` helper. Rule: `a/e/i/o/u` always count; syllabic `r` counts only when *neither* neighbour is a vowel (`prst`=1, `završno`=3, `vrh`=1).
+  - Each divergence record now carries six new context arrays: `utt_{v3,r1,r2}_words` + `utt_{v3,r1,r2}_phones` (same `[text, start, end]` shape as the existing `utt_r2_words`), plus `syll_n` and `syll_bucket` on the target.
+- **Sampling stratified by syllable buckets**: `--per-tier N` now splits each of fine/coarse/catastrophic across syll buckets `1 / 2-3 / 4+` (`SYLL_BUCKETS` constant), ≈ `N/3` per cell → **9 cells per shard**. Total output size stays ≈ `N × #tiers`. Print breakdown shows pool + kept per cell.
+- **Spec renderer rewrite** (`align_qc_spec.py::_draw_interval_bar`):
+  - Context words within the visible window laid out as light-gray boxes with labels (Praat-tier style). Target interval still drawn on top in system color (zorder bumped so overlay stays legible).
+  - Phone-boundary notches (ruler-style, top + bottom of the bar) from the system's phone list. Dedup'd to a set of boundary times so adjacent-phone shared edges don't double-stroke.
+  - `render_png` signature grew `ctx_{v3,r1,r2}` + `phones_{v3,r1,r2}` kwargs (all optional — backward compat with old records).
+- **Consumer threading** (`align_qc.py::_render_if`): pulls the new arrays off `it.raw` and passes them through.
+
+Verified with a Croatian-ish synthetic phrase (`ako se uzme u obzir treba pažljivo pratiti`, target `treba`): pixel scan on `/tmp/_test_spec.png` finds gray context (~28k px per row), colored targets (red/blue/green), notch pixels (~5k per row). MP4 cursor still sweeps cleanly (206 → 694 → 1282 px at t=0.1/0.5/1.0 s).
+
+**Deferred (TODO in `render_png` docstring):** window logic should switch from `pad_s`-based to `±3 context words with ≥1 s minimum pad`, with the clip WAV cut to the same window ("audio and words should match"). Currently context is clipped to the existing `pad_s` window; functional but doesn't honour the ±3-word rule yet.
+
+**Next:** Ivan reruns `collect_divergences.py` — new fields are produced, and the sampling spreads across syll buckets (expect 1/3 of each tier to be single-syllable, 1/3 2-3-syll, 1/3 4+-syll). Then curate against the new schema.
+
+---
+
 ## 2026-12-24 14:00 · align-QC MP4 playback fixes (codec, cursor render, dpi)
 
 Round-3 MP4 output had several issues surfaced by first in-anger use. All land in `tools/align_qc_spec.py`:

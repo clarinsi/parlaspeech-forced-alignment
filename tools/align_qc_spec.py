@@ -97,7 +97,15 @@ def _fallback_spectrogram(audio, sr, max_hz=SPEC_MAX_HZ):
     return db[mask], t_axis, f_axis[mask]
 
 
-def _draw_interval_bar(ax, system, interval, color, x_min, x_max):
+def _draw_interval_bar(ax, system, interval, color, x_min, x_max,
+                       context_words=None, phones=None):
+    """Render a Praat-tier-style interval row.
+
+    Context words within [x_min, x_max] are laid out as light-gray boxes
+    with labels so you can see what phrase surrounds the target. The target
+    interval itself is drawn on top in the system color. Phone boundaries
+    are drawn as small ruler-notch ticks at the top edge of the bar.
+    """
     ax.set_xlim(x_min, x_max)
     ax.set_ylim(0, 1)
     ax.set_yticks([])
@@ -108,6 +116,51 @@ def _draw_interval_bar(ax, system, interval, color, x_min, x_max):
     ax.text(x_min - 0.015 * (x_max - x_min), 0.5, system,
             va="center", ha="right", fontsize=10, fontweight="bold",
             color=color, transform=ax.transData)
+
+    span = x_max - x_min
+    # Context word row — gray boxes with labels
+    if context_words:
+        for entry in context_words:
+            if not entry or len(entry) < 3:
+                continue
+            w = entry[0] or ""
+            try:
+                s = float(entry[1]); e = float(entry[2])
+            except (TypeError, ValueError):
+                continue
+            if e <= x_min or s >= x_max:
+                continue
+            s_c, e_c = max(s, x_min), min(e, x_max)
+            rect = mpatches.Rectangle((s_c, 0.18), e_c - s_c, 0.64,
+                                      facecolor="#E4E4E4", edgecolor="#AAAAAA",
+                                      linewidth=0.6, zorder=1)
+            ax.add_patch(rect)
+            if (e_c - s_c) >= 0.015 * span:
+                ax.text((s_c + e_c) / 2, 0.5, w,
+                        va="center", ha="center", fontsize=7, color="#333",
+                        zorder=2, clip_on=True)
+
+    # Phone-boundary notches — ruler-style ticks at top + bottom of the bar
+    if phones:
+        boundaries = set()
+        for entry in phones:
+            if not entry or len(entry) < 3:
+                continue
+            try:
+                s = float(entry[1]); e = float(entry[2])
+            except (TypeError, ValueError):
+                continue
+            if x_min <= s <= x_max:
+                boundaries.add(round(s, 4))
+            if x_min <= e <= x_max:
+                boundaries.add(round(e, 4))
+        for b in boundaries:
+            ax.plot([b, b], [0.82, 0.90], color="#666",
+                    linewidth=0.7, zorder=3)
+            ax.plot([b, b], [0.10, 0.18], color="#666",
+                    linewidth=0.7, zorder=3)
+
+    # Target interval on top
     if interval is None:
         ax.text((x_min + x_max) / 2, 0.5, "n/a",
                 va="center", ha="center", fontsize=9, color="#888")
@@ -116,20 +169,33 @@ def _draw_interval_bar(ax, system, interval, color, x_min, x_max):
     e = interval["end"]
     rect = mpatches.Rectangle((s, 0.15), e - s, 0.7,
                               facecolor=color, alpha=0.55, edgecolor=color,
-                              linewidth=1.2)
+                              linewidth=1.4, zorder=4)
     ax.add_patch(rect)
     dur_ms = (e - s) * 1000
-    ax.text(e + 0.008 * (x_max - x_min), 0.5,
+    ax.text(e + 0.008 * span, 0.5,
             f"{s:.3f}–{e:.3f}  ({dur_ms:.0f}ms)",
-            va="center", ha="left", fontsize=8, color="#333")
+            va="center", ha="left", fontsize=8, color="#333", zorder=5)
 
 
 def render_png(out_path, audio_path, word, v3, r1, r2,
                pad_s=PAD_S,
                show_pulses=True, show_pitch=True, show_formants=True,
-               dark_bg=False):
+               dark_bg=False,
+               ctx_v3=None, ctx_r1=None, ctx_r2=None,
+               phones_v3=None, phones_r1=None, phones_r2=None):
     """Render a stacked spec+intervals PNG. Returns the output path or None
-    if audio can't be loaded."""
+    if audio can't be loaded.
+
+    ctx_{v3,r1,r2}:    [[word_text, start_s, end_s], ...] laid out as
+                       light-gray textgrid-tier boxes under the target.
+    phones_{v3,r1,r2}: [[phone, start_s, end_s], ...] rendered as small
+                       ruler-notch ticks on the top+bottom edges of the
+                       interval bar.
+
+    TODO: window logic — currently the x-range is [min(interval.start) − pad,
+    max(interval.end) + pad]. Switch to ±3 words with ≥1s min pad so audio
+    clip and rendered context window always match (see align_qc.py load_clip).
+    """
     out_path = Path(out_path)
     audio_path = Path(audio_path)
     if not audio_path.exists() or not _HAS_SF:
@@ -303,12 +369,13 @@ def render_png(out_path, audio_path, word, v3, r1, r2,
                  alpha=0.9, zorder=3)
 
     # interval bars + cross-row dashed markers
-    for sys_name, interval, color, ax in (
-        ("v3", v3, COL_V3, ax_v3),
-        ("r1", r1, COL_R1, ax_r1),
-        ("r2", r2, COL_R2, ax_r2),
+    for sys_name, interval, color, ax, ctx, ph in (
+        ("v3", v3, COL_V3, ax_v3, ctx_v3, phones_v3),
+        ("r1", r1, COL_R1, ax_r1, ctx_r1, phones_r1),
+        ("r2", r2, COL_R2, ax_r2, ctx_r2, phones_r2),
     ):
-        _draw_interval_bar(ax, sys_name, interval, color, t0, t1)
+        _draw_interval_bar(ax, sys_name, interval, color, t0, t1,
+                           context_words=ctx, phones=ph)
         if interval is not None:
             for ax_v in (ax_spec, ax_v3, ax_r1, ax_r2):
                 ax_v.axvline(interval["start"], color=color, linestyle="--",
