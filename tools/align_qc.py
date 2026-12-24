@@ -130,29 +130,30 @@ def _menu_write(s):
 
 class Player:
     """Writes each clip to a stable path (so VSCode's media preview stays open
-    on it and auto-refreshes between items) and also spawns `aplay` for anyone
-    running locally with speakers. On a remote session aplay silent-fails —
-    VSCode's audio preview is the intended path."""
+    on it and refreshes between items). Only spawns `aplay` if `use_aplay=True`
+    — default off so the remote server stays silent during VPN sessions."""
 
-    def __init__(self, sr=16000, clip_path=DEFAULT_CLIP_WAV):
+    def __init__(self, sr=16000, clip_path=DEFAULT_CLIP_WAV, use_aplay=False):
         self.sr = sr
         self.clip_path = Path(clip_path)
+        self.use_aplay = use_aplay
         self._proc = None
 
     def play(self, clip):
         self.stop()
         self.clip_path.parent.mkdir(parents=True, exist_ok=True)
-        # Write as 16-bit PCM — VSCode's built-in audio preview reads PCM
-        # reliably; float WAV sometimes doesn't play in the preview.
+        # 16-bit PCM — VSCode's built-in audio preview reads PCM reliably;
+        # float WAV sometimes doesn't play in the preview.
         sf.write(str(self.clip_path), clip, self.sr,
                  format="WAV", subtype="PCM_16")
-        try:
-            self._proc = subprocess.Popen(
-                ["aplay", "-q", str(self.clip_path)],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
-        except FileNotFoundError:
-            self._proc = None
+        if self.use_aplay:
+            try:
+                self._proc = subprocess.Popen(
+                    ["aplay", "-q", str(self.clip_path)],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                )
+            except FileNotFoundError:
+                self._proc = None
 
     def stop(self):
         if self._proc and self._proc.poll() is None:
@@ -549,6 +550,17 @@ def resolve_audio(stored_path, root=None, exts=(".wav", ".flac")):
     return None
 
 
+def _span_bounds(v3, r1, r2):
+    """Union span across all available intervals: {start, end} or None.
+    Spec render + clip playback both reference this bound so what you see
+    is what you hear."""
+    ivs = [iv for iv in (v3, r1, r2) if iv is not None]
+    if not ivs:
+        return None
+    return {"start": min(iv["start"] for iv in ivs),
+            "end":   max(iv["end"]   for iv in ivs)}
+
+
 def _play_if(player, resolved_path, iv, pad_s, actions_log, action_tag):
     if resolved_path is None or iv is None:
         return
@@ -562,8 +574,9 @@ def _play_if(player, resolved_path, iv, pad_s, actions_log, action_tag):
         print(dim(f"  (playback error: {ex})"))
 
 
-def _render_if(it, resolved_path, spec_png):
-    """Trigger a spec PNG render for the current item. Silently skip on errors."""
+def _render_if(it, resolved_path, spec_png, pad_s):
+    """Trigger a spec PNG render for the current item. Silently skip on errors.
+    The spec window matches what _play_if uses: [min_start - pad_s, max_end + pad_s]."""
     if resolved_path is None or it.v3 is None or it.r2 is None:
         return
     try:
@@ -572,7 +585,7 @@ def _render_if(it, resolved_path, spec_png):
             audio_path=resolved_path,
             word=it.word,
             v3=it.v3, r1=it.r1, r2=it.r2,
-            pad_s=0.3,
+            pad_s=pad_s,
         )
     except Exception as ex:
         print(dim(f"  (spec render skipped: {ex})"))
@@ -611,12 +624,16 @@ def main():
                     help="initial queue order. Reshuffle live with Z.")
     ap.add_argument("--seed", type=int, default=None,
                     help="shuffle seed (default: time-based)")
-    ap.add_argument("--pad-s", type=float, default=0.15,
-                    help="narrow playback pad around the word (default 0.15s)")
-    ap.add_argument("--ctx-small-s", type=float, default=1.0,
-                    help="c keybind context pad (default 1.0s)")
-    ap.add_argument("--ctx-large-s", type=float, default=3.0,
-                    help="C keybind context pad (default 3.0s)")
+    ap.add_argument("--pad-s", type=float, default=1.0,
+                    help="pad added before min(v3,r1,r2 start) and after "
+                         "max(v3,r1,r2 end) for the clip + spec window. "
+                         "Both audio playback and the spectrogram render use "
+                         "this same window so what you see is what you hear "
+                         "(default 1.0s).")
+    ap.add_argument("--ctx-small-s", type=float, default=2.0,
+                    help="c keybind pad (default 2.0s)")
+    ap.add_argument("--ctx-large-s", type=float, default=5.0,
+                    help="C keybind pad (default 5.0s)")
     ap.add_argument("--spec-png", type=Path, default=DEFAULT_SPEC_PNG,
                     help=f"spec PNG path (default: {DEFAULT_SPEC_PNG})")
     ap.add_argument("--clip-wav", type=Path, default=DEFAULT_CLIP_WAV,
@@ -633,7 +650,13 @@ def main():
     ap.add_argument("--audio-only", action="store_true",
                     help="skip spec PNG render (saves ~0.5s per item)")
     ap.add_argument("--no-autoplay", action="store_true",
-                    help="don't auto-play the word on item display")
+                    help="don't refresh the clip file on item display "
+                         "(press R to refresh on demand)")
+    ap.add_argument("--aplay", action="store_true",
+                    help="spawn `aplay` on every play. Off by default — on a "
+                         "remote machine this would make the server play out "
+                         "loud with no benefit to you. VSCode media preview "
+                         "on the clip-wav file is the normal path.")
     a = ap.parse_args()
 
     t0 = time.monotonic()
@@ -695,7 +718,7 @@ def main():
     print_statusbar()
 
     log_f = run_path.open("a", encoding="utf-8")
-    player = Player(sr=16000, clip_path=a.clip_wav)
+    player = Player(sr=16000, clip_path=a.clip_wav, use_aplay=a.aplay)
     prev_sigint = signal.getsignal(signal.SIGINT)
     signal.signal(signal.SIGINT, signal.SIG_IGN)
 
@@ -722,11 +745,12 @@ def main():
                         108))
 
             actions_log = []
+            span = _span_bounds(it.v3, it.r1, it.r2)
             if not a.audio_only:
-                _render_if(it, resolved_path, a.spec_png)
+                _render_if(it, resolved_path, a.spec_png, a.pad_s)
             if autoplay:
-                _play_if(player, resolved_path, it.v3 or it.r2,
-                         a.pad_s, actions_log, "auto")
+                _play_if(player, resolved_path, span, a.pad_s,
+                         actions_log, "auto")
             t_item = time.monotonic()
 
             consumed = False
@@ -762,19 +786,19 @@ def main():
                     consumed = True
                     break
                 if ch in ("R", "r"):
-                    _play_if(player, resolved_path, it.v3 or it.r2,
-                             a.pad_s, actions_log, "R")
+                    _play_if(player, resolved_path, span, a.pad_s,
+                             actions_log, "R")
                     continue
                 if ch == "c":
-                    _play_if(player, resolved_path, it.v3 or it.r2,
-                             a.ctx_small_s, actions_log, "c")
+                    _play_if(player, resolved_path, span, a.ctx_small_s,
+                             actions_log, "c")
                     continue
                 if ch == "C":
-                    _play_if(player, resolved_path, it.v3 or it.r2,
-                             a.ctx_large_s, actions_log, "C")
+                    _play_if(player, resolved_path, span, a.ctx_large_s,
+                             actions_log, "C")
                     continue
                 if ch in ("S", "s"):
-                    _render_if(it, resolved_path, a.spec_png)
+                    _render_if(it, resolved_path, a.spec_png, a.pad_s)
                     actions_log.append("S")
                     print(dim(f"  spec re-rendered → {a.spec_png}"))
                     continue
