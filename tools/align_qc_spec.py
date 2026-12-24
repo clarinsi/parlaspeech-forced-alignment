@@ -248,7 +248,10 @@ def render_png(out_path, audio_path, word, v3, r1, r2,
         axes_fc, cmap, fig_fc, txt_col = "white", "Greys", "#333333", "#cccccc"
 
     # ── draw ──────────────────────────────────────────────────────────────
-    fig = plt.figure(figsize=FIGSIZE, constrained_layout=True)
+    # dpi fixed up front so the pixel coords we read from the renderer below
+    # match the DPI savefig writes at — otherwise cursor bbox and saved PNG
+    # disagree (fig.canvas default dpi=100, savefig dpi=120 → 20% mismatch).
+    fig = plt.figure(figsize=FIGSIZE, dpi=DPI, constrained_layout=True)
     gs = fig.add_gridspec(4, 1, height_ratios=[7, 1, 1, 1], hspace=0.05)
     ax_spec = fig.add_subplot(gs[0])
     ax_v3 = fig.add_subplot(gs[1], sharex=ax_spec)
@@ -343,7 +346,7 @@ def have_ffmpeg():
 
 
 def make_mp4(spec_png, clip_wav, mp4_path, axis_bbox_px,
-             cursor_color="yellow@0.9", cursor_width=2, framerate=25):
+             cursor_color="darkred@0.9", cursor_width=10, framerate=25):
     """Combine spec PNG + clip WAV into an MP4 with a vertical cursor line
     sliding across the time axis in sync with audio playback.
 
@@ -378,7 +381,7 @@ def make_mp4(spec_png, clip_wav, mp4_path, axis_bbox_px,
         "-filter_complex", f"[0:v]{drawbox}[v]",
         "-map", "[v]", "-map", "1:a",
         "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "160k",
+        "-c:a", "libmp3lame", "-b:a", "128k",
         "-shortest",
         "-movflags", "+faststart",
         str(mp4_path),

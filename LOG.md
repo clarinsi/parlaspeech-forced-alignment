@@ -10,6 +10,20 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-24 14:00 · align-QC MP4 playback fixes (codec, cursor visibility, dpi)
+
+Round-3 MP4 output had three issues surfaced by first in-anger use. All three land in `tools/align_qc_spec.py`:
+
+- **Audio codec: AAC → libmp3lame.** VSCode's Chromium-backed media preview couldn't decode the AAC-in-MP4 (video played, audio dead). Swapped `-c:a aac -b:a 160k` → `-c:a libmp3lame -b:a 128k` in `make_mp4`. libmp3lame is maximally compatible and already in the mfa env's ffmpeg build.
+- **Cursor defaults: yellow 2px → darkred 10px.** 2 px is visually imperceptible at this figure size, and thin yellow features get eaten by yuv420p chroma subsampling. New defaults: `cursor_color="darkred@0.9"`, `cursor_width=10`.
+- **DPI alignment for axis bbox.** `fig.canvas.get_width_height()` + `ax.get_window_extent()` return pixels at `fig.dpi` (matplotlib default 100), but `savefig(dpi=120)` writes the PNG at 120 — so the cursor x-range was in a 1200-wide coord system while the actual PNG was 1440 wide. Cursor swept only the left ~80 % of the real axis. Fix: construct the figure with `dpi=DPI` up front, so the bbox and the saved PNG agree.
+
+Verified via synthetic 3-s sine smoke test (code snippet in the handover doc). ffprobe confirms h264 1440×624 + mp3 16 kHz; bbox now reports (60, 1380, 25, 599, 1440, 624) — full-width sweep.
+
+**Next:** Ivan opens `/tmp/_test_out.mp4` (and subsequent `align_qc.py` runs) in VSCode to confirm audio + visible cursor sweep on real content.
+
+---
+
 ## 2026-12-24 02:50 · align-QC round 3: NW pairing, MP4 cursor, multi-flag schema
 
 Three structural fixes based on first-pass curation feedback:
