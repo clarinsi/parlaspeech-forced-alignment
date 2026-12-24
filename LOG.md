@@ -10,6 +10,23 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-24 01:30 · align-QC round 2: audio fallback, word-centered ctx, Praat spec port
+
+- **what:**
+  - `tools/align_qc.py`
+    - `resolve_audio()` fallback chain: stored path → ext swap (.wav↔.flac) → `--audio-root` with 1/2/3 trailing path parts → "dot-restored" variant (reverses `clean_key`'s `.u<n>` → `_u<n>` so stem can match the untouched processed_audio filename). Resolution cached per div_id.
+    - New `--audio-root` + `--ctx-words` flags.
+    - Header no longer shows the full utt_text. New `fmt_local_ctx()` renders `utt_r2_words[word_idx±ctx_words]` with the target word bolded, ellipses marking truncation.
+    - Header tightened: audio status tag (`audio ok` / `AUDIO MISSING`) at top, system colors on v3/r1/r2 labels, spec path shown as a copyable line, "repeated-tokens" demoted to a warn tag.
+    - Cleaned duplicate "audio missing" print by resolving once and threading the result through `_play_if` + `_render_if`.
+  - `tools/align_qc_spec.py` rewritten around `fp_bootstrapper/04_qc/fp_spec.py`: Praat-style spectrogram with F0 + F1/F2/F3 + glottal pulses on row 0, three stacked interval rows beneath, dashed system-color vlines through all rows. Graceful librosa-STFT fallback when parselmouth isn't installed (lower fidelity but functional).
+- **producer run outcome** (previous command, 42 min, 2520s): 922,679 map rows → 745k with r2 compared → 619k survive 50ms pre-filter → **608,206 utterances with ≥1 divergent word · 2,675,962 divergent words total**. Tiered output: 500 fine + 500 coarse + 500 catastrophic + 1,323 repeated-token sidecar rows. Divergences file lands at `$WORK/meta/divergences.jsonl`. Numbers feel right — 2.68M divergent words off 745k compared utterances is ~3.6/utt, which matches the vibe of "most utterances have at least one 50ms+ disagreement, a few have many."
+- **why the audio was broken:** `build_file_index` uses `rglob`, which returns symlinks regardless of target existence. corpus_all's symlinks pointed at processed_audio paths whose targets no longer exist on this remote — so wav_idx returned dead paths. The fallback chain now works around it; `--audio-root "$AUDIO"` is the intended invocation.
+- **parselmouth deferred:** mfa env lacks `praat-parselmouth`. Spec currently falls back to librosa STFT (no pitch / formants / pulses). `pip install praat-parselmouth` inside the mfa env unlocks fp_spec-quality rendering; the renderer auto-detects.
+- **next:** Ivan re-runs with `--audio-root "$AUDIO"`, confirms audio resolves. Decide on parselmouth install. Then first real curation session on the fine tier.
+
+---
+
 ## 2026-12-23 23:20 · collect_contexts: canonicalize scope keys on load
 
 - **what:** `tools/collect_contexts.py` `load_scope` now runs every scope key through a re-derived `safe_key` (strip prefix → safe_key → re-add prefix; preserves ordinal `_o` suffix). Writes a stderr `[warn]` with the first 5 raw->canonical renames when anything changed. Also fixed `ivan_dev/scratch/ctx_smoke/{needs,unmatched}.tsv` to canonical form (`acr_hdz_a` / `num_covid_19` instead of `acr_HDZ-a` / `num_COVID-19`).

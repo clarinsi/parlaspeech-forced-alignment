@@ -434,17 +434,25 @@ def _tier_tag(tier):
     return c(f"[{tier}]", code, bold=True)
 
 
-def render_item_header(it, idx, total, n_done):
-    rep = c(" repeated-tokens! ", 220, bold=True) if it.utt_has_repeated_tokens else ""
+def render_item_header(it, idx, total, n_done, remaining, ctx_words,
+                       resolved_path, spec_png, audio_only):
+    rep = c("  ⚠ repeated-tokens", 220, bold=True) if it.utt_has_repeated_tokens else ""
+    audio_tag = (c(" · audio ok", 108)
+                 if resolved_path is not None
+                 else c(" · AUDIO MISSING", 196, bold=True))
     print()
-    print(b(f"── item {idx+1}/{total}   decided so far: {n_done}  ──"))
-    print(f"{_tier_tag(it.tier)} {rep}  "
-          f"word: {c(it.word, 231, bold=True)}   div_id: {dim(it.div_id)}")
-    print(f"  v3: {_fmt_interval(it.v3, COLOR_V3)}   "
-          f"r1: {_fmt_interval(it.r1, COLOR_R1)}   "
-          f"r2: {_fmt_interval(it.r2, COLOR_R2)}")
+    print(b(f"── item {idx+1}/{total}  decided:{n_done}  remaining:{remaining} ──")
+          + audio_tag + rep)
+    print(f"  {_tier_tag(it.tier)}  max {c(f'{it.max_abs_delta_ms:.0f}ms', 196, bold=True)}  "
+          f"{dim(it.div_id)}")
+    utt_r2 = it.raw.get("utt_r2_words") or []
+    print("  " + b("ctx: ") + fmt_local_ctx(utt_r2, it.word_idx, ctx_words, it.word))
+    print(f"  {c('v3:', COLOR_V3)} {_fmt_interval(it.v3, COLOR_V3)}   "
+          f"{c('r1:', COLOR_R1)} {_fmt_interval(it.r1, COLOR_R1)}   "
+          f"{c('r2:', COLOR_R2)} {_fmt_interval(it.r2, COLOR_R2)}")
     print("  " + _fmt_deltas(it.raw.get("deltas_ms", {})))
-    print(dim("  utt: " + (it.utt_text[:180] + ("…" if len(it.utt_text) > 180 else ""))))
+    if not audio_only and resolved_path is not None:
+        print(dim(f"  spec → {spec_png}"))
 
 
 def print_statusbar():
@@ -485,34 +493,102 @@ def _choose_order(items, order, decided, seed):
     return undec + dec
 
 
-def _play_if(player, audio_path, iv, pad_s, actions_log, action_tag):
-    if audio_path is None or iv is None:
-        print(dim("  (no audio/interval to play)"))
+def resolve_audio(stored_path, root=None, exts=(".wav", ".flac")):
+    """Resolve a (possibly dead) stored audio path to an actually-readable file.
+
+    Tries, in order:
+      1. the stored path verbatim
+      2. the stored path with each ext swapped in
+      3. if `root` is given, root / tail-of-stored (1, 2, 3 trailing parts)
+         with each extension in `exts`
+      4. the "dot-restored" variant: the producer's `clean_key` replaces dots
+         with underscores. If root is given, try `<parent_id>/<segment_id>.ext`
+         form by restoring the leftmost underscore group before `_u<digits>`.
+    Returns a Path, or None if nothing exists.
+    """
+    if stored_path is None:
+        return None
+    p = Path(stored_path)
+    if p.exists():
+        return p
+    for ext in exts:
+        q = p.with_suffix(ext)
+        if q.exists():
+            return q
+    if root is None:
+        return None
+    root = Path(root)
+    parts = p.parts
+    for n in (1, 2, 3):
+        if n > len(parts):
+            break
+        tail = Path(*parts[-n:])
+        for ext in exts:
+            cand = root / tail.with_suffix(ext)
+            if cand.exists():
+                return cand
+    # "dot-restored" variant: producer renames `ParlaMint-HR_...0.u123_a-b` →
+    # `ParlaMint-HR_...0_u123_a-b`. Reverse the first `_u<digits>` boundary.
+    stem = p.stem
+    m = re.search(r"_(u\d+_)", stem)
+    if m:
+        restored = stem[:m.start()] + "." + stem[m.start() + 1:]
+        parent = stem[:m.start()]  # e.g. ParlaMint-HR_2020-03-26-0
+        for ext in exts:
+            for cand in (root / parent / (restored + ext),
+                         root / (restored + ext),
+                         root / parent / (stem + ext)):
+                if cand.exists():
+                    return cand
+    return None
+
+
+def _play_if(player, resolved_path, iv, pad_s, actions_log, action_tag):
+    if resolved_path is None or iv is None:
         return
     try:
-        clip = load_clip(audio_path, iv["start"], iv["end"], pad_s)
+        clip = load_clip(resolved_path, iv["start"], iv["end"], pad_s)
         player.play(clip)
         actions_log.append(action_tag)
     except FileNotFoundError:
-        print(dim(f"  (audio missing: {audio_path})"))
+        print(dim(f"  (audio missing: {resolved_path})"))
     except Exception as ex:
         print(dim(f"  (playback error: {ex})"))
 
 
-def _render_if(it, spec_png):
+def _render_if(it, resolved_path, spec_png):
     """Trigger a spec PNG render for the current item. Silently skip on errors."""
-    if it.audio_path is None or it.v3 is None or it.r2 is None:
+    if resolved_path is None or it.v3 is None or it.r2 is None:
         return
     try:
         _render_png(
             out_path=spec_png,
-            audio_path=it.audio_path,
+            audio_path=resolved_path,
             word=it.word,
             v3=it.v3, r1=it.r1, r2=it.r2,
             pad_s=0.3,
         )
     except Exception as ex:
         print(dim(f"  (spec render skipped: {ex})"))
+
+
+def fmt_local_ctx(utt_r2_words, word_idx, radius, target):
+    """Format a word-centered context slice from utt_r2_words. The target word
+    (at word_idx) is bolded; ellipses mark truncation on either side."""
+    if not utt_r2_words:
+        return c(target, 231, bold=True)
+    lo = max(0, word_idx - radius)
+    hi = min(len(utt_r2_words), word_idx + radius + 1)
+    parts = []
+    for i in range(lo, hi):
+        w = utt_r2_words[i][0] if utt_r2_words[i] else ""
+        if i == word_idx:
+            parts.append(c(w, 231, bold=True))
+        else:
+            parts.append(w)
+    prefix = dim("… ") if lo > 0 else ""
+    suffix = dim(" …") if hi < len(utt_r2_words) else ""
+    return prefix + " ".join(parts) + suffix
 
 
 def main():
@@ -537,6 +613,13 @@ def main():
                     help="C keybind context pad (default 3.0s)")
     ap.add_argument("--spec-png", type=Path, default=DEFAULT_SPEC_PNG,
                     help=f"spec PNG path (default: {DEFAULT_SPEC_PNG})")
+    ap.add_argument("--audio-root", type=Path, default=None,
+                    help="fallback root for audio when the stored path is a "
+                         "dead symlink (tries progressive path suffixes + "
+                         "extension swap under this root).")
+    ap.add_argument("--ctx-words", type=int, default=5,
+                    help="words of local context shown on each side of the "
+                         "target word (default: 5)")
     ap.add_argument("--audio-only", action="store_true",
                     help="skip spec PNG render (saves ~0.5s per item)")
     ap.add_argument("--no-autoplay", action="store_true",
@@ -606,25 +689,33 @@ def main():
     prev_sigint = signal.getsignal(signal.SIGINT)
     signal.signal(signal.SIGINT, signal.SIG_IGN)
 
+    resolved_cache = {}
+
+    def _resolve(it):
+        if it.div_id not in resolved_cache:
+            resolved_cache[it.div_id] = resolve_audio(it.audio_path, a.audio_root)
+        return resolved_cache[it.div_id]
+
     try:
         last_div_id_written = None
         while 0 <= idx < len(queue):
             it = queue[idx]
+            resolved_path = _resolve(it)
+            remaining = sum(1 for qit in queue if qit.div_id not in decided)
+            autoplay = (not a.no_autoplay) and (it.div_id not in decided)
+
+            render_item_header(it, idx, len(queue), len(decided), remaining,
+                               a.ctx_words, resolved_path, a.spec_png,
+                               a.audio_only)
             if it.div_id in decided:
-                # already decided — show marker, don't auto-play
-                render_item_header(it, idx, len(queue), len(decided))
                 print(c("  ✓ decided: " + decided[it.div_id].get("decision", "?"),
                         108))
-                autoplay = False
-            else:
-                render_item_header(it, idx, len(queue), len(decided))
-                autoplay = not a.no_autoplay
 
             actions_log = []
             if not a.audio_only:
-                _render_if(it, a.spec_png)
+                _render_if(it, resolved_path, a.spec_png)
             if autoplay:
-                _play_if(player, it.audio_path, it.v3 or it.r2,
+                _play_if(player, resolved_path, it.v3 or it.r2,
                          a.pad_s, actions_log, "auto")
             t_item = time.monotonic()
 
@@ -661,19 +752,19 @@ def main():
                     consumed = True
                     break
                 if ch in ("R", "r"):
-                    _play_if(player, it.audio_path, it.v3 or it.r2,
+                    _play_if(player, resolved_path, it.v3 or it.r2,
                              a.pad_s, actions_log, "R")
                     continue
                 if ch == "c":
-                    _play_if(player, it.audio_path, it.v3 or it.r2,
+                    _play_if(player, resolved_path, it.v3 or it.r2,
                              a.ctx_small_s, actions_log, "c")
                     continue
                 if ch == "C":
-                    _play_if(player, it.audio_path, it.v3 or it.r2,
+                    _play_if(player, resolved_path, it.v3 or it.r2,
                              a.ctx_large_s, actions_log, "C")
                     continue
                 if ch in ("S", "s"):
-                    _render_if(it, a.spec_png)
+                    _render_if(it, resolved_path, a.spec_png)
                     actions_log.append("S")
                     print(dim(f"  spec re-rendered → {a.spec_png}"))
                     continue
