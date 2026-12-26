@@ -16,6 +16,7 @@ Adds to every record:
 `derived` = letter time was set by rule (part of a multi-letter unit, or silent).
 """
 import argparse, collections, csv, glob, json, os, re, time
+from concurrent.futures import ThreadPoolExecutor
 import textgrid
 
 SIL = {"", "sil", "sp", "<eps>", "silence"}
@@ -68,14 +69,16 @@ def chars_from_units(tok, unit_times, text):
     return out
 
 
-def align_record(e, meta, tg_path, stats):
+def align_record(e, meta, tg_path):
+    """Returns (result_dict, local_stats_counter). Thread-safe: no shared mutation."""
+    stats = collections.Counter()
     toks = [t for t in meta["tokens"] if t["kind"] != "punct" and not t.get("merged")]
     tiers = textgrid.read(tg_path)
     words = [w for w in textgrid.tier(tiers, "words") if w[2].strip().lower() not in SIL]
     phones = [(s, x, POS.sub("", l)) for s, x, l in textgrid.tier(tiers, "phones") if l.strip().lower() not in SIL]
     if len(words) != len(toks):
         stats["token_mismatch"] += 1
-        return {"mfa_status": "token_mismatch"}
+        return {"mfa_status": "token_mismatch"}, stats
     res = {"words_mfa": [], "units_mfa": [], "chars_mfa": [], "filled_pauses_mfa": [], "silences_mfa": []}
     for (ws, we, lab), t in zip(words, toks):
         if t["kind"] == "fp":
@@ -103,7 +106,25 @@ def align_record(e, meta, tg_path, stats):
         if c - b >= 0.01:
             res["silences_mfa"].append({"time_s": r3(b), "time_e": r3(c)})
     res["mfa_status"] = "ok"
-    return res
+    return res, stats
+
+
+def _bounded_in_order(executor, fn, iterable, max_in_flight):
+    """Yield fn(x) for x in iterable, in INPUT order, with ≤max_in_flight futures
+    pending at any moment. Avoids materializing the whole iterable or buffering
+    1 M futures that executor.map would create upfront."""
+    pending = collections.deque()
+    it = iter(iterable)
+    for x in it:
+        pending.append(executor.submit(fn, x))
+        if len(pending) >= max_in_flight:
+            break
+    while pending:
+        yield pending.popleft().result()
+        try:
+            pending.append(executor.submit(fn, next(it)))
+        except StopIteration:
+            pass
 
 
 def main():
@@ -114,6 +135,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="")
     ap.add_argument("--analysis", nargs="*", help="glob(s) of alignment_analysis.csv")
+    ap.add_argument("--workers", type=int, default=16,
+                    help="worker threads for per-utt TG read + align (I/O bound; default 16)")
     a = ap.parse_args()
     t0 = time.monotonic()
     print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}")
@@ -128,20 +151,36 @@ def main():
         m = json.loads(line); meta_by_id[m["id"]] = m
     stats = collections.Counter()
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as fo:
+
+    model = a.model
+
+    def _work(args):
+        e, m, tg_path = args
+        local = collections.Counter()
+        if m and tg_path is not None:
+            add, local = align_record(e, m, tg_path)
+            add["mfa_score"] = scores.get(m["key"])
+        else:
+            add = {"mfa_status": "missing"}
+        if add["mfa_status"] != "ok":
+            for f in ("words_mfa", "units_mfa", "chars_mfa", "filled_pauses_mfa", "silences_mfa"):
+                add.setdefault(f, None)
+        add["mfa_model"] = model
+        local["seg_" + add["mfa_status"]] += 1
+        e.update(add)
+        return e, local
+
+    def _gen():
         for line in open(a.jsonl, encoding="utf-8"):
             e = json.loads(line)
             m = meta_by_id.get(e["id"])
-            add = {"mfa_status": "missing"}
-            if m and m["key"] in tgs:
-                add = align_record(e, m, tgs[m["key"]], stats)
-                add["mfa_score"] = scores.get(m["key"])
-            if add["mfa_status"] != "ok":
-                for f in ("words_mfa", "units_mfa", "chars_mfa", "filled_pauses_mfa", "silences_mfa"):
-                    add.setdefault(f, None)
-            add["mfa_model"] = a.model
-            stats["seg_" + add["mfa_status"]] += 1
-            e.update(add)
+            tg_path = tgs.get(m["key"]) if m else None
+            yield (e, m, tg_path)
+
+    with open(a.out, "w", encoding="utf-8") as fo, \
+            ThreadPoolExecutor(max_workers=a.workers) as ex:
+        for e, local in _bounded_in_order(ex, _work, _gen(), a.workers * 4):
+            stats.update(local)
             fo.write(json.dumps(e, ensure_ascii=False) + "\n")
     if stats["units"]:
         stats["share_units_at_30ms_floor"] = round(stats["units_at_floor"] / stats["units"], 4)

@@ -136,6 +136,16 @@ def main():
     fexcl = open(f"{a.out}/meta/exclude.tsv", "w")
     ferr = open(f"{a.out}/meta/errors.jsonl", "w", encoding="utf-8")
 
+    # Pre-scan the audio tree once so the per-utt existence check in the main
+    # loop becomes an O(1) set lookup rather than 1 M+ stat syscalls on remote FS.
+    print(f"[info] scanning audio tree: {a.audio_root}")
+    audio_set = set()
+    for dirpath, _, filenames in os.walk(a.audio_root):
+        for fn in filenames:
+            audio_set.add(os.path.abspath(os.path.join(dirpath, fn)))
+    print(f"[info] indexed {len(audio_set):,} audio files  "
+          f"elapsed={time.monotonic()-t0:.0f}s")
+
     for i, line in enumerate(open(a.jsonl, encoding="utf-8")):
         if a.limit and i >= a.limit:
             break
@@ -181,7 +191,7 @@ def main():
             rel_audio = os.path.splitext(rel_audio)[0] + a.audio_ext
         src = os.path.abspath(os.path.join(a.audio_root, rel_audio))
         ext = os.path.splitext(rel_audio)[1] or ".flac"
-        audio_missing = not os.path.exists(src)
+        audio_missing = src not in audio_set
         if audio_missing:
             reasons.append("missing_audio")
             ferr.write(json.dumps({"reason": "missing_audio", "cleaned_key": key,

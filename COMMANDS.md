@@ -361,7 +361,7 @@ Drops the bottom 5 % by log-likelihood and the top 5 % by phone-duration
 deviation (plus anything MFA failed to align at all), then symlinks the
 kept segments into `corpus_train2/` for retraining.
 
-### 7.1 — Filter r1 alignments → `corpus_train2` — hours (single-core; scales with corpus)
+### 7.1 — Filter r1 alignments → `corpus_train2` — minutes
 
 ```bash
 python3 filter_round.py \

@@ -305,15 +305,17 @@ of Phase 9 (full-corpus align).
 
 | Stage | HR | RS | SI | CZ | PL |
 |---|---|---|---|---|---|
-| Phases 1–4 (data prep, variants, validate) | ~1 h | | ~1.5 h | | |
+| Phases 1–4 (data prep, variants, validate) | ~1 h* | | ~1.5 h* | | |
 | Phase 5 — train r1 | 34.3 h | | 52.2 h | | |
 | Phase 6 — align r1 (corpus_train) | 21.8 h | | 17.1 h | | |
-| Phase 7 — filter | ~4.2 h† | | 5.6 h | | |
+| Phase 7 — filter | ~90 s† | | 2 min | | |
 | Phase 8 — train r2 | 27.0 h | | | | |
 | Phase 9 — align r2 (corpus_all) | 20.3 h | | | | |
 | **Total (Phases 1–9)** | **~105 h** | | | | |
 
-† HR Phase 7 wall-time was never captured; back-estimated from SI (5.6 h) via the corpus-hours ratio (HR 3.1 k h / SI 4.1 k h ≈ 0.76). `filter_round.py` is pure-Python single-core and scales linearly with corpus size.
+† HR Phase 7 wall-time was never captured; back-estimated from SI (119 s) via the corpus-hours ratio (HR 3.1 k h / SI 4.1 k h ≈ 0.76). Pre-refactor (per-utt `glob.glob`, single-core) SI took 5.6 h; the scandir + 16-thread rewrite at 2026-12-26 cut it to 119 s. See LOG.
+
+\* `prepare.py` was refactored at 2026-12-26 to pre-scan the audio tree once (replacing 1 M+ per-utt `os.path.exists` syscalls with an O(1) set lookup). HR Phase 1–4 was measured under the old path; the new timing will be noticeably shorter on next re-run. See LOG.
 
 ## Author
 

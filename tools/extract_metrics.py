@@ -30,6 +30,7 @@ import os
 import sqlite3
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -72,6 +73,8 @@ def parse_args():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true",
                     help="re-run even if sentinel matches")
+    ap.add_argument("--workers", type=int, default=16,
+                    help="worker threads for per-TG metric rewrite (I/O bound; default 16)")
     return ap.parse_args()
 
 
@@ -450,7 +453,29 @@ def main():
 
     csv_fallback = analysis_csv_rows(aligned_root)
     total_utt = total_tg_written = total_tg_errors = 0
-    with jsonl_path.open("w", encoding="utf-8") as fout:
+
+    # TG rewrite is pure-I/O and the only slow part of the per-utt loop; thread
+    # it with a bounded pending dict so workers stay hot without holding 1 M
+    # words_out lists in RAM.
+    pending = {}
+    MAX_INFLIGHT = max(16, a.workers * 2)
+
+    def _drain(limit):
+        nonlocal total_tg_written, total_tg_errors
+        while len(pending) > limit:
+            done, _ = wait(list(pending.keys()), return_when=FIRST_COMPLETED)
+            for fut in done:
+                k_done = pending.pop(fut)
+                err = fut.result()
+                if err:
+                    total_tg_errors += 1
+                    if total_tg_errors <= 5:
+                        print(f"[tg-err] {k_done}: {err}", file=sys.stderr)
+                else:
+                    total_tg_written += 1
+
+    with jsonl_path.open("w", encoding="utf-8") as fout, \
+            ThreadPoolExecutor(max_workers=a.workers) as ex:
         for label, db in sources:
             con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
             con.text_factory = str
@@ -514,14 +539,12 @@ def main():
                 total_utt += 1
 
                 if tg_metrics and tg_hit is not None:
-                    tg_path = tg_hit[0]
-                    err = rewrite_tg_with_metrics(tg_path, words_out, tg_metrics)
-                    if err:
-                        total_tg_errors += 1
-                        if total_tg_errors <= 5:
-                            print(f"[tg-err] {key}: {err}", file=sys.stderr)
-                    else:
-                        total_tg_written += 1
+                    fut = ex.submit(rewrite_tg_with_metrics,
+                                    tg_hit[0], words_out, tg_metrics)
+                    pending[fut] = key
+                    if len(pending) >= MAX_INFLIGHT:
+                        _drain(a.workers)
+        _drain(0)
 
     sentinel.write_text(cur_sha + "\n")
     print(f"[done] utterances={total_utt} tgs_written={total_tg_written} "

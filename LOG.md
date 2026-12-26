@@ -10,6 +10,33 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-26 23:45 · prepare.py + merge.py + extract_metrics.py — pre-emptive perf refactors
+
+Audit sweep after the `filter_round.py` embarrassment. Three HIGH/MED hotspots found via Explore + manual verification; all three patched with the same shape (set/dict lookup instead of per-utt syscall, or `ThreadPoolExecutor` instead of serial I/O). Not yet proven on the clock — untouched by SI's current r2 run, will land on next 10.1/10.3/prepare re-run.
+
+- **`prepare.py`** — the `os.path.exists(src)` per utterance hit the mounted audio FS once per JSONL row (587 k on HR, 1.1 M on SI). Replaced with a one-time `os.walk(a.audio_root)` that builds `audio_set` and an O(1) `src in audio_set` check. `[info]` lines print the index size and elapsed. Expected drop: 10-20 min off Phase 1.1/3.2 on mounted FS.
+- **`tools/extract_metrics.py`** — per-utt `rewrite_tg_with_metrics` was called serially inside the main DB loop. Wrapped the whole loop with a `ThreadPoolExecutor(max_workers=--workers, default=16)` and a bounded `pending` dict of in-flight futures (drained to half when it hits `max(16, workers*2)`). JSONL writes stay serial; TG rewrites run in parallel. Memory bounded by in-flight count × `words_out` size, not 1 M × `words_out`.
+- **`merge.py`** — `align_record()` refactored to return `(result, local_stats)` instead of mutating a passed-in `stats` counter (thread-unsafe). Added a tiny `_bounded_in_order` helper (deque of ≤ `workers*4` futures, yield in input order) so JSONL output preserves input line order. Main loop became a generator over `(e, m, tg_path)` triples fed through the threaded worker. `--workers` arg added (default 16).
+- **Audit downgrades vs the subagent's first pass:**
+  - `merge.py:123` recursive glob — ONE-TIME discovery, linear in TGs, not a hazard. Left alone.
+  - `sample_for_review.py` discovery globs — same. Left alone.
+  - `prepare.py` per-utt LAB/symlink writes — not threaded; shared state (`st` counter, `ftok`/`ftrain`/`fexcl` file handles) makes that refactor non-trivial for modest gain. Deferred.
+- **README** — added `*` footnote to HR row "Phases 1–4" noting the `prepare.py` refactor; HR number is from the old path. Phase 10 (extract_metrics / merge) isn't in the runtime table so no mark needed there.
+- **Not touched this session:** `filter_round.py` (already refactored), `validate_corpus.py` (clean — streaming JSONL, no FS ops in loop), `evaluate.py` (not on critical path, review-set scale).
+
+**Next:** SI Phase 8.1 (r2 train) still running; when it lands, 9.1 (align r2 on `corpus_all`) → 10.1 (`extract_metrics.py`, now threaded) → 10.3 (`merge.py`, now threaded). First real-world measurement on the three fixes lands when 10.1 runs on SI.
+
+---
+
+## 2026-12-26 23:15 · filter_round.py refactor confirmed — 5.6 h → 119 s on SI
+
+First post-refactor run on SI: **119 seconds** total (train 1,105,371 · aligned 1,105,371 · dropped 112,642 · kept 992,729). That's a **~170× speedup** vs the 20,000 s baseline. Scandir pass was negligible; symlink loop coasted through the 992k kept utts at ~8,400/s with 16 threads (progress ticks landed within 1 s of each other).
+
+- **HR back-estimate updated.** Pre-refactor HR 7.1 was back-estimated at ~4.2 h (corpus-hours ratio). Post-refactor expectation: ~90 s on HR (0.76 × 119 s). Both README table and the 22:00 LOG back-estimate superseded by the new numbers.
+- **COMMANDS.md § 7.1** heading restored to "minutes".
+
+---
+
 ## 2026-12-26 22:30 · filter_round.py — scandir index + threaded symlinks
 
 Addresses the single-core filter bottleneck surfaced in the previous entry (5.6 h on SI).
