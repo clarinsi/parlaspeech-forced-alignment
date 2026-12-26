@@ -10,6 +10,29 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-26 22:30 · filter_round.py — scandir index + threaded symlinks
+
+Addresses the single-core filter bottleneck surfaced in the previous entry (5.6 h on SI).
+
+- **Root cause.** Line 71 of the old code: `glob.glob(f"{d}/{k}.*")` ran **once per kept utterance** (~993k calls on SI). Each glob did an `os.listdir(d)` on the speaker dir (∼1.8k files for SI), so cost was quadratic within each speaker — worse on remote/networked FS where every stat is a round-trip.
+- **Fix.** Replaced the per-utterance glob with a **single `os.scandir` pass** over `corpus_train` that builds `{utt_stem: [(path, spk), …]}`. Then threaded the symlink creation with `ThreadPoolExecutor(max_workers=16, --workers N tunable)`. Speaker dirs in `corpus_train2/` are pre-created serially before the thread pool starts, so no `makedirs` race.
+- **Shape.** Same CLI (added `--workers`), same output files (`meta/train_round2.list`, `meta/dropped_round1.list`, `corpus_train2/{spk}/*` symlinks), same filter semantics. Phase split into 4 stages with elapsed per step + 5 %-tick progress prints during the symlink loop.
+- **Expected runtime.** Scandir pass on 1 M files should be ~30 s; the ~2 M symlink syscalls across 16 threads should land in a few minutes total. We'll know on RS/next SI-style run — if it's still hours something else is wrong.
+- **COMMANDS.md § 7.1 heading** left as "hours" until the first post-refactor run confirms minutes-scale.
+
+---
+
+## 2026-12-26 22:00 · SI Phase 6.1 + 7.1 + 7.2 done; 8.1 launched; filter single-core bottleneck flagged
+
+- **Phase 6.1 — align r1 on `corpus_train`** completed. Wall-time: **61,641.493 s ≈ 17.1 h** on 1,105,371 utts. For comparison HR 6.1 was 21.8 h on 587k utts; SI's bigger corpus aligned faster per-utt — same shape as the r1 training comparison (cleaner dict, fewer alignment retries). TGs under `ivan_dev/scratch/SI_full/aligned_r1/`.
+- **Phase 7.1 — `filter_round.py`** completed. Wall-time: **20,000 s ≈ 5.6 h** on 1.105M utts → **112,642 dropped / 992,729 kept (~10.2 %)**, lower than HR's ~16 % drop (filter thresholds × corpus noise interaction). COMMANDS.md § 7.1 previously estimated "minutes" — that was wrong; `filter_round.py` is pure-Python single-core, CPU-bound on the alignment_analysis.csv pass. Updated COMMANDS.md and the README runtime table.
+- **HR back-estimate.** HR Phase 7.1 wall-time was never captured in LOG. Using Ivan's corpus-hours ratio (HR 3.1k h / SI 4.1k h ≈ 0.76): HR 7.1 ≈ **4.2 h**. By utt-count ratio (587k/1,105k ≈ 0.53) it's closer to 3.0 h. Audio-hours ratio chosen as the headline estimate per Ivan.
+- **Phase 7.2 — symlink preflight** clean: 0 dead symlinks in `corpus_train2/`.
+- **Flag — filter_round.py single-threaded.** At corpus scales ≥ 1 M utts it's a real bottleneck. Per-utterance scoring is embarrassingly parallel; a `multiprocessing.Pool` or `pandas`/`polars` vectorized pass would cut 5.6 h to minutes. Not now (SI mid-flight), parked for a slower moment.
+- **Next:** 8.1 (`mfa train r2` on `corpus_train2`) running now. Expect multi-hour, overnight; Ivan reports back on completion.
+
+---
+
 ## 2026-12-24 22:45 · SI r1 training complete — 52.2 h wall-time
 
 - **what:** `mfa train "$WORK/corpus_train" … si_r1.zip` on SI (1,105,371 utts) finished. Total: **187,913.885 s ≈ 52.2 h wall-time** (3,131 min). No crashes; model saved to `ivan_dev/scratch/SI_full/models/si_r1.zip`. Patch bundle (WAL + has_words + SAT meta v2) in place throughout. Progress profile from the tee log: monophone 25 min, transition-stats accumulation 82 min, SAT ali+lat collection ~2 h 20 m, final alignment-quality analysis ~7 h 20 m — tail stages (ark→DB→quality) dominate as usual on big corpora.
