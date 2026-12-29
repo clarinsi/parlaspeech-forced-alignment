@@ -287,6 +287,23 @@ For subsequent languages (SI, RS, CZ, PL), add normalization rules to `langs.py`
 
 ---
 
+## SI r2 model — phoneme inventory
+
+The SI r2 model uses the phoneme set listed below. Any word in an incoming dictionary that maps to a phoneme not on this list causes MFA to skip the utterance containing that word.
+
+**Core Slovenian phonemes (26):**
+`a b c d e f g h i j k l m n o p r s t u v z ć č š ž`
+
+Note: `ć` is not a standard Slovenian grapheme but appears in the parliamentary corpus via names and citations from neighbouring languages; it was not normalised before training and landed as a core phone.
+
+**Intentional non-core entries:**
+- `fp` — filled-pause phone; the only dictionary entry is `filledpause fp`
+- `q w x y` — letter-name spellings introduced by foreign acronym expansion in the variant pipeline
+
+No fringe diacritics entered the SI model. The inventory is otherwise clean.
+
+---
+
 ## Status
 
 - **HR** — r2 model trained; full-corpus alignment running (Dec 2026). Quality control pending alignment completion. Dict-level minor updates applied this cycle (boundary-vowel and boundary-consonant dedup variants for numerals). Open pre-publication task: purge foreign-diacritic fringe phonemes (ä é ö ü ň ş ţ ӧ) via a normaliser script — planned next session.
@@ -309,7 +326,7 @@ of Phase 9 (full-corpus align).
 | Phase 5 — train r1 | 34.3 h | | 52.2 h | | |
 | Phase 6 — align r1 (corpus_train) | 21.8 h | | 17.1 h | | |
 | Phase 7 — filter | ~90 s† | | 2 min | | |
-| Phase 8 — train r2 | 27.0 h | | | | |
+| Phase 8 — train r2 | 27.0 h | | 46.4 h | | |
 | Phase 9 — align r2 (corpus_all) | 20.3 h | | | | |
 | **Total (Phases 1–9)** | **~105 h** | | | | |
 
