@@ -10,6 +10,26 @@ a handoff prompt written. Do not log individual tool calls.
 
 ---
 
+## 2026-12-29 · tools/scan_v3v4.py — rework pack_sample() tier layout
+
+`pack_sample()` now always writes exactly 7 fixed tiers regardless of which sources are present. Missing source → single `n/a` interval + `[warn]` line to stdout; empty `filled-pauses` is valid (not an error).
+
+Tier order and names (final):
+
+| Tier | Source |
+|---|---|
+| `original-text` | `v4rec["text"]` as single interval spanning full utterance |
+| `asr-gold` | `v4rec["words"]` — ASR word-level timing; labels sliced from text via `char_s`/`char_e` |
+| `filled-pauses` | `v4rec["filled_pause"]` — dedicated JSONL key; empty list if absent |
+| `kaldi-v3` | `words_align` from v3 JSONL (SI gets `n/a` — no `words_align` there) |
+| `mfa-r1-v4` | words tier from r1 MFA TextGrid, all intervals unfiltered |
+| `mfa-r2-v4` | words tier from r2 MFA TextGrid, all intervals unfiltered |
+| `review` | always empty — human annotation canvas |
+
+`v4_lookup` extended to also retain `words` and `filled_pause` fields (were previously dropped to free memory). `_FP_RE` constant removed — filled pauses no longer sourced from MFA TG label filtering.
+
+---
+
 ## 2026-12-26 23:45 · prepare.py + merge.py + extract_metrics.py — pre-emptive perf refactors
 
 Audit sweep after the `filter_round.py` embarrassment. Three HIGH/MED hotspots found via Explore + manual verification; all three patched with the same shape (set/dict lookup instead of per-utt syscall, or `ThreadPoolExecutor` instead of serial I/O). Not yet proven on the clock — untouched by SI's current r2 run, will land on next 10.1/10.3/prepare re-run.

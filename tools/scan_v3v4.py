@@ -15,8 +15,9 @@ Writes:
                            r2_vs_v3 { mae_start_s, mae_end_s, ... }
   <out-samples>.tar.gz   per word-threshold: N best + N worst by r2 mae_start_s,
                          filtered to MFA word count >= threshold. Flat layout:
-                           {bucket}_{key}.TextGrid  (OriginalText / v3_Kaldi
-                                                      / v4_r1_MFA / v4_r2_MFA / Review)
+                           {bucket}_{key}.TextGrid  (original-text / asr-gold
+                                                      / filled-pauses / kaldi-v3
+                                                      / mfa-r1-v4 / mfa-r2-v4 / review)
                            {bucket}_{key}.wav
                            manifest.csv
                          Bucket names: ge{T}_best / ge{T}_worst per threshold T.
@@ -224,43 +225,107 @@ def compare_words(v3_wa, mfa_words):
 
 
 def pack_sample(stage, bucket, rec, v4_lookup, v3_wa_by_id, r1_idx, r2_idx, wav_idx):
-    """Build a 4+ tier TG + copy wav into stage. Return manifest row or None."""
+    """Build 7-tier TG + copy wav into stage. Return manifest row or None.
+
+    Tiers always present (missing source → single 'n/a' interval + warning):
+      original-text, asr-gold, filled-pauses, kaldi-v3, mfa-r1-v4, mfa-r2-v4, review
+    """
     v4_id = rec["v4_id"]
     key = clean_key(v4_id)
-    v3_wa = v3_wa_by_id.get(rec["v3_id"])
-    r1_tg = r1_idx.get(key)
-    r2_tg = r2_idx.get(key)
     v4rec = v4_lookup.get(v4_id) or {}
     orig_text = v4rec.get("text") or ""
     dur = float(v4rec.get("audio_length") or 0.0)
-    xmax = dur
 
-    tiers = [("OriginalText", [(0.0, dur, orig_text)] if dur > 0 else [])]
+    # --- collect intervals; None = source absent (triggers n/a tier) ---
 
+    orig_iv = [(0.0, dur, orig_text)] if dur > 0 else None
+
+    asr_ivs = None
+    for w in (v4rec.get("words") or []):
+        t_s, t_e = w.get("time_s"), w.get("time_e")
+        if t_s is None or t_e is None:
+            continue
+        c_s, c_e = w.get("char_s"), w.get("char_e")
+        label = orig_text[c_s:c_e] if (c_s is not None and c_e is not None) else ""
+        if asr_ivs is None:
+            asr_ivs = []
+        asr_ivs.append((float(t_s), float(t_e), label))
+
+    v3_wa = v3_wa_by_id.get(rec["v3_id"])
+    v3_ivs = None
     if v3_wa:
         ivs = [(float(w["time_s"]), float(w["time_e"]), w.get("text", ""))
                for w in v3_wa
                if w.get("time_s") is not None and w.get("time_e") is not None]
         if ivs:
-            xmax = max(xmax, max(e for _, e, _ in ivs))
-        tiers.append(("v3_Kaldi", ivs))
+            v3_ivs = ivs
 
-    if r1_tg:
-        r1_w = read_tg_words(r1_tg) or []
-        if r1_w:
-            xmax = max(xmax, max(e for _, e, _ in r1_w))
-        tiers.append(("v4_r1_MFA", r1_w))
+    # None = TG path absent; [] = TG present but no aligned words
+    r1_tg = r1_idx.get(key)
+    r2_tg = r2_idx.get(key)
+    r1_all = read_tg_words(r1_tg) or [] if r1_tg else None
+    r2_all = read_tg_words(r2_tg) or [] if r2_tg else None
 
-    if r2_tg:
-        r2_w = read_tg_words(r2_tg) or []
-        if r2_w:
-            xmax = max(xmax, max(e for _, e, _ in r2_w))
-        tiers.append(("v4_r2_MFA", r2_w))
+    # filled-pauses: dedicated JSONL key; empty list if absent/empty
+    fp_ivs = []
+    for w in (v4rec.get("filled_pause") or []):
+        t_s, t_e = w.get("time_s"), w.get("time_e")
+        if t_s is None or t_e is None:
+            continue
+        fp_ivs.append((float(t_s), float(t_e), w.get("text", "")))
 
-    tiers.append(("Review", []))
+    # --- xmax across all available sources ---
+    xmax = dur
+    for ivs_set in (asr_ivs, v3_ivs, r1_all, r2_all, fp_ivs):
+        if ivs_set:
+            xmax = max(xmax, max(e for _, e, _ in ivs_set))
 
     if xmax <= 0:
         return None
+
+    def na():
+        return [(0.0, xmax, "n/a")]
+
+    # --- build 7 fixed tiers ---
+    missing = []
+    tiers = []
+
+    if orig_iv:
+        tiers.append(("original-text", orig_iv))
+    else:
+        missing.append("original-text")
+        tiers.append(("original-text", na()))
+
+    if asr_ivs is not None:
+        tiers.append(("asr-gold", asr_ivs))
+    else:
+        missing.append("asr-gold")
+        tiers.append(("asr-gold", na()))
+
+    tiers.append(("filled-pauses", fp_ivs))  # empty = no FPs, not an error
+
+    if v3_ivs is not None:
+        tiers.append(("kaldi-v3", v3_ivs))
+    else:
+        missing.append("kaldi-v3")
+        tiers.append(("kaldi-v3", na()))
+
+    if r1_all is not None:
+        tiers.append(("mfa-r1-v4", r1_all))
+    else:
+        missing.append("mfa-r1-v4")
+        tiers.append(("mfa-r1-v4", na()))
+
+    if r2_all is not None:
+        tiers.append(("mfa-r2-v4", r2_all))
+    else:
+        missing.append("mfa-r2-v4")
+        tiers.append(("mfa-r2-v4", na()))
+
+    tiers.append(("review", []))
+
+    if missing:
+        print(f"  [warn] {v4_id}: missing tiers: {', '.join(missing)}", flush=True)
 
     stem = f"{bucket}_{key}"
     textgrid.write(str(stage / f"{stem}.TextGrid"), xmax, tiers)
@@ -341,7 +406,9 @@ def main():
 
     # Free the full row lists for indexing; keep minimal lookups.
     v4_lookup = {r["id"]: {"text": r.get("text"),
-                            "audio_length": r.get("audio_length")}
+                            "audio_length": r.get("audio_length"),
+                            "words": r.get("words"),
+                            "filled_pause": r.get("filled_pause")}
                   for r in v4_rows}
     v3_wa_by_id = {r["id"]: r.get("words_align") for r in v3_rows}
     del v4_rows, v3_rows, v3_idx, v4_idx
